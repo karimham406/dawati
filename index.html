@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>دعوتي — دعوات خطوبة وفرح على لينك</title>
+<meta name="description" content="دعوة خطوبة أو فرح إلكترونية: تختار التصميم، تبعت بياناتك، وتوصلك دعوتك على لينك جاهز تبعته لكل الناس.">
+<meta name="theme-color" content="#faf5ee">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=Almarai:wght@300;400;700&family=Tajawal:wght@300;400;700&display=swap" rel="stylesheet">
+<script>
+  /* لو اللينك فيه ?c=slug بنروح على تصميم العميل على طول */
+  if (/[?&]c=/.test(location.search)) document.documentElement.classList.add('routing');
+</script>
+<style>
+:root{
+  --cream:#faf5ee; --ink:#2f2530; --soft:#6f6070; --plum:#5b2c4e; --gold:#a97f45;
+  --line:rgba(169,127,69,.25);
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  background:radial-gradient(120% 60% at 50% 0%,#fffdf9,#faf5ee 55%,#f3ead9);
+  color:var(--ink);font-family:'Almarai',system-ui,sans-serif;
+  -webkit-font-smoothing:antialiased;line-height:1.8;
+}
+.routing body{visibility:hidden}
+a{color:inherit}
+.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+
+header.top{padding:clamp(36px,7vw,68px) 0 clamp(20px,4vw,32px);text-align:center}
+.brand{font-family:'Aref Ruqaa',serif;font-size:clamp(30px,6vw,44px);color:var(--plum);margin:0}
+.tag{color:var(--soft);font-size:14.5px;margin:8px auto 0;max-width:520px;line-height:1.9}
+.rule{width:88px;height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent);margin:22px auto 0}
+
+.picks{display:grid;gap:22px;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));margin:34px 0 10px}
+.pick{
+  background:#fffdfa;border:1px solid var(--line);border-radius:20px;overflow:hidden;
+  box-shadow:0 22px 44px -38px rgba(67,32,58,.6);display:flex;flex-direction:column;
+}
+.pick__frame{position:relative;height:330px;overflow:hidden;background:#f7f0e3;border-bottom:1px solid var(--line)}
+.pick__frame iframe{
+  position:absolute;top:0;left:50%;width:390px;height:844px;border:0;
+  transform:translateX(-50%) scale(.395);transform-origin:top center;pointer-events:none;
+}
+.pick__body{padding:16px 18px 20px}
+.pick__body h2{font-family:'Aref Ruqaa',serif;font-size:22px;color:var(--plum);margin:0 0 6px;font-weight:400}
+.pick__body p{margin:0 0 14px;font-size:13.5px;color:var(--soft);line-height:1.9;min-height:76px}
+.pick__row{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;
+  border-radius:100px;padding:11px 20px;font-size:13.5px;border:1px solid #b98d4c;cursor:pointer;
+}
+.btn--gold{background:linear-gradient(180deg,#d6b276,#b0863f);color:#fffdf6;box-shadow:0 10px 22px -18px rgba(67,32,58,.8)}
+.btn--ghost{background:#fff;color:var(--plum);border-color:var(--line)}
+.price{font-size:13px;color:var(--gold);font-weight:700;white-space:nowrap}
+
+section.block{margin:clamp(40px,7vw,64px) 0}
+.block h3{font-family:'Aref Ruqaa',serif;font-size:clamp(22px,4vw,28px);color:var(--plum);text-align:center;margin:0 0 6px;font-weight:400}
+.block .lead{text-align:center;color:var(--soft);font-size:14px;margin:0 auto 26px;max-width:520px}
+.steps{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+.step{background:#fffdfa;border:1px solid var(--line);border-radius:16px;padding:18px}
+.step b{display:block;font-size:12px;letter-spacing:.2em;color:var(--gold);margin-bottom:6px}
+.step p{margin:0;font-size:13.5px;color:var(--soft);line-height:1.9}
+
+.pricebox{
+  background:#fffdfa;border:1px solid var(--line);border-radius:20px;padding:26px 22px;text-align:center;
+  box-shadow:0 22px 44px -40px rgba(67,32,58,.6);
+}
+.pricebox .num{font-family:'Aref Ruqaa',serif;font-size:clamp(34px,7vw,46px);color:var(--plum);line-height:1.2}
+.pricebox .sub{color:var(--soft);font-size:13.5px;margin:6px 0 0}
+.pricebox ul{list-style:none;padding:0;margin:18px auto 0;max-width:440px;text-align:right}
+.pricebox li{font-size:13.5px;color:var(--soft);padding:7px 26px 7px 0;position:relative}
+.pricebox li::before{content:'✓';position:absolute;right:0;color:var(--gold);font-weight:700}
+
+.proof{
+  background:linear-gradient(180deg,#fffdfa,#fdf7ec);border:1px dashed var(--line);border-radius:16px;
+  padding:18px;text-align:center;font-size:13.5px;color:var(--soft);
+}
+.proof a{color:var(--plum);font-weight:700}
+
+footer{padding:34px 0 46px;text-align:center;color:var(--soft);font-size:12px;opacity:.85}
+footer .brand{font-size:20px;margin-bottom:4px}
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <header class="top">
+    <h1 class="brand">دعوتي</h1>
+    <p class="tag">دعوة خطوبة أو فرح على لينك، بتصميم يعجبك، وبتفاصيلك انت. مفيش طباعة، مفيش مشاوير، والدعوة بتوصل في دقايق.</p>
+    <div class="rule"></div>
+  </header>
+
+  <section class="picks">
+    <article class="pick">
+      <div class="pick__frame"><iframe src="design-1.html?c=sample&amp;thumb=1" scrolling="no" tabindex="-1" title="تصميم كلاسيك"></iframe></div>
+      <div class="pick__body">
+        <h2>كلاسيك</h2>
+        <p>ورق كريمي، ورد بنفسجي، وذهبي هادي. أرقى شكل وأقرب حاجة للدعوات المطبوعة.</p>
+        <div class="pick__row">
+          <a class="btn btn--gold" href="design-1.html?c=sample" target="_blank" rel="noopener">شوف الدعوة</a>
+          <span class="price">٣٠٠ جنيه</span>
+        </div>
+      </div>
+    </article>
+
+    <article class="pick">
+      <div class="pick__frame"><iframe src="design-2.html?c=sample&amp;thumb=1" scrolling="no" tabindex="-1" title="تصميم ليلي"></iframe></div>
+      <div class="pick__body">
+        <h2>ليلي</h2>
+        <p>خلفية غامقة وذهبي لامع، وإضاءة زي القاعات بالليل. للناس اللي بتحب شكل مختلف وواضح.</p>
+        <div class="pick__row">
+          <a class="btn btn--gold" href="design-2.html?c=sample" target="_blank" rel="noopener">شوف الدعوة</a>
+          <span class="price">٣٠٠ جنيه</span>
+        </div>
+      </div>
+    </article>
+
+    <article class="pick">
+      <div class="pick__frame"><iframe src="design-3.html?c=sample&amp;thumb=1" scrolling="no" tabindex="-1" title="تصميم وردي"></iframe></div>
+      <div class="pick__body">
+        <h2>وردي</h2>
+        <p>بسيط وحديث، خطوط كبيرة وصورة كبيرة. مريح للعين وسريع في الفتح على أي موبايل.</p>
+        <div class="pick__row">
+          <a class="btn btn--gold" href="design-3.html?c=sample" target="_blank" rel="noopener">شوف الدعوة</a>
+          <span class="price">٣٠٠ جنيه</span>
+        </div>
+      </div>
+    </article>
+  </section>
+
+  <section class="block">
+    <h3>إزاي بتشتغل</h3>
+    <p class="lead">تختار التصميم، تبعت بياناتك، وتستلم لينك دعوتك جاهز تبعته لكل الناس.</p>
+    <div class="steps">
+      <div class="step"><b>١</b><p>تختار تصميم من التلاتة، وتقول لنا: الأسماء، التاريخ، الساعة، المكان، وصورة.</p></div>
+      <div class="step"><b>٢</b><p>بندخّل بياناتك في الدعوة، ونضيف لينكات المكان والتقويم، ونجهّزلك شيت التهاني.</p></div>
+      <div class="step"><b>٣</b><p>تستلم لينك خاص بدعوتك تبعته واتساب، والناس تفتحه وتكتب تهانينها في مكان واحد.</p></div>
+    </div>
+  </section>
+
+  <section class="block">
+    <h3>الأسعار</h3>
+    <div class="pricebox">
+      <div class="num">٣٠٠ جنيه</div>
+      <p class="sub">للدعوة الواحدة</p>
+      <ul>
+        <li>دعوة كاملة على لينك باسمك وتفاصيلك</li>
+        <li>صورة أو أكتر + عدّاد للفرحة</li>
+        <li>خرّيطة المكان وزر يضيف الموعد للتقويم</li>
+        <li>شيت تهاني: كل تهاني الضيوف في مكان واحد</li>
+        <li>تعديل الأسماء والتاريخ والمكان مرة واحدة مجاناً</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="block">
+    <div class="proof">
+      نفس التصميم بيطلع دعوة تانية لما البيانات تتغير.
+      <a href="?c=nour">شوف نموذج تاني بنفس التصميم</a>
+    </div>
+  </section>
+
+  <footer>
+    <div class="brand">دعوتي</div>
+    دعوات إلكترونية · القاهرة
+  </footer>
+</div>
+
+<script src="customers.js"></script>
+<script>
+(function () {
+  var slug = new URLSearchParams(location.search).get('c');
+  if (!slug) return;
+  var c = window.INVITE_CUSTOMERS && window.INVITE_CUSTOMERS[slug];
+  if (!c) { document.documentElement.classList.remove('routing'); return; }
+  location.replace('design-' + (c.design || 1) + '.html?c=' + encodeURIComponent(slug));
+})();
+</script>
+</body>
+</html>

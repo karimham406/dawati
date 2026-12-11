@@ -1,0 +1,240 @@
+/* ============================================================
+   دعوتي — المحرّك المشترك
+   كل صفحة تصميم بتحمّل الملف ده، وهو اللي بيحط بيانات العميل
+   في مكانها، ويشغّل العدّاد والتهاني ولينك الخريطة والتقويم.
+   ============================================================ */
+(function () {
+  'use strict';
+
+  var TZ = 'Africa/Cairo';
+  var CUSTOMERS = window.INVITE_CUSTOMERS || {};
+  var params = new URLSearchParams(location.search);
+  var slug = params.get('c') || 'sample';
+  var data = CUSTOMERS[slug] || CUSTOMERS.sample || {};
+
+  window.INVITE_SLUG = slug;
+  window.INVITE = data;
+
+  var AR = new Intl.NumberFormat('ar-EG', { useGrouping: false });
+
+  /* ---------- التاريخ ---------- */
+  function fmt(iso) {
+    var d = new Date(iso || '');
+    if (isNaN(d.getTime())) return { line: '', day: '', time: '' };
+    var day = new Intl.DateTimeFormat('ar-EG', {
+      weekday: 'long', day: 'numeric', month: 'long', year: 'numeric', timeZone: TZ
+    }).format(d);
+    var tp = new Intl.DateTimeFormat('en-GB', {
+      hour: '2-digit', minute: '2-digit', hour12: false, timeZone: TZ
+    }).formatToParts(d);
+    var hh = 0, mm = '00';
+    tp.forEach(function (p) {
+      if (p.type === 'hour') hh = parseInt(p.value, 10);
+      if (p.type === 'minute') mm = p.value;
+    });
+    var h12 = hh % 12 === 0 ? 12 : hh % 12;
+    var time = AR.format(h12)
+      + (mm === '00' ? '' : ':' + AR.format(parseInt(mm, 10)))
+      + ' ' + (hh >= 12 ? 'مساءً' : 'صباحاً');
+    return { line: day + ' · ' + time, day: day, time: time };
+  }
+  var F = fmt(data.dateISO);
+  if (!data.dateLine) data.dateLine = F.line;
+  if (!data.dayLine) data.dayLine = F.day;
+  if (!data.timeLine) data.timeLine = F.time;
+
+  /* ---------- عنوان الصفحة ---------- */
+  document.title = 'دعوة ' + (data.type || '') + ' · ' + (data.groom || '') + ' و' + (data.bride || '');
+  var metaDesc = document.querySelector('meta[name="description"]');
+  if (metaDesc) metaDesc.setAttribute('content', data.dateLine + ' — ' + data.venue + '، ' + data.area);
+
+  /* ---------- النصوص ---------- */
+  document.querySelectorAll('[data-bind]').forEach(function (el) {
+    var v = data[el.getAttribute('data-bind')];
+    if (v !== undefined && v !== null) el.textContent = v;
+  });
+
+  /* ---------- حكايتنا (سطر لكل عنصر) ---------- */
+  document.querySelectorAll('[data-story]').forEach(function (box) {
+    var lines = data.story || [];
+    box.innerHTML = '';
+    lines.forEach(function (line, i) {
+      var p = document.createElement('p');
+      p.className = 'story-line' + (i === lines.length - 1 ? ' story-line--gold' : '');
+      p.textContent = line;
+      box.appendChild(p);
+    });
+  });
+
+  /* ---------- الصورة ---------- */
+  document.querySelectorAll('[data-img="photo"]').forEach(function (el) {
+    if (data.photo) { el.src = data.photo; }
+    else {
+      var wrap = el.closest('[data-photo-wrap]') || el.parentNode;
+      wrap.classList.add('no-photo');
+      el.remove();
+    }
+  });
+
+  /* ---------- لينكات ---------- */
+  function calendarUrl() {
+    var d = new Date(data.dateISO || '');
+    if (isNaN(d.getTime())) return '';
+    var end = new Date(d.getTime() + 3 * 3600 * 1000);
+    function z(t) { return t.toISOString().replace(/[-:]/g, '').replace(/\.\d{3}/, ''); }
+    var text = (data.type || 'دعوة') + ' ' + (data.groom || '') + ' و' + (data.bride || '');
+    var loc = (data.venue || '') + (data.area ? ' — ' + data.area : '');
+    return 'https://calendar.google.com/calendar/render?action=TEMPLATE'
+      + '&text=' + encodeURIComponent(text)
+      + '&dates=' + z(d) + '/' + z(end)
+      + '&location=' + encodeURIComponent(loc)
+      + '&details=' + encodeURIComponent('دعوة ' + (data.type || ''));
+  }
+
+  document.querySelectorAll('[data-href="maps"]').forEach(function (el) {
+    if (data.maps) el.href = data.maps; else el.style.display = 'none';
+  });
+  document.querySelectorAll('[data-href="calendar"]').forEach(function (el) {
+    var u = calendarUrl();
+    if (u) el.href = u; else el.style.display = 'none';
+  });
+  document.querySelectorAll('[data-href="photos"]').forEach(function (el) {
+    if (data.photosUrl) el.href = data.photosUrl; else el.style.display = 'none';
+  });
+
+  /* ---------- العدّاد ---------- */
+  var target = new Date(data.dateISO || '').getTime();
+  var cd = {
+    d: document.querySelector('[data-cd="d"]'),
+    h: document.querySelector('[data-cd="h"]'),
+    m: document.querySelector('[data-cd="m"]'),
+    s: document.querySelector('[data-cd="s"]')
+  };
+  if (cd.d && !isNaN(target)) {
+    var tick = function () {
+      var diff = target - Date.now();
+      if (diff <= 0) {
+        var box = document.querySelector('[data-countdown]');
+        if (box) box.innerHTML = '<div class="count-done">النهارده الفرحة</div>';
+        clearInterval(timer);
+        return;
+      }
+      var s = Math.floor(diff / 1000);
+      var d = Math.floor(s / 86400); s -= d * 86400;
+      var h = Math.floor(s / 3600); s -= h * 3600;
+      var m = Math.floor(s / 60); s -= m * 60;
+      cd.d.textContent = AR.format(d);
+      cd.h.textContent = AR.format(h);
+      cd.m.textContent = AR.format(m);
+      cd.s.textContent = AR.format(s);
+    };
+    tick();
+    var timer = setInterval(tick, 1000);
+  }
+
+  /* ---------- التهاني ---------- */
+  function post(url, payload) {
+    return new Promise(function (resolve) {
+      var rid = 'r' + Date.now() + Math.random().toString(36).slice(2, 7);
+      var frame = document.createElement('iframe');
+      frame.name = 'f' + rid;
+      frame.style.display = 'none';
+      document.body.appendChild(frame);
+      var form = document.createElement('form');
+      form.method = 'POST';
+      form.action = url;
+      form.target = frame.name;
+      form.style.display = 'none';
+      payload.rid = rid;
+      Object.keys(payload).forEach(function (k) {
+        var i = document.createElement('input');
+        i.type = 'hidden'; i.name = k; i.value = payload[k];
+        form.appendChild(i);
+      });
+      document.body.appendChild(form);
+      var settled = false;
+      function finish(ok) {
+        if (settled) return;
+        settled = true;
+        window.removeEventListener('message', onMsg);
+        setTimeout(function () { frame.remove(); form.remove(); }, 1500);
+        resolve(ok);
+      }
+      function onMsg(e) {
+        var d = e.data;
+        if (!d) return;
+        if (typeof d === 'string' ? d.indexOf(rid) > -1 : (d && d.rid === rid)) finish(true);
+      }
+      window.addEventListener('message', onMsg);
+      form.submit();
+      setTimeout(function () { finish(true); }, 7000);
+    });
+  }
+
+  document.querySelectorAll('[data-wish-form]').forEach(function (form) {
+    var status = form.querySelector('[data-wish-status]');
+    var nameEl = form.querySelector('[name="name"]');
+    var msgEl = form.querySelector('[name="message"]');
+    var btn = form.querySelector('[type="submit"]');
+    var demo = form.getAttribute('data-wish-form') === 'demo';
+
+    function say(t, kind) {
+      if (!status) return;
+      status.textContent = t;
+      status.className = 'wish-status' + (kind ? ' is-' + kind : '');
+    }
+
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var nm = (nameEl && nameEl.value || '').trim();
+      var msg = (msgEl && msgEl.value || '').trim();
+      if (!nm || !msg) { say('اكتب اسمك وكلمتك الأول', 'err'); return; }
+
+      if (!data.sheetUrl) {
+        say('شكراً يا ' + nm + '! (نسخة تجريبية: الرسالة مش متسجلة)');
+        form.reset();
+        return;
+      }
+      if (btn) btn.disabled = true;
+      say('بنبعت…');
+      post(data.sheetUrl, { type: 'congrats', name: nm, message: msg, invite: slug }).then(function () {
+        say('وصلت! شكراً يا ' + nm + ' 🤍');
+        form.reset();
+        if (btn) btn.disabled = false;
+      });
+    });
+  });
+
+  /* ---------- الموسيقى ---------- */
+  document.querySelectorAll('[data-music]').forEach(function (btn) {
+    if (!data.music) { btn.style.display = 'none'; return; }
+    var audio = new Audio(data.music);
+    audio.loop = true;
+    btn.addEventListener('click', function () {
+      if (audio.paused) { audio.play(); btn.classList.add('is-on'); }
+      else { audio.pause(); btn.classList.remove('is-on'); }
+    });
+    window.INVITE_MUSIC = audio;
+  });
+
+  /* ---------- ورق الورد المتساقط ---------- */
+  window.INVITE_PETALS = function (host, count) {
+    if (!host) return;
+    var n = count || 18;
+    for (var i = 0; i < n; i++) {
+      var p = document.createElement('span');
+      p.className = 'petal';
+      p.style.left = (Math.random() * 100).toFixed(1) + '%';
+      p.style.animationDelay = (-Math.random() * 18).toFixed(1) + 's';
+      p.style.animationDuration = (12 + Math.random() * 10).toFixed(1) + 's';
+      p.style.setProperty('--s', (0.6 + Math.random() * 0.9).toFixed(2));
+      p.style.opacity = (0.35 + Math.random() * 0.5).toFixed(2);
+      host.appendChild(p);
+    }
+  };
+
+  /* ---------- وضع المعاينة (صور التصاميم في صفحة الاختيار) ---------- */
+  if (params.get('thumb') === '1') {
+    document.documentElement.classList.add('thumb');
+  }
+})();
