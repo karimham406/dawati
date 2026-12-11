@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>دعوة</title>
+<meta name="description" content="دعوة">
+<meta property="og:type" content="website">
+<meta property="og:title" content="دعوة إلكترونية">
+<meta property="og:description" content="دعوة على لينك — التفاصيل جوه الدعوة.">
+<meta property="og:image" content="https://karimham406.github.io/dawati/og-cover.jpg">
+<meta property="og:locale" content="ar_EG">
+<meta name="theme-color" content="#f3ede1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Reem+Kufi:wght@400;600;700&family=Tajawal:wght@300;400;700&family=Cormorant+Garamond:ital,wght@0,400;1,400&display=swap" rel="stylesheet">
+<script>if(location.search.indexOf('thumb=1')>-1)document.documentElement.classList.add('thumb');</script>
+<style>
+:root{
+  --paper:#f3ede1; --paper2:#eae2d2; --ink:#17161a; --soft:#5c5750;
+  --verm:#b8412c; --olive:#5f6b47; --line:rgba(23,22,26,.16);
+  --maxw:640px;
+  --kufi:'Reem Kufi',system-ui,sans-serif; --body:'Tajawal',system-ui,sans-serif; --serif:'Cormorant Garamond',serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  background:var(--paper); color:var(--ink); font-family:var(--body); font-weight:400; line-height:1.85;
+  -webkit-font-smoothing:antialiased; overflow-x:hidden;
+}
+body.locked{overflow:hidden;height:100vh}
+img{max-width:100%;display:block}
+button{font-family:inherit}
+
+/* ================= الغلاف + القصّة ================= */
+.cover{
+  position:fixed; inset:0; z-index:60; display:flex; flex-direction:column;
+  background:var(--paper);
+  transition:transform 1.05s cubic-bezier(.7,.01,.3,1);
+  will-change:transform;
+}
+.cover::before{
+  content:''; position:absolute; inset:0; pointer-events:none; opacity:.5;
+  background-image:radial-gradient(rgba(23,22,26,.16) .7px, transparent .8px);
+  background-size:4px 4px;
+  mask-image:linear-gradient(180deg,transparent 30%,#000 100%);
+  -webkit-mask-image:linear-gradient(180deg,transparent 30%,#000 100%);
+}
+.cover.is-open{transform:translateY(-102%) rotate(-.6deg)}
+.cover__body{
+  flex:1 1 auto; display:flex; flex-direction:column; justify-content:center; align-items:center;
+  gap:10px; padding:32px 26px 10px; text-align:center; position:relative;
+}
+.cover__tag{
+  font-family:var(--body); font-weight:700; font-size:11px; letter-spacing:.4em;
+  color:var(--verm); margin:0; text-transform:uppercase;
+}
+.cover__names{
+  font-family:var(--kufi); font-weight:700; font-size:clamp(46px,15vw,74px);
+  line-height:1.02; margin:6px 0; letter-spacing:-.02em;
+}
+.cover__names span{display:block}
+.cover__names .amp{
+  font-family:var(--serif); font-style:italic; font-weight:400; font-size:.42em;
+  color:var(--verm); line-height:1.2; margin:6px 0;
+}
+.cover__latin{font-family:var(--serif); font-size:12.5px; letter-spacing:.32em; text-transform:uppercase; color:var(--soft); margin:2px 0 0}
+.cover__date{
+  margin:14px 0 0; font-size:13px; color:var(--soft);
+  border-top:1px solid var(--line); border-bottom:1px solid var(--line); padding:8px 14px;
+}
+.open-btn{
+  margin-top:20px; appearance:none; cursor:pointer; border:0;
+  background:var(--ink); color:var(--paper); font-weight:700; font-size:14px;
+  padding:15px 42px; letter-spacing:.04em;
+  box-shadow:5px 5px 0 0 var(--verm);
+  transition:transform .18s ease, box-shadow .18s ease;
+}
+.open-btn:active{transform:translate(3px,3px); box-shadow:2px 2px 0 0 var(--verm)}
+.cover__hint{font-size:11px; color:var(--soft); margin:14px 0 0; letter-spacing:.06em}
+.cover__tear{width:100%; height:26px; display:block; flex:0 0 auto; color:var(--paper); margin-bottom:-1px}
+
+/* ================= الصفحة ================= */
+.page{position:relative; z-index:2; opacity:0; transition:opacity .8s ease .15s}
+.page.is-in{opacity:1}
+
+.hero{padding:clamp(30px,6vh,52px) 22px clamp(24px,4vh,36px); max-width:var(--maxw); margin:0 auto}
+.hero__top{display:flex; align-items:baseline; justify-content:space-between; gap:12px; border-bottom:1px solid var(--ink); padding-bottom:10px}
+.hero__tag{font-weight:700; font-size:10.5px; letter-spacing:.34em; color:var(--verm); margin:0; text-transform:uppercase}
+.hero__latin{font-family:var(--serif); font-size:12px; letter-spacing:.26em; text-transform:uppercase; color:var(--soft); margin:0}
+.names{
+  font-family:var(--kufi); font-weight:700; letter-spacing:-.025em; line-height:.98;
+  font-size:clamp(52px,17vw,86px); margin:18px 0 0; color:var(--ink);
+}
+.names span{display:block}
+.names .amp{font-family:var(--serif); font-style:italic; font-weight:400; font-size:.36em; color:var(--verm); margin:8px 0; letter-spacing:0}
+.hero__meta{display:flex; flex-wrap:wrap; gap:8px 18px; margin-top:20px; font-size:13px; color:var(--soft)}
+.hero__meta b{color:var(--ink); font-weight:700}
+.invite-line{margin:16px 0 0; font-size:14px; line-height:2; color:var(--soft); max-width:420px}
+
+.cover-photo{position:relative; margin:clamp(22px,4vh,34px) 0 0}
+.cover-photo img{width:100%; aspect-ratio:4/3; object-fit:cover; filter:grayscale(.18) contrast(1.03)}
+.cover-photo::after{
+  content:''; position:absolute; inset:0; pointer-events:none; mix-blend-mode:multiply; opacity:.28;
+  background-image:radial-gradient(rgba(184,65,44,.9) .8px, transparent .9px); background-size:3px 3px;
+}
+.cover-photo figcaption{
+  display:inline-block; margin:-16px 0 0 12px; background:var(--paper);
+  border:1px solid var(--line); padding:6px 14px; font-size:12px; color:var(--soft);
+  transform:rotate(-1.6deg); position:relative; z-index:2;
+}
+
+.sheet{max-width:var(--maxw); margin:0 auto; padding:0 22px 110px}
+.section{position:relative; margin:clamp(42px,7vh,64px) 0}
+.sec-head{display:flex; align-items:baseline; gap:12px; border-bottom:1px solid var(--ink); padding-bottom:8px; margin-bottom:22px}
+.sec-num{font-family:var(--kufi); font-weight:700; font-size:12px; letter-spacing:.1em; color:var(--verm)}
+.sec-title{font-family:var(--kufi); font-weight:600; font-size:clamp(19px,5vw,23px); margin:0; letter-spacing:-.01em}
+.sec-note{margin-inline-start:auto; font-size:11px; color:var(--soft); letter-spacing:.06em}
+
+.count{display:grid; grid-template-columns:repeat(4,1fr); gap:4px; text-align:center}
+.count__cell{border-top:1px solid var(--ink); padding-top:10px}
+.count__num{font-family:var(--kufi); font-weight:700; font-size:clamp(26px,7.6vw,36px); display:block; line-height:1.1; font-variant-numeric:tabular-nums}
+.count__lbl{font-size:10.5px; color:var(--soft); letter-spacing:.16em}
+.count-done{font-family:var(--kufi); font-weight:700; font-size:22px; color:var(--verm)}
+
+.story-line{font-size:15.5px; line-height:2.05; margin:0 0 6px; color:var(--ink); padding-inline-start:18px; position:relative}
+.story-line::before{content:''; position:absolute; inset-inline-start:0; top:.85em; width:8px; height:1px; background:var(--verm)}
+.story-line--gold{color:var(--verm); font-weight:700}
+.story__en{font-family:var(--serif); font-style:italic; font-size:15px; color:var(--soft); margin:16px 0 0; padding-inline-start:18px}
+
+.dl{display:grid; gap:0; border:1px solid var(--ink)}
+.dl__row{display:grid; grid-template-columns:96px 1fr; border-bottom:1px solid var(--line)}
+.dl__row:last-child{border-bottom:0}
+.dl__k{font-size:11px; letter-spacing:.18em; color:var(--soft); padding:14px 12px; border-inline-end:1px solid var(--line); background:rgba(234,226,210,.5)}
+.dl__v{margin:0; padding:14px 14px; font-size:15px; line-height:1.7}
+.dl__v b{font-weight:700}
+.links{display:flex; gap:10px; flex-wrap:wrap; margin-top:16px}
+.btn{
+  display:inline-flex; align-items:center; gap:8px; text-decoration:none; cursor:pointer;
+  font-family:var(--body); font-weight:700; font-size:13.5px; padding:12px 20px;
+  border:1px solid var(--ink); background:transparent; color:var(--ink);
+  transition:transform .18s ease, box-shadow .18s ease;
+}
+.btn--fill{background:var(--ink); color:var(--paper); box-shadow:4px 4px 0 0 var(--verm)}
+.btn:active{transform:translate(2px,2px); box-shadow:none}
+
+.wishes{border:1px solid var(--ink); padding:20px 18px; background:rgba(255,255,255,.35)}
+.wishes .sub{margin:0 0 14px; font-size:13px; color:var(--soft)}
+.field{margin-bottom:12px}
+.field input,.field textarea{
+  width:100%; font-family:inherit; font-size:14.5px; padding:9px 2px; color:var(--ink);
+  background:transparent; border:0; border-bottom:1px solid var(--line); outline:none; resize:vertical;
+}
+.field input:focus,.field textarea:focus{border-bottom-color:var(--verm)}
+.field textarea{min-height:76px}
+.btn--wish{width:100%; justify-content:center; margin-top:6px}
+.wish-status{font-size:12.5px; color:var(--olive); min-height:18px; margin:10px 0 0}
+.wish-status.is-err{color:var(--verm)}
+
+.closing{border-top:1px solid var(--ink); padding-top:22px; text-align:center}
+.stamp{
+  display:inline-block; border:1px dashed var(--verm); color:var(--verm);
+  padding:14px 22px; font-family:var(--kufi); font-weight:600; font-size:17px;
+  transform:rotate(-1.2deg);
+}
+.closing__names{font-family:var(--serif); letter-spacing:.3em; text-transform:uppercase; font-size:11px; color:var(--soft); margin-top:16px}
+.foot{font-size:11px; color:var(--soft); text-align:center; margin-top:26px; opacity:.85}
+
+.reveal{opacity:0; transform:translateY(14px); transition:opacity .8s ease, transform .8s ease}
+.reveal.in{opacity:1; transform:none}
+
+/* شريط سفلي */
+.bar{
+  position:fixed; inset-inline:0; bottom:0; z-index:45;
+  display:flex; gap:8px; padding:10px 14px calc(10px + env(safe-area-inset-bottom));
+  background:rgba(243,237,225,.94); border-top:1px solid var(--ink);
+  backdrop-filter:blur(8px); -webkit-backdrop-filter:blur(8px);
+  transform:translateY(130%); transition:transform .5s ease .3s;
+}
+.page.is-in ~ .bar{transform:none}
+.bar .btn{flex:1 1 0; justify-content:center; padding:11px 10px; font-size:13px}
+
+.music{
+  position:fixed; inset-inline-start:14px; bottom:78px; z-index:46; width:42px; height:42px;
+  border-radius:0; border:1px solid var(--ink); background:var(--paper); color:var(--ink);
+  display:grid; place-items:center; cursor:pointer;
+}
+.music svg{width:17px; height:17px; fill:currentColor}
+.music .off{display:none}
+.music.is-on .on{display:none}
+.music.is-on .off{display:block}
+
+/* معاينة مصغّرة */
+.thumb body.locked{overflow:auto;height:auto}
+.thumb .cover{display:none!important}
+.thumb .page{opacity:1!important}
+.thumb .bar,.thumb .music{display:none!important}
+
+@media (prefers-reduced-motion:reduce){
+  .cover,.page,.reveal{transition-duration:.01s!important}
+}
+</style>
+</head>
+<body class="locked">
+
+<div class="cover" id="curtain">
+  <div class="cover__body">
+    <p class="cover__tag" data-bind="type">دعوة</p>
+    <h1 class="cover__names">
+      <span data-bind="groom"></span>
+      <span class="amp">&amp;</span>
+      <span data-bind="bride"></span>
+    </h1>
+    <p class="cover__latin" data-bind="latin"></p>
+    <p class="cover__date" data-bind="dateLine"></p>
+    <button class="open-btn" id="openBtn" type="button">افتح الدعوة</button>
+    <p class="cover__hint">اضغط عشان تفتح</p>
+  </div>
+  <svg class="cover__tear" viewBox="0 0 390 26" preserveAspectRatio="none" aria-hidden="true">
+    <path fill="currentColor" d="M0 0h390v11l-14 8-11-7-16 9-13-8-15 6-12-9-17 10-13-7-16 8-12-6-15 9-13-8-17 7-12-9-16 10-13-7-15 8-12-6-16 9-13-8-17 7-12-9-16 10-13-8z"/>
+  </svg>
+</div>
+
+<main class="page" id="page">
+  <header class="hero">
+    <div class="hero__top">
+      <p class="hero__tag" data-bind="type">دعوة</p>
+      <p class="hero__latin" data-bind="latin"></p>
+    </div>
+    <h1 class="names">
+      <span data-bind="groom"></span>
+      <span class="amp">&amp;</span>
+      <span data-bind="bride"></span>
+    </h1>
+    <div class="hero__meta">
+      <span data-bind="dateLine"></span>
+    </div>
+    <p class="invite-line" data-bind="inviteLine"></p>
+    <figure class="cover-photo" data-photo-wrap>
+      <img data-img="photo" alt="صورة العروسين">
+      <figcaption><span data-bind="venue"></span> · <span data-bind="area"></span></figcaption>
+    </figure>
+  </header>
+
+  <div class="sheet">
+    <section class="section reveal">
+      <div class="sec-head"><span class="sec-num">٠١</span><h2 class="sec-title">باقي على الفرحة</h2><span class="sec-note">العدّاد شغّال</span></div>
+      <div class="count" data-countdown>
+        <div class="count__cell"><span class="count__num" data-cd="d">٠</span><span class="count__lbl">يوم</span></div>
+        <div class="count__cell"><span class="count__num" data-cd="h">٠</span><span class="count__lbl">ساعة</span></div>
+        <div class="count__cell"><span class="count__num" data-cd="m">٠</span><span class="count__lbl">دقيقة</span></div>
+        <div class="count__cell"><span class="count__num" data-cd="s">٠</span><span class="count__lbl">ثانية</span></div>
+      </div>
+    </section>
+
+    <section class="section reveal">
+      <div class="sec-head"><span class="sec-num">٠٢</span><h2 class="sec-title" data-bind="storyTitle"></h2></div>
+      <div data-story></div>
+      <p class="story__en" data-bind="storyEn"></p>
+    </section>
+
+    <section class="section reveal">
+      <div class="sec-head"><span class="sec-num">٠٣</span><h2 class="sec-title">التفاصيل</h2></div>
+      <div class="dl">
+        <div class="dl__row"><div class="dl__k">اليوم</div><p class="dl__v"><b data-bind="dayLine"></b></p></div>
+        <div class="dl__row"><div class="dl__k">الموعد</div><p class="dl__v" data-bind="timeLine"></p></div>
+        <div class="dl__row"><div class="dl__k">المكان</div><p class="dl__v"><b data-bind="venue"></b><br><span data-bind="area"></span></p></div>
+      </div>
+      <div class="links">
+        <a class="btn btn--fill" data-href="maps" target="_blank" rel="noopener">خرّيطة المكان</a>
+        <a class="btn" data-href="calendar" target="_blank" rel="noopener">ضيفه للتقويم</a>
+        <a class="btn" data-href="photos" target="_blank" rel="noopener">صور المناسبة</a>
+      </div>
+    </section>
+
+    <section class="section reveal">
+      <div class="sec-head"><span class="sec-num">٠٤</span><h2 class="sec-title">ابعتلنا تهنئة</h2></div>
+      <form class="wishes" data-wish-form>
+        <p class="sub">سيب كلمة تفضل معانا بعد الفرح.</p>
+        <div class="field"><input type="text" name="name" placeholder="اسمك" autocomplete="name"></div>
+        <div class="field"><textarea name="message" placeholder="تهنئتك…"></textarea></div>
+        <button class="btn btn--fill btn--wish" type="submit">ابعت التهنئة</button>
+        <p class="wish-status" data-wish-status></p>
+      </form>
+    </section>
+
+    <section class="section closing reveal">
+      <p class="stamp" data-bind="closingNote"></p>
+      <p class="closing__names"><span data-bind="latin"></span></p>
+      <p class="foot">الدعوة إلكترونية · بتتفتح على الموبايل والكمبيوتر</p>
+    </section>
+  </div>
+</main>
+
+<div class="bar">
+  <a class="btn btn--fill" data-href="maps" target="_blank" rel="noopener">المكان</a>
+  <a class="btn" data-href="calendar" target="_blank" rel="noopener">التقويم</a>
+</div>
+
+<button class="music" data-music aria-label="الموسيقى" type="button">
+  <svg class="on" viewBox="0 0 24 24"><path d="M12 3v10.55A4 4 0 1014 17V7h4V3z"/></svg>
+  <svg class="off" viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9H4zm12.5 3l2.5 2.5 2.5-2.5 1 1L20 15.5 22.5 18l-1 1L19 16.5 16.5 19l-1-1 2.5-2.5L15.5 13z"/></svg>
+</button>
+
+<script src="customers.js"></script>
+<script src="invite.js"></script>
+<script>
+(function () {
+  var curtain = document.getElementById('curtain');
+  var page = document.getElementById('page');
+  var openBtn = document.getElementById('openBtn');
+  var opened = false;
+
+  var revealEls = [].slice.call(document.querySelectorAll('.reveal'));
+  function revealAll() {
+    if (!('IntersectionObserver' in window)) {
+      revealEls.forEach(function (el) { el.classList.add('in'); });
+      return;
+    }
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+      });
+    }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
+    revealEls.forEach(function (el) { io.observe(el); });
+  }
+
+  function openInvitation() {
+    if (opened) return;
+    opened = true;
+    curtain.classList.add('is-open');
+    page.classList.add('is-in');
+    document.body.classList.remove('locked');
+    revealAll();
+    setTimeout(function () { curtain.style.display = 'none'; }, 1500);
+  }
+  openBtn.addEventListener('click', openInvitation);
+
+  if (location.search.indexOf('thumb=1') > -1) {
+    page.classList.add('is-in');
+    document.body.classList.remove('locked');
+    revealAll();
+  }
+})();
+</script>
+</body>
+</html>

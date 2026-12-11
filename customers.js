@@ -8,7 +8,7 @@ window.INVITE_CUSTOMERS = {
 
   /* ---------- العميل ١: النموذج الأساسي (كريم وبسمة) ---------- */
   sample: {
-    design: 1,                       /* 1 = كلاسيك · 2 = ليلي · 3 = وردي */
+    design: 1,                       /* 1 كلاسيك · 2 ليلي · 3 وردي · 4 مشربية · 5 قصاصة · 6 فانوس */
     type: 'خطوبة',
     groom: 'كريم',
     bride: 'بسمة',
@@ -54,6 +54,84 @@ window.INVITE_CUSTOMERS = {
     ],
     storyEn: 'Some stories are written before we meet.',
     closingNote: 'فرحتنا بتكمل بوجودكم',
+    sheetUrl: '',
+    photosUrl: '',
+    music: ''
+  },
+
+  /* ---------- العميل ٣: تصميم ٤ (مشربية) — مصطفى وسلمى ---------- */
+  bab: {
+    design: 4,
+    type: 'فرح',
+    groom: 'مصطفى',
+    bride: 'سلمى',
+    latin: 'Mostafa & Salma',
+    dateISO: '2027-05-08T20:00:00+02:00',
+    venue: 'قاعة الماسة',
+    area: 'مدينة نصر، القاهرة',
+    maps: 'https://www.google.com/maps/search/?api=1&query=Nasr+City+Cairo',
+    photo: 'photo.jpeg',
+    inviteLine: 'بنفتح باب الفرح، ونستناكم تشاركونا الليلة',
+    storyTitle: 'حكايتنا',
+    story: [
+      'الحكاية بدأت في قعدة عيلة، وخلصت بموعد',
+      'كل يوم كان بيقرّبنا خطوة للباب ده',
+      'والنهارده الباب بيفتح على عمر جديد'
+    ],
+    storyEn: 'A door opens, and a life begins.',
+    closingNote: 'نوركم هو اللي بيكمّل الفرحة',
+    sheetUrl: '',
+    photosUrl: '',
+    music: ''
+  },
+
+  /* ---------- العميل ٤: تصميم ٥ (قصاصة) — يوسف ومريم ---------- */
+  waraq: {
+    design: 5,
+    type: 'خطوبة',
+    groom: 'يوسف',
+    bride: 'مريم',
+    latin: 'Youssef & Mariam',
+    dateISO: '2027-03-20T19:30:00+02:00',
+    venue: 'فيلا النخيل',
+    area: 'الشيخ زايد، الجيزة',
+    maps: 'https://www.google.com/maps/search/?api=1&query=Sheikh+Zayed+Giza',
+    photo: 'photo.jpeg',
+    inviteLine: 'ورقة صغيرة فيها خبر كبير: إحنا بنبدأ',
+    storyTitle: 'حكايتنا',
+    story: [
+      'أول مرة اتقابلنا كان الكلام قليل والضحك كتير',
+      'بعدها بقى كل حاجة ليها معنى',
+      'والنهارده بنكتب أول سطر من حكايتنا'
+    ],
+    storyEn: 'Written on paper, kept for life.',
+    closingNote: 'وجودكم أحلى هدية',
+    sheetUrl: '',
+    photosUrl: '',
+    music: ''
+  },
+
+  /* ---------- العميل ٥: تصميم ٦ (فانوس) — عمر وهنا ---------- */
+  fanous: {
+    design: 6,
+    type: 'كتب كتاب',
+    groom: 'عمر',
+    bride: 'هنا',
+    latin: 'Omar & Hana',
+    dateISO: '2027-01-15T19:00:00+02:00',
+    venue: 'قاعة الياسمين',
+    area: 'التجمع الخامس، القاهرة',
+    maps: 'https://www.google.com/maps/search/?api=1&query=New+Cairo+Egypt',
+    photo: 'photo.jpeg',
+    inviteLine: 'نوّروا الليلة معانا، الفرحة بتبقى أحلى بالنور',
+    storyTitle: 'حكايتنا',
+    story: [
+      'بدأنا بضحكة، وكملنا بثقة',
+      'وكل ليلة كانت بتقربنا من الليلة دي',
+      'النهارده بننوّر الفانوس على اسمنا'
+    ],
+    storyEn: 'One lantern, one light, one beginning.',
+    closingNote: 'نوركم بيزيد الفرحة',
     sheetUrl: '',
     photosUrl: '',
     music: ''
