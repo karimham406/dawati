@@ -17,7 +17,7 @@
 <script>if(location.search.indexOf('thumb=1')>-1)document.documentElement.classList.add('thumb');</script>
 <style>
 :root{
-  --paper:#f3ede1; --paper2:#eae2d2; --ink:#17161a; --soft:#5c5750;
+  --paper:#f1ebdf; --paper2:#eae2d2; --cover:#f8f3e8; --ink:#17161a; --soft:#5c5750;
   --verm:#b8412c; --olive:#5f6b47; --line:rgba(23,22,26,.16);
   --maxw:640px;
   --kufi:'Reem Kufi',system-ui,sans-serif; --body:'Tajawal',system-ui,sans-serif; --serif:'Cormorant Garamond',serif;
@@ -35,7 +35,7 @@ button{font-family:inherit}
 /* ================= الغلاف + القصّة ================= */
 .cover{
   position:fixed; inset:0; z-index:60; display:flex; flex-direction:column;
-  background:var(--paper);
+  background:var(--cover);
   transition:transform 1.05s cubic-bezier(.7,.01,.3,1);
   will-change:transform;
 }
@@ -78,7 +78,7 @@ button{font-family:inherit}
 }
 .open-btn:active{transform:translate(3px,3px); box-shadow:2px 2px 0 0 var(--verm)}
 .cover__hint{font-size:11px; color:var(--soft); margin:14px 0 0; letter-spacing:.06em}
-.cover__tear{width:100%; height:26px; display:block; flex:0 0 auto; color:var(--paper); margin-bottom:-1px}
+.cover__tear{width:100%; height:26px; display:block; flex:0 0 auto; color:var(--cover); margin-bottom:-1px; filter:drop-shadow(0 -8px 12px rgba(23,22,26,.13))}
 
 /* ================= الصفحة ================= */
 .page{position:relative; z-index:2; opacity:0; transition:opacity .8s ease .15s}

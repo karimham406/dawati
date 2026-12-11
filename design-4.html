@@ -64,18 +64,11 @@ button{font-family:inherit}
 .leaf--r{transform-origin:100% 50%}
 .leaf--l{transform-origin:0% 50%}
 .leaf::after{
-  content:''; position:absolute; top:0; bottom:0; width:2px;
-  background:linear-gradient(180deg,transparent,rgba(230,161,60,.75),transparent);
+  content:''; position:absolute; top:0; bottom:0; width:1px;
+  background:linear-gradient(180deg,transparent,rgba(230,161,60,.34),transparent);
 }
 .leaf--r::after{left:0}
 .leaf--l::after{right:0}
-.handle{
-  position:absolute; top:50%; width:34px; height:34px; border-radius:50%;
-  border:2px solid var(--saffron); background:radial-gradient(circle at 35% 30%, #f8d69a, #b9791f);
-  transform:translateY(-50%); box-shadow:0 0 22px rgba(230,161,60,.55);
-}
-.leaf--r .handle{left:-17px}
-.leaf--l .handle{right:-17px}
 .glow{
   position:absolute; inset:0; opacity:0; pointer-events:none;
   background:radial-gradient(58% 46% at 50% 62%, rgba(248,214,154,.95), rgba(230,161,60,.35) 42%, transparent 72%);
@@ -85,17 +78,21 @@ button{font-family:inherit}
 .gate.is-open .leaf--r{transform:rotateY(-84deg)}
 .gate.is-open .leaf--l{transform:rotateY(84deg)}
 .gate.is-open .leaf{box-shadow:0 0 70px rgba(0,0,0,.6) inset}
-.gate.is-open .handle{opacity:0;transition:opacity .4s ease}
 
 .plate{
   position:absolute; inset-inline:0; bottom:clamp(28px,7vh,64px);
+  isolation:isolate;
   display:flex; flex-direction:column; align-items:center; gap:12px;
   padding-inline:24px; text-align:center; z-index:3;
   transition:opacity .6s ease, transform .6s ease;
 }
+.plate::before{
+  content:''; position:absolute; inset:-34px -60vw -30px; z-index:-1;
+  background:linear-gradient(180deg, rgba(6,16,31,0) 0%, rgba(6,16,31,.78) 34%, rgba(6,16,31,.96) 100%);
+}
 .gate.is-open .plate{opacity:0;transform:translateY(14px);pointer-events:none}
 .plate__kicker{
-  font-family:var(--label); font-size:11px; letter-spacing:.42em; color:var(--saffron);
+  font-family:var(--label); font-size:11px; letter-spacing:.42em; color:var(--saffron-l);
   margin:0; text-transform:uppercase;
 }
 .plate__names{
@@ -267,8 +264,8 @@ button{font-family:inherit}
 <div class="gate" id="curtain">
   <div class="gate__arch">
     <div class="doors" id="doors">
-      <div class="leaf leaf--r"><span class="handle"></span></div>
-      <div class="leaf leaf--l"><span class="handle"></span></div>
+      <div class="leaf leaf--r"></div>
+      <div class="leaf leaf--l"></div>
     </div>
     <div class="glow" aria-hidden="true"></div>
   </div>
@@ -361,7 +358,8 @@ button{font-family:inherit}
 
     <section class="section closing reveal">
       <svg class="star" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.1" aria-hidden="true">
-        <path d="M32 6l5.5 11.4L50 12l-5.5 12L56 32l-11.5 8 5.5 12-12.5-5.4L32 58l-5.5-11.4L14 52l5.5-12L8 32l11.5-8L14 12l12.5 5.4z"/>
+        <path d="M32 4l6.6 13.6L53 11l-6.6 14.4L60 32l-13.6 6.6L53 53l-14.4-6.6L32 60l-6.6-13.6L11 53l6.6-14.4L4 32l13.6-6.6L11 11l14.4 6.6z"/>
+        <circle cx="32" cy="32" r="6"/>
       </svg>
       <p class="dua" data-bind="closingNote"></p>
       <p class="closing__names"><span data-bind="latin"></span></p>

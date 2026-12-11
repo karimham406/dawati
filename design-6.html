@@ -68,7 +68,7 @@ button{font-family:inherit}
   filter:drop-shadow(0 26px 40px rgba(0,0,0,.65));
 }
 .lantern{width:min(46vw,190px); height:auto; display:block}
-.lantern .glass{fill:#221c2c; transition:fill 1s ease}
+.lantern .glass{fill:#241d2f; transition:fill 1s ease}
 .lantern .flame,.lantern .inner-glow{opacity:0; transition:opacity .8s ease}
 .night.is-lit .lantern .glass{fill:#7a4a1c}
 .night.is-lit .lantern .flame{opacity:1; animation:flicker 2.4s ease-in-out infinite}
@@ -79,6 +79,7 @@ button{font-family:inherit}
   70%{transform:translateY(1px) scale(.97); opacity:1}
 }
 .lantern .metal{stroke:var(--amber); fill:none; stroke-width:1.6}
+.lantern .mullion{stroke:rgba(255,179,92,.65); stroke-width:.9; fill:none}
 .lantern .metal-fill{fill:url(#brassGrad)}
 .night__hint{
   position:relative; z-index:2; font-size:12.5px; letter-spacing:.14em; color:var(--dim);
@@ -202,7 +203,7 @@ button{font-family:inherit}
 .wish-status.is-err{color:#f0a0a0}
 
 .closing{text-align:center}
-.closing .lantern-sm{width:34px; margin:0 auto 12px; display:block; color:var(--amber)}
+.closing .lantern-sm{width:40px; margin:0 auto 12px; display:block; color:var(--amber)}
 .dua{font-family:var(--display); font-weight:700; font-size:20px; color:var(--amber-l); margin:0}
 .closing__names{font-family:var(--serif); letter-spacing:.3em; text-transform:uppercase; font-size:10.5px; color:var(--dim); margin-top:14px}
 .foot{font-size:11px; color:var(--dim); opacity:.8; text-align:center; margin-top:30px; line-height:1.9}
@@ -237,7 +238,7 @@ button{font-family:inherit}
   <div class="night__stars" aria-hidden="true"></div>
   <div class="night__glow" aria-hidden="true"></div>
   <button class="lantern-btn" id="openBtn" type="button" aria-label="نوّر الفانوس وافتح الدعوة">
-    <svg class="lantern" viewBox="0 0 120 230" aria-hidden="true">
+    <svg class="lantern" viewBox="0 0 120 240" aria-hidden="true">
       <defs>
         <linearGradient id="brassGrad" x1="0" y1="0" x2="0" y2="1">
           <stop offset="0" stop-color="#ffd9a3"/><stop offset=".5" stop-color="#e09a3e"/><stop offset="1" stop-color="#8f5a16"/>
@@ -246,18 +247,20 @@ button{font-family:inherit}
           <stop offset="0" stop-color="#fff6e0"/><stop offset=".45" stop-color="#ffc06a"/><stop offset="1" stop-color="#ff8a1e" stop-opacity="0"/>
         </radialGradient>
       </defs>
-      <path class="metal" d="M60 0v26" stroke-width="1.4"/>
-      <circle class="metal-fill" cx="60" cy="30" r="5"/>
-      <path class="metal-fill" d="M42 42h36l-5 12H47z"/>
-      <path class="metal" d="M40 56h40l6 68H34z"/>
-      <rect class="glass" x="43" y="60" width="10" height="60" rx="3"/>
-      <rect class="glass" x="55" y="60" width="10" height="60" rx="3"/>
-      <rect class="glass" x="67" y="60" width="10" height="60" rx="3"/>
-      <ellipse class="inner-glow" cx="60" cy="96" rx="24" ry="34" fill="url(#flameGrad)"/>
-      <path class="flame" d="M60 84c5 8 8 12 8 17a8 8 0 01-16 0c0-5 3-9 8-17z" fill="#ffd9a3"/>
-      <path class="metal-fill" d="M34 124h52l-5 14H39z"/>
-      <path class="metal-fill" d="M54 138h12v8H54z"/>
-      <path class="metal-fill" d="M60 146l6 8-6 8-6-8z"/>
+      <path class="metal" d="M60 0v22" stroke-width="1.2"/>
+      <circle class="metal-fill" cx="60" cy="27" r="4.5"/>
+      <path class="metal-fill" d="M52 34h16l-2 5H54z"/>
+      <path class="metal-fill" d="M44 39h32l-6 13H50z"/>
+      <path class="metal" d="M40 52h40l5 86H35z" stroke-width="1.5"/>
+      <rect class="glass" x="44" y="57" width="9.5" height="76" rx="2"/>
+      <rect class="glass" x="55.5" y="57" width="9.5" height="76" rx="2"/>
+      <rect class="glass" x="67" y="57" width="9.5" height="76" rx="2"/>
+      <path class="mullion" d="M55 57v76M66.5 57v76M44 95h32"/>
+      <ellipse class="inner-glow" cx="60" cy="96" rx="25" ry="38" fill="url(#flameGrad)"/>
+      <path class="flame" d="M60 82c3.5 6 6 9.5 6 13a6 6 0 01-12 0c0-3.5 2.5-7 6-13z" fill="#ffd9a3"/>
+      <path class="metal-fill" d="M35 138h50l-5 14H40z"/>
+      <path class="metal-fill" d="M56 152h8v8h-8z"/>
+      <path class="metal-fill" d="M60 160l7 9-7 9-7-9z"/>
     </svg>
   </button>
   <p class="night__hint">دوس على الفانوس</p>
@@ -277,8 +280,9 @@ button{font-family:inherit}
       <h1 class="names"><span data-bind="groom"></span><span class="amp">&amp;</span><span data-bind="bride"></span></h1>
       <p class="latin" data-bind="latin"></p>
       <div class="divider">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true">
-          <path d="M12 3v3M9 7h6l1 8H8zM10 15h4l-.5 4h-3zM12 19v2"/>
+        <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1" aria-hidden="true">
+          <path d="M16 3l3.3 6.8L26 6.6l-3.2 7L29 16l-6.2 2.4L26 25.4l-6.7-3.2L16 29l-3.3-6.8L6 25.4l3.2-7L3 16l6.2-2.4L6 6.6l6.7 3.2z"/>
+          <circle cx="16" cy="16" r="2.6"/>
         </svg>
       </div>
       <p class="dateline" data-bind="dateLine"></p>
@@ -350,8 +354,9 @@ button{font-family:inherit}
     </section>
 
     <section class="section closing reveal">
-      <svg class="lantern-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true">
-        <path d="M12 3v3M9 7h6l1 8H8zM10 15h4l-.5 4h-3zM12 19v2"/>
+      <svg class="lantern-sm" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1" aria-hidden="true">
+        <path d="M16 3l3.3 6.8L26 6.6l-3.2 7L29 16l-6.2 2.4L26 25.4l-6.7-3.2L16 29l-3.3-6.8L6 25.4l3.2-7L3 16l6.2-2.4L6 6.6l6.7 3.2z"/>
+        <circle cx="16" cy="16" r="2.6"/>
       </svg>
       <p class="dua" data-bind="closingNote"></p>
       <p class="closing__names"><span data-bind="latin"></span></p>
