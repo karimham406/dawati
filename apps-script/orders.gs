@@ -23,7 +23,7 @@ var TAB = 'الطلبات';
 var HEADERS = [
   'وقت الطلب', 'كود الطلب', 'التصميم', 'اسم العريس', 'اسم العروسة',
   'تاريخ الفرح', 'الساعة', 'المكان', 'المنطقة', 'تليفون العميل',
-  'الحالة', 'لينك صفحة العميل', 'ملاحظات'
+  'الحالة', 'لينك صفحة العميل', 'ملاحظات', 'الأغنية', 'لينك الخريطة'
 ];
 
 /* ---------- استقبال طلب جديد من الموقع ---------- */
@@ -55,7 +55,9 @@ function doPost(e) {
       String(body.phone || ''),
       'جديد',
       '',
-      ''
+      '',
+      String(body.soundName || body.sound || ''),
+      String(body.maps || '')
     ]);
 
     return out({ ok: true, code: code, row: sh.getLastRow() });
@@ -96,6 +98,8 @@ function doGet(e) {
       status: status,
       pageLink: String(r[11] || ''),
       notes: String(r[12] || ''),
+      sound: String(r[13] || ''),
+      maps: String(r[14] || ''),
       at: r[0] ? new Date(r[0]).toISOString() : ''
     });
   }

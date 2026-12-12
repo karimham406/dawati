@@ -91,6 +91,12 @@
       + '&details=' + encodeURIComponent('دعوة ' + (data.type || ''));
   }
 
+  /* لينك الخريطة: لو العميل بعت لينك بنستخدمه، وإلا بندوّر على المكان والمنطقة */
+  if (!data.maps && (data.venue || data.area)) {
+    data.maps = 'https://www.google.com/maps/search/?api=1&query='
+      + encodeURIComponent([data.venue, data.area].filter(Boolean).join('، '));
+  }
+
   document.querySelectorAll('[data-href="maps"]').forEach(function (el) {
     if (data.maps) el.href = data.maps; else el.style.display = 'none';
   });

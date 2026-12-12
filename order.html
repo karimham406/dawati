@@ -161,6 +161,23 @@ footer .brand{font-size:18px;margin-bottom:2px}
       <div class="err">اكتب رقم تليفون صحيح</div>
     </div>
 
+    <div class="field" id="f-maps">
+      <label for="maps">لينك المكان على جوجل ماب <span class="hint">(اختياري)</span></label>
+      <input id="maps" name="maps" type="url" inputmode="url" autocomplete="off" placeholder="https://maps.app.goo.gl/…">
+      <div class="err">ده مش لينك خريطة. افتح المكان على جوجل ماب وانسخ اللينك.</div>
+    </div>
+
+    <div class="field">
+      <label for="sound">موسيقى الدعوة <span class="hint">(اختياري)</span></label>
+      <select id="sound" name="sound">
+        <option value="">من غير موسيقى</option>
+        <option value="audio/gymnopedie.mp3">جيمنوبيدي — بيانو هادي</option>
+        <option value="audio/clair-de-lune.mp3">ضوء القمر — بيانو حالم</option>
+        <option value="audio/nocturne.mp3">نوكتيرن — بيانو رومانسي</option>
+      </select>
+      <button type="button" class="btn btn--ghost" id="previewBtn" style="margin-top:10px;padding:9px 16px;font-size:13px">اسمع اللي اخترته</button>
+    </div>
+
     <div class="total">
       <span>السعر <span class="was">٥٠٠ جنيه</span></span>
       <b>٢٩٩ جنيه</b>
@@ -267,6 +284,35 @@ footer .brand{font-size:18px;margin-bottom:2px}
   function val(id) { return (document.getElementById(id).value || '').trim(); }
   function mark(id, bad) { document.getElementById(id).classList.toggle('bad', bad); }
 
+  function soundLabel() {
+    var sel2 = document.getElementById('sound');
+    if (!sel2 || !sel2.value) return '';
+    return sel2.options[sel2.selectedIndex].textContent;
+  }
+
+  function mapsOk(v) {
+    if (!v) return true;
+    return /^https?:\/\/(maps\.app\.goo\.gl|goo\.gl\/maps|(www\.)?google\.[a-z.]+\/maps|maps\.google\.[a-z.]+)/i.test(v);
+  }
+
+  var previewAudio = null;
+  var previewBtn = document.getElementById('previewBtn');
+  if (previewBtn) previewBtn.addEventListener('click', function () {
+    var src = val('sound');
+    if (!src) { previewBtn.textContent = 'اختار موسيقى الأول'; return; }
+    if (previewAudio && !previewAudio.paused) {
+      previewAudio.pause(); previewAudio = null;
+      previewBtn.textContent = 'اسمع اللي اخترته';
+      return;
+    }
+    previewAudio = new Audio(src);
+    previewAudio.play().catch(function () {});
+    previewBtn.textContent = 'وقّف';
+    previewAudio.addEventListener('ended', function () {
+      previewBtn.textContent = 'اسمع اللي اخترته';
+    });
+  });
+
   function phoneOk(v) {
     var digits = v.replace(/[^\d]/g, '');
     if (digits.indexOf('0020') === 0) digits = digits.slice(4);
@@ -284,6 +330,8 @@ footer .brand{font-size:18px;margin-bottom:2px}
       'التاريخ: ' + arDate(val('date')) + (val('time') ? ' — ' + arTime(val('time')) : ''),
       'المكان: ' + val('venue') + (val('area') ? '، ' + val('area') : ''),
       'تليفوني: ' + val('phone'),
+      'الموسيقى: ' + (soundLabel() || 'من غير موسيقى'),
+      'لينك المكان: ' + (val('maps') || 'مش محدد'),
       'السعر: ' + PRICE
     ];
     return lines.join('\n');
@@ -310,6 +358,9 @@ footer .brand{font-size:18px;margin-bottom:2px}
       venue: val('venue'),
       area: val('area'),
       phone: val('phone'),
+      maps: val('maps'),
+      sound: val('sound'),
+      soundName: soundLabel(),
       price: '299',
       source: 'order.html'
     };
@@ -343,7 +394,8 @@ footer .brand{font-size:18px;margin-bottom:2px}
       ['f-bride', val('bride').length > 0],
       ['f-date', !!val('date')],
       ['f-venue', val('venue').length > 0],
-      ['f-phone', phoneOk(val('phone'))]
+      ['f-phone', phoneOk(val('phone'))],
+      ['f-maps', mapsOk(val('maps'))]
     ];
     var firstBad = null;
     checks.forEach(function (c) {
@@ -379,7 +431,7 @@ footer .brand{font-size:18px;margin-bottom:2px}
   window.dawatiOrderPreview = function (code) { return orderPayload(code || 'TEST-CODE'); };
 
   /* شيل علامة الخطأ أول ما العميل يصلّح الخانة */
-  ['design', 'groom', 'bride', 'date', 'venue', 'phone'].forEach(function (id) {
+  ['design', 'groom', 'bride', 'date', 'venue', 'phone', 'maps'].forEach(function (id) {
     var el = document.getElementById(id);
     var wrap = el.closest('.field');
     var ev = (el.tagName === 'SELECT' || el.type === 'date') ? 'change' : 'input';
