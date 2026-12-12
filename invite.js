@@ -233,6 +233,25 @@
     }
   };
 
+  /* ---------- زر الطلب في آخر كل دعوة ---------- */
+  if (params.get('thumb') !== '1') {
+    var dn = (location.pathname.match(/design-(\d+)\.html/) || [])[1] || '';
+    var st = document.createElement('style');
+    st.textContent = '.ordercta{padding:26px 18px 100px;text-align:center;font-family:"Almarai",system-ui,sans-serif;direction:rtl;position:relative;z-index:30}'
+      + '.ordercta__card{max-width:420px;margin:0 auto;background:linear-gradient(180deg,rgba(44,22,40,.97),rgba(26,12,24,.97));border:1px solid rgba(201,161,92,.55);border-radius:18px;padding:20px 18px 22px;box-shadow:0 24px 44px -34px rgba(0,0,0,.9)}'
+      + '.ordercta__card p{margin:0 0 2px;color:#f0e3cc;font-size:13.5px;line-height:1.8}'
+      + '.ordercta__card b{display:block;font-family:"Aref Ruqaa",serif;font-weight:400;color:#e6c68a;font-size:20px;line-height:1.6;margin:0 0 14px}'
+      + '.ordercta__btn{display:inline-block;background:linear-gradient(180deg,#d6b276,#b0863f);color:#241020;text-decoration:none;border-radius:100px;padding:13px 26px;font-size:15px;font-weight:700}'
+      + '.ordercta__note{display:block;margin:10px 0 0;font-size:11.5px;color:#c9b49c}';
+    document.head.appendChild(st);
+    var oc = document.createElement('div');
+    oc.className = 'ordercta';
+    oc.innerHTML = '<div class="ordercta__card"><p>عجبتك الدعوة دي؟</p><b>نعملها ليك باسمك وتفاصيلك</b>'
+      + '<a class="ordercta__btn" href="order.html' + (dn ? '?d=' + dn : '') + '">اطلب دعوتك · ٢٩٩ جنيه</a>'
+      + '<span class="ordercta__note">الدفع إنستاباي أو فودافون كاش بعد تأكيد الطلب</span></div>';
+    document.body.appendChild(oc);
+  }
+
   /* ---------- وضع المعاينة (صور التصاميم في صفحة الاختيار) ---------- */
   if (params.get('thumb') === '1') {
     document.documentElement.classList.add('thumb');

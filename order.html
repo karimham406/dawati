@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>اطلب دعوتك — دعوتي</title>
+<meta name="description" content="اطلب دعوة الخطوبة أو الفرح: تختار التصميم، تكتب الأسماء والتاريخ والمكان، وتبعت الطلب على واتساب. الدفع إنستاباي أو فودافون كاش.">
+<meta name="theme-color" content="#faf5ee">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=Almarai:wght@300;400;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --cream:#faf5ee; --ink:#2f2530; --soft:#6f6070; --plum:#5b2c4e; --gold:#a97f45;
+  --line:rgba(169,127,69,.25);
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  background:radial-gradient(120% 60% at 50% 0%,#fffdf9,#faf5ee 55%,#f3ead9);
+  color:var(--ink);font-family:'Almarai',system-ui,sans-serif;
+  -webkit-font-smoothing:antialiased;line-height:1.8;
+}
+a{color:inherit}
+.wrap{max-width:680px;margin:0 auto;padding:0 20px}
+
+header.top{padding:clamp(30px,6vw,52px) 0 6px;text-align:center}
+.brand{font-family:'Aref Ruqaa',serif;font-size:clamp(28px,6vw,38px);color:var(--plum);margin:0}
+.brand a{text-decoration:none}
+.tag{color:var(--soft);font-size:14px;margin:6px auto 0;max-width:460px;line-height:1.9}
+.rule{width:88px;height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent);margin:18px auto 0}
+
+.card{
+  background:#fffdfa;border:1px solid var(--line);border-radius:20px;
+  padding:clamp(18px,4vw,26px);margin:24px 0 0;
+  box-shadow:0 22px 44px -38px rgba(67,32,58,.6);
+}
+.card h2{font-family:'Aref Ruqaa',serif;font-size:clamp(21px,4.6vw,26px);color:var(--plum);margin:0 0 4px;font-weight:400}
+.card .sub{margin:0 0 18px;font-size:13px;color:var(--soft)}
+
+.field{margin:0 0 14px}
+.field label{display:block;font-size:13px;color:var(--plum);margin-bottom:6px;font-weight:700}
+.field .hint{font-weight:400;color:var(--soft);font-size:12px}
+.field input,.field select,.field textarea{
+  width:100%;font-family:inherit;font-size:15px;color:var(--ink);
+  background:#fff;border:1px solid var(--line);border-radius:12px;
+  padding:12px 14px;line-height:1.6;appearance:none;
+}
+.field select{background-image:linear-gradient(45deg,transparent 50%,var(--gold) 50%),linear-gradient(135deg,var(--gold) 50%,transparent 50%);
+  background-position:calc(0% + 18px) calc(50% - 2px),calc(0% + 23px) calc(50% - 2px);
+  background-size:5px 5px,5px 5px;background-repeat:no-repeat;padding-inline-start:38px}
+.field input:focus,.field select:focus,.field textarea:focus{outline:none;border-color:#b98d4c;box-shadow:0 0 0 3px rgba(169,127,69,.15)}
+.field.bad input,.field.bad select{border-color:#b0736a;background:#fff8f6}
+.field .err{display:none;color:#a4523f;font-size:12px;margin-top:5px}
+.field.bad .err{display:block}
+.two{display:grid;gap:0 12px;grid-template-columns:1fr 1fr}
+@media (max-width:460px){.two{grid-template-columns:1fr}}
+
+.total{
+  display:flex;align-items:center;justify-content:space-between;gap:10px;
+  border-top:1px dashed var(--line);border-bottom:1px dashed var(--line);
+  padding:12px 2px;margin:6px 0 16px;font-size:13.5px;color:var(--soft);
+}
+.total b{font-family:'Aref Ruqaa',serif;font-size:22px;color:var(--plum);font-weight:400}
+.total .was{color:#b0736a;text-decoration:line-through;font-size:13px;margin-inline-start:6px}
+
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;
+  border-radius:100px;padding:11px 20px;font-size:14px;border:1px solid #b98d4c;cursor:pointer;
+  font-family:inherit;
+}
+.btn--gold{background:linear-gradient(180deg,#d6b276,#b0863f);color:#fffdf6;box-shadow:0 10px 22px -18px rgba(67,32,58,.8)}
+.btn--ghost{background:#fff;color:var(--plum);border-color:var(--line)}
+.btn--wide{width:100%;padding:15px 20px;font-size:15.5px}
+.btn--wa{background:linear-gradient(180deg,#d6b276,#b0863f)}
+
+.note{background:#fbf3e4;border:1px solid var(--line);border-radius:16px;padding:16px 18px;margin:16px 0 0}
+.note h3{margin:0 0 6px;font-size:14px;color:var(--plum)}
+.note p{margin:0;font-size:13px;color:var(--soft);line-height:1.95}
+.note ol{margin:6px 0 0;padding-inline-start:18px;font-size:13px;color:var(--soft);line-height:1.95}
+
+.fallback{margin:14px 0 0;font-size:13px;color:var(--soft)}
+.fallback summary{cursor:pointer;color:var(--plum)}
+.fallback .box{
+  margin-top:10px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 14px;
+  font-size:13px;white-space:pre-wrap;word-break:break-word;color:var(--ink);
+}
+.fallback .num{font-weight:700;color:var(--plum);direction:ltr;unicode-bidi:embed}
+
+.back{display:block;text-align:center;margin:22px 0 0;font-size:13px;color:var(--soft);text-decoration:none}
+
+footer{padding:30px 0 44px;text-align:center;color:var(--soft);font-size:12px;opacity:.85;margin-top:14px}
+footer .brand{font-size:18px;margin-bottom:2px}
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <header class="top">
+    <h1 class="brand"><a href="index.html">دعوتي</a></h1>
+    <p class="tag">املأ بياناتك، وابعت الطلب على واتساب. بنجهّزلك لينك دعوتك باسمك وتفاصيلك.</p>
+    <div class="rule"></div>
+  </header>
+
+  <form class="card" id="orderForm" novalidate>
+    <h2>اطلب دعوتك</h2>
+    <p class="sub">كل البيانات دي بندخلها في التصميم اللي هتختاره.</p>
+
+    <div class="field" id="f-design">
+      <label for="design">التصميم</label>
+      <select id="design" name="design"></select>
+      <div class="err">اختار التصميم الأول</div>
+    </div>
+
+    <div class="two">
+      <div class="field" id="f-groom">
+        <label for="groom">اسم العريس</label>
+        <input id="groom" name="groom" type="text" autocomplete="off" placeholder="كريم">
+        <div class="err">اكتب اسم العريس</div>
+      </div>
+      <div class="field" id="f-bride">
+        <label for="bride">اسم العروسة</label>
+        <input id="bride" name="bride" type="text" autocomplete="off" placeholder="بسمة">
+        <div class="err">اكتب اسم العروسة</div>
+      </div>
+    </div>
+
+    <div class="two">
+      <div class="field" id="f-date">
+        <label for="date">تاريخ الفرح</label>
+        <input id="date" name="date" type="date">
+        <div class="err">اختار تاريخ الفرح</div>
+      </div>
+      <div class="field" id="f-time">
+        <label for="time">الساعة <span class="hint">(اختياري)</span></label>
+        <input id="time" name="time" type="time">
+      </div>
+    </div>
+
+    <div class="field" id="f-venue">
+      <label for="venue">مكان الفرح</label>
+      <input id="venue" name="venue" type="text" autocomplete="off" placeholder="قاعة الفرح">
+      <div class="err">اكتب مكان الفرح</div>
+    </div>
+
+    <div class="field">
+      <label for="area">المنطقة <span class="hint">(اختياري، بس بتساعدنا نحط الخريطة)</span></label>
+      <input id="area" name="area" type="text" autocomplete="off" placeholder="نزلة السمان، الهرم">
+    </div>
+
+    <div class="field" id="f-phone">
+      <label for="phone">تليفونك على واتساب</label>
+      <input id="phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="01xxxxxxxxx">
+      <div class="err">اكتب رقم تليفون صحيح</div>
+    </div>
+
+    <div class="total">
+      <span>السعر <span class="was">٥٠٠ جنيه</span></span>
+      <b>٢٩٩ جنيه</b>
+    </div>
+
+    <button class="btn btn--gold btn--wide" type="submit">كمّل الطلب على واتساب</button>
+
+    <details class="fallback" id="fallback">
+      <summary>واتساب مفتحش؟</summary>
+      <div class="box" id="fallbackText"></div>
+      <p style="margin:10px 0 0;font-size:13px;color:var(--soft)">ابعت الرسالة دي على واتساب: <span class="num">01148551234</span></p>
+    </details>
+
+    <a class="back" href="index.html">أو ارجع تشوف التصاميم العشرة</a>
+  </form>
+
+  <div class="card">
+    <h2>الدفع والتسليم</h2>
+    <div class="note">
+      <h3>الدفع يدوي وآمن</h3>
+      <p>مفيش دفع أونلاين على الموقع. بعد ما تبعت الطلب على واتساب، بنبعتلك بيانات الدفع: <b>إنستاباي</b> أو <b>فودافون كاش</b>.</p>
+      <ol>
+        <li>تبعت الطلب على واتساب ببياناتك.</li>
+        <li>نأكدلك الطلب ونبعتلك بيانات الدفع.</li>
+        <li>أول ما الدفع يوصل، بنجهّز لينك دعوتك وتبعتهولك جاهز تبعته لكل الناس.</li>
+      </ol>
+    </div>
+  </div>
+
+  <footer>
+    <div class="brand">دعوتي</div>
+    دعوات إلكترونية · القاهرة
+  </footer>
+</div>
+
+<script>
+(function () {
+  var WA_NUMBER = '201148551234';        /* 01148551234 — ٢٠١١٤٨٥٥١٢٣٤ */
+  var PRICE = '٢٩٩ جنيه';
+
+  var DESIGNS = [
+    { n: 1,  name: 'كلاسيك' },
+    { n: 2,  name: 'ليلي' },
+    { n: 3,  name: 'وردي' },
+    { n: 4,  name: 'مشربية' },
+    { n: 5,  name: 'قصاصة' },
+    { n: 6,  name: 'فانوس' },
+    { n: 7,  name: 'شباك' },
+    { n: 8,  name: 'ليالي' },
+    { n: 9,  name: 'ليلة الفوانيس' },
+    { n: 10, name: 'جواب' }
+  ];
+
+  var sel = document.getElementById('design');
+  DESIGNS.forEach(function (d) {
+    var o = document.createElement('option');
+    o.value = String(d.n);
+    o.textContent = 'التصميم ' + arNum(d.n) + ' — ' + d.name;
+    sel.appendChild(o);
+  });
+
+  var preset = new URLSearchParams(location.search).get('d');
+  if (preset && DESIGNS.some(function (d) { return String(d.n) === preset; })) sel.value = preset;
+
+  function arNum(n) {
+    return new Intl.NumberFormat('ar-EG', { useGrouping: false }).format(n);
+  }
+
+  function designName(n) {
+    var d = DESIGNS.filter(function (x) { return String(x.n) === String(n); })[0];
+    return d ? ('التصميم ' + arNum(d.n) + ' — ' + d.name) : '';
+  }
+
+  function arDate(v) {
+    if (!v) return '';
+    var d = new Date(v + 'T00:00:00+02:00');
+    if (isNaN(d.getTime())) return v;
+    return new Intl.DateTimeFormat('ar-EG', {
+      weekday: 'long', day: 'numeric', month: 'long', year: 'numeric', timeZone: 'Africa/Cairo'
+    }).format(d);
+  }
+
+  function arTime(v) {
+    if (!v) return '';
+    var parts = v.split(':');
+    var hh = parseInt(parts[0], 10), mm = parts[1] || '00';
+    var h12 = hh % 12 === 0 ? 12 : hh % 12;
+    return arNum(h12) + (mm === '00' ? '' : ':' + arNum(parseInt(mm, 10))) + ' ' + (hh >= 12 ? 'مساءً' : 'صباحاً');
+  }
+
+  var form = document.getElementById('orderForm');
+  var fallback = document.getElementById('fallback');
+  var fallbackText = document.getElementById('fallbackText');
+
+  function val(id) { return (document.getElementById(id).value || '').trim(); }
+  function mark(id, bad) { document.getElementById(id).classList.toggle('bad', bad); }
+
+  function phoneOk(v) {
+    var digits = v.replace(/[^\d]/g, '');
+    if (digits.indexOf('0020') === 0) digits = digits.slice(4);
+    if (digits.indexOf('20') === 0 && digits.length === 12) digits = '0' + digits.slice(2);
+    return /^01[0125]\d{8}$/.test(digits);
+  }
+
+  function buildMessage() {
+    var lines = [
+      'طلب دعوة جديدة — دعوتي',
+      designName(val('design')),
+      'العريس: ' + val('groom'),
+      'العروسة: ' + val('bride'),
+      'التاريخ: ' + arDate(val('date')) + (val('time') ? ' — ' + arTime(val('time')) : ''),
+      'المكان: ' + val('venue') + (val('area') ? '، ' + val('area') : ''),
+      'تليفوني: ' + val('phone'),
+      'السعر: ' + PRICE
+    ];
+    return lines.join('\n');
+  }
+
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var checks = [
+      ['f-design', !!val('design')],
+      ['f-groom', val('groom').length > 0],
+      ['f-bride', val('bride').length > 0],
+      ['f-date', !!val('date')],
+      ['f-venue', val('venue').length > 0],
+      ['f-phone', phoneOk(val('phone'))]
+    ];
+    var firstBad = null;
+    checks.forEach(function (c) {
+      mark(c[0], !c[1]);
+      if (!c[1] && !firstBad) firstBad = c[0];
+    });
+    if (firstBad) {
+      var el = document.getElementById(firstBad);
+      el.scrollIntoView({ block: 'center', behavior: 'smooth' });
+      var input = el.querySelector('input,select');
+      if (input) input.focus({ preventScroll: true });
+      return;
+    }
+
+    var text = buildMessage();
+    var url = 'https://wa.me/' + WA_NUMBER + '?text=' + encodeURIComponent(text);
+    fallbackText.textContent = text;
+    fallback.open = true;
+    window.open(url, '_blank', 'noopener');
+  });
+
+  /* شيل علامة الخطأ أول ما العميل يصلّح الخانة */
+  ['design', 'groom', 'bride', 'date', 'venue', 'phone'].forEach(function (id) {
+    var el = document.getElementById(id);
+    var wrap = el.closest('.field');
+    var ev = (el.tagName === 'SELECT' || el.type === 'date') ? 'change' : 'input';
+    el.addEventListener(ev, function () { wrap.classList.remove('bad'); });
+  });
+})();
+</script>
+</body>
+</html>
