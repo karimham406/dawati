@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>رسالة لك</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#fdf7f1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Almarai:wght@300;400;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#fdf7f1; --cream:#f8eee5; --blush:#f0d9cf; --rose:#a9655e; --wine:#7b3f3a;
+  --ink:#3c2b28; --soft:#8d736a; --gold:#c79a63; --line:rgba(169,101,94,.18);
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  background:radial-gradient(120% 50% at 50% 0%,#fffaf5,var(--paper) 45%,#f6ebe1);
+  color:var(--ink);font-family:'Almarai',system-ui,sans-serif;line-height:1.9;
+  -webkit-font-smoothing:antialiased;
+}
+body::before{
+  content:'';position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.5;
+  background-image:radial-gradient(rgba(169,101,94,.06) 1px,transparent 1px);
+  background-size:5px 5px;
+}
+main{position:relative;z-index:1}
+
+/* شريط التقدّم */
+.bar{position:fixed;inset-inline:0;top:0;height:2px;background:transparent;z-index:20}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#e2b3a8,var(--rose))}
+
+/* الأقسام */
+.sec{
+  min-height:100svh;padding:clamp(64px,14vw,110px) clamp(20px,6vw,28px) clamp(80px,14vw,120px);
+  display:flex;flex-direction:column;justify-content:center;position:relative;
+}
+.sec + .sec{border-top:1px solid var(--line)}
+.num{
+  font-size:11px;letter-spacing:.34em;color:var(--gold);margin:0 0 10px;text-align:center;
+}
+h2{
+  font-family:'Amiri',serif;font-weight:400;font-size:clamp(26px,7vw,34px);
+  color:var(--wine);text-align:center;margin:0 0 clamp(22px,5vw,34px);
+}
+
+/* الغلاف */
+.cover{text-align:center}
+.kicker{
+  font-size:12px;letter-spacing:.4em;color:var(--rose);margin:0 0 18px;
+}
+.cover__name{
+  font-family:'Amiri',serif;font-weight:400;font-size:clamp(56px,20vw,86px);
+  color:var(--wine);margin:0;line-height:1.1;
+}
+.cover__heart{
+  width:34px;height:34px;margin:18px auto 0;opacity:.55;display:block;color:var(--rose);
+}
+.cover__line{
+  font-family:'Amiri',serif;font-size:clamp(16px,4.4vw,19px);color:var(--soft);
+  margin:22px auto 0;max-width:300px;line-height:1.9;
+}
+.cover__date{
+  font-size:12.5px;letter-spacing:.16em;color:var(--gold);margin:20px 0 0;
+}
+
+/* الرسالة */
+.paper{
+  background:linear-gradient(180deg,#fffdf9,#fdf6ee);
+  border:1px solid var(--line);border-radius:4px;
+  padding:clamp(24px,6vw,34px) clamp(20px,5vw,30px);
+  box-shadow:0 30px 60px -46px rgba(90,50,45,.7), 0 1px 0 #fff inset;
+  position:relative;max-width:520px;margin:0 auto;
+}
+.paper::before{
+  content:'';position:absolute;inset:8px;border:1px solid rgba(199,154,99,.22);
+  border-radius:2px;pointer-events:none;
+}
+.paper__to{
+  font-family:'Amiri',serif;font-size:clamp(19px,5vw,22px);color:var(--wine);
+  margin:0 0 16px;text-align:start;
+}
+.paper p{
+  font-family:'Amiri',serif;font-size:clamp(16.5px,4.5vw,18.5px);line-height:2.15;
+  color:#453330;margin:0 0 16px;text-align:start;
+}
+.paper p:last-child{margin-bottom:0}
+.paper__sign{
+  font-family:'Amiri',serif;font-style:italic;font-size:clamp(18px,4.8vw,21px);
+  color:var(--rose);margin:22px 0 0;text-align:end;
+}
+
+/* الصور */
+.polaroids{display:flex;flex-direction:column;align-items:center;gap:clamp(16px,4vw,22px);max-width:420px;margin:0 auto}
+.pol{
+  background:#fffdfa;padding:12px 12px 0;border-radius:3px;width:min(300px,88%);
+  box-shadow:0 24px 44px -34px rgba(90,50,45,.8);position:relative;
+}
+.pol:nth-child(odd){--rot:-2.2deg}
+.pol:nth-child(even){--rot:1.8deg;margin-inline-start:auto;margin-inline-end:6%}
+.pol:nth-child(3n){margin-inline-start:6%;margin-inline-end:auto}
+.pol.reveal{transform:translateY(18px) rotate(var(--rot,0deg))}
+.pol.reveal.in{transform:rotate(var(--rot,0deg))}
+.pol__img{
+  width:100%;aspect-ratio:4/5;border-radius:2px;overflow:hidden;
+  background:linear-gradient(150deg,#f7e3da,#efd2c6 55%,#f8e8df);
+  display:flex;align-items:center;justify-content:center;
+  border:1px dashed rgba(169,101,94,.35);
+}
+.pol__img img{width:100%;height:100%;object-fit:cover;display:block}
+.pol__empty{font-size:11px;letter-spacing:.22em;color:rgba(139,114,104,.65)}
+.pol__cap{
+  font-family:'Amiri',serif;font-size:14.5px;color:var(--soft);text-align:center;
+  padding:12px 4px 16px;margin:0;
+}
+
+/* الصفحة اللعبة */
+.cards{display:flex;flex-direction:column;gap:12px;max-width:440px;margin:0 auto}
+.card{
+  font-family:inherit;text-align:start;cursor:pointer;
+  background:#fffdfa;border:1px solid var(--line);border-radius:16px;
+  padding:16px 18px;color:var(--ink);font-size:14.5px;
+  box-shadow:0 18px 36px -34px rgba(90,50,45,.8);
+  transition:background .35s ease,border-color .35s ease,transform .18s ease;
+}
+.card:active{transform:scale(.995)}
+.card__q{display:flex;align-items:center;gap:10px;color:var(--wine);font-weight:700;font-size:14px}
+.card__q span{flex:1}
+.card__plus{
+  width:20px;height:20px;flex:0 0 20px;border-radius:50%;border:1px solid var(--line);
+  display:grid;place-items:center;color:var(--rose);font-size:14px;line-height:1;
+  transition:transform .3s ease;
+}
+.card__a{
+  font-family:'Amiri',serif;font-size:16px;color:#4a3733;line-height:2;
+  max-height:0;overflow:hidden;opacity:0;transition:max-height .45s ease,opacity .35s ease,margin .35s ease;
+  margin:0;
+}
+.card.is-open{background:#fdf3ec;border-color:rgba(169,101,94,.3)}
+.card.is-open .card__a{max-height:220px;opacity:1;margin-top:10px}
+.card.is-open .card__plus{transform:rotate(45deg)}
+
+/* الختام */
+.close{text-align:center}
+.close__line{
+  font-family:'Amiri',serif;font-size:clamp(21px,6vw,27px);color:var(--wine);
+  margin:0 auto 26px;max-width:320px;line-height:1.8;
+}
+.close__from{font-size:13px;color:var(--soft);letter-spacing:.06em;margin:0}
+.close__from b{font-family:'Amiri',serif;font-size:22px;color:var(--rose);font-weight:400;display:block;margin-top:6px}
+.close__date{font-size:12px;color:var(--gold);letter-spacing:.16em;margin:18px 0 0}
+.close__rule{width:70px;height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent);margin:22px auto}
+
+/* إشارة السحب */
+.cue{
+  position:fixed;inset-inline:0;bottom:18px;display:flex;flex-direction:column;align-items:center;gap:6px;
+  color:var(--soft);font-size:11.5px;letter-spacing:.2em;z-index:15;pointer-events:none;
+  transition:opacity .5s ease;opacity:0;
+}
+.cue.is-on{opacity:.85}
+.cue svg{width:16px;height:16px;animation:bob 1.9s ease-in-out infinite;color:var(--rose)}
+@keyframes bob{0%,100%{transform:translateY(0);opacity:.5}50%{transform:translateY(5px);opacity:1}}
+
+/* الموسيقى */
+.music{
+  position:fixed;inset-inline-start:14px;bottom:16px;z-index:16;
+  width:40px;height:40px;border-radius:50%;border:1px solid var(--line);
+  background:rgba(255,253,250,.9);color:var(--rose);display:grid;place-items:center;
+  cursor:pointer;opacity:.75;transition:opacity .3s ease;
+}
+.music:hover{opacity:1}
+.music.is-on{opacity:1;background:#fff}
+.music svg{width:16px;height:16px}
+
+/* الظهور مع السحب */
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .9s ease,transform .9s ease}
+.reveal.in{opacity:1;transform:none}
+
+@media (prefers-reduced-motion:reduce){
+  .reveal{opacity:1;transform:none;transition:none}
+  .cue svg{animation:none}
+}
+</style>
+</head>
+<body>
+
+<div class="bar"><i id="barFill"></i></div>
+
+<main id="story">
+
+  <section class="sec cover" id="s1">
+    <p class="kicker reveal" data-bind="kicker">رسالة لك</p>
+    <h1 class="cover__name reveal" data-bind="to">بسمة</h1>
+    <svg class="cover__heart reveal" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.1" aria-hidden="true">
+      <path d="M12 20s-7-4.6-7-9.2A4 4 0 0 1 12 8a4 4 0 0 1 7 2.8C19 15.4 12 20 12 20z"/>
+    </svg>
+    <p class="cover__line reveal" data-bind="coverLine"></p>
+    <p class="cover__date reveal" data-bind="dateLine"></p>
+  </section>
+
+  <section class="sec" id="s2">
+    <p class="num reveal">١</p>
+    <h2 class="reveal">الرسالة</h2>
+    <div class="paper reveal">
+      <p class="paper__to" data-bind="letterTitle"></p>
+      <div data-letter></div>
+      <p class="paper__sign" data-bind="signature"></p>
+    </div>
+  </section>
+
+  <section class="sec" id="s3">
+    <p class="num reveal">٢</p>
+    <h2 class="reveal">صورنا</h2>
+    <div class="polaroids" data-photos></div>
+  </section>
+
+  <section class="sec" id="s4">
+    <p class="num reveal">٣</p>
+    <h2 class="reveal" data-bind="playfulTitle"></h2>
+    <div class="cards" data-playful></div>
+  </section>
+
+  <section class="sec close" id="s5">
+    <p class="close__line reveal" data-bind="closing"></p>
+    <div class="close__rule reveal"></div>
+    <p class="close__from reveal">من<b data-bind="from"></b></p>
+    <p class="close__date reveal" data-bind="dateLine"></p>
+  </section>
+
+</main>
+
+<div class="cue" id="cue">
+  <span>كمّل</span>
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+</div>
+
+<button class="music" id="musicBtn" aria-label="الموسيقى" type="button">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true">
+    <path d="M9 18V6l10-2v12"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="16" r="2.5"/>
+  </svg>
+</button>
+
+<script>document.write('<script src="letters.js?v=' + Date.now() + '"><\/script>');</script>
+<script>
+(function () {
+  'use strict';
+  var params = new URLSearchParams(location.search);
+  var slug = params.get('l') || 'karim-basma';
+  var L = (window.INVITE_LETTERS || {})[slug];
+
+  if (!L) {
+    document.getElementById('story').innerHTML =
+      '<section class="sec"><h2>الرسالة مش موجودة</h2></section>';
+    return;
+  }
+
+  /* التاريخ */
+  var dateLine = L.dateLine;
+  if (!dateLine && L.dateISO) {
+    var d = new Date(L.dateISO + 'T12:00:00+02:00');
+    if (!isNaN(d.getTime())) {
+      dateLine = new Intl.DateTimeFormat('ar-EG', {
+        day: 'numeric', month: 'long', year: 'numeric', timeZone: 'Africa/Cairo'
+      }).format(d);
+    }
+  }
+  document.title = 'رسالة إلى ' + (L.to || '');
+
+  /* النصوص */
+  var fields = { kicker: L.kicker, to: L.to, coverLine: L.coverLine, dateLine: dateLine,
+                 letterTitle: L.letterTitle, signature: L.signature,
+                 playfulTitle: L.playfulTitle, closing: L.closing, from: L.from };
+  document.querySelectorAll('[data-bind]').forEach(function (el) {
+    var v = fields[el.getAttribute('data-bind')];
+    if (v) el.textContent = v;
+  });
+
+  /* فقرات الرسالة */
+  var letterBox = document.querySelector('[data-letter]');
+  (L.letter || []).forEach(function (para) {
+    var p = document.createElement('p');
+    p.textContent = para;
+    letterBox.appendChild(p);
+  });
+
+  /* الصور */
+  var photosBox = document.querySelector('[data-photos]');
+  (L.photos || []).forEach(function (src, i) {
+    var fig = document.createElement('figure');
+    fig.className = 'pol reveal';
+    var holder = document.createElement('div');
+    holder.className = 'pol__img';
+    if (src) {
+      var img = document.createElement('img');
+      img.src = src;
+      img.alt = '';
+      img.loading = 'lazy';
+      holder.appendChild(img);
+    } else {
+      var ph = document.createElement('span');
+      ph.className = 'pol__empty';
+      ph.textContent = 'مكان صورة';
+      holder.appendChild(ph);
+    }
+    var cap = document.createElement('figcaption');
+    cap.className = 'pol__cap';
+    cap.textContent = (L.photoCaptions || [])[i] || '';
+    fig.appendChild(holder);
+    if (cap.textContent) fig.appendChild(cap);
+    photosBox.appendChild(fig);
+  });
+
+  /* الصفحة اللعبة */
+  var cardsBox = document.querySelector('[data-playful]');
+  (L.playful || []).forEach(function (item) {
+    var btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'card reveal';
+    var q = document.createElement('div');
+    q.className = 'card__q';
+    var span = document.createElement('span');
+    span.textContent = item.q;
+    var plus = document.createElement('i');
+    plus.className = 'card__plus';
+    plus.textContent = '+';
+    q.appendChild(span);
+    q.appendChild(plus);
+    var a = document.createElement('p');
+    a.className = 'card__a';
+    a.textContent = item.a;
+    btn.appendChild(q);
+    btn.appendChild(a);
+    btn.addEventListener('click', function () { btn.classList.toggle('is-open'); });
+    cardsBox.appendChild(btn);
+  });
+
+  /* الموسيقى */
+  var musicBtn = document.getElementById('musicBtn');
+  if (!L.music) {
+    musicBtn.style.display = 'none';
+  } else {
+    var audio = new Audio(L.music);
+    audio.loop = true;
+    musicBtn.addEventListener('click', function () {
+      if (audio.paused) { audio.play().catch(function () {}); musicBtn.classList.add('is-on'); }
+      else { audio.pause(); musicBtn.classList.remove('is-on'); }
+    });
+  }
+
+  /* الظهور مع السحب */
+  var els = [].slice.call(document.querySelectorAll('.reveal'));
+  if (!('IntersectionObserver' in window)) {
+    els.forEach(function (el) { el.classList.add('in'); });
+  } else {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+      });
+    }, { rootMargin: '0px 0px -10% 0px', threshold: 0.08 });
+    els.forEach(function (el) { io.observe(el); });
+  }
+
+  /* شريط التقدّم + إشارة السحب */
+  var fill = document.getElementById('barFill');
+  var cue = document.getElementById('cue');
+  function onScroll() {
+    var h = document.documentElement;
+    var max = h.scrollHeight - h.clientHeight;
+    var p = max > 0 ? h.scrollTop / max : 0;
+    fill.style.width = (p * 100).toFixed(1) + '%';
+    var nearEnd = p > 0.93;
+    cue.classList.toggle('is-on', !nearEnd && h.scrollTop > 40);
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+  setTimeout(function () { cue.classList.add('is-on'); }, 1600);
+})();
+</script>
+</body>
+</html>
