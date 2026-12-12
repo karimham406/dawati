@@ -242,6 +242,31 @@ window.INVITE_CUSTOMERS = {
     sheetUrl: '',
     photosUrl: '',
     music: ''
+  },
+
+  /* ---------- العميل ١٠: تصميم ٢ (ليلي) — محمد وساره (أول أوردر) ---------- */
+  'mohamed-sara': {
+    design: 2,
+    type: 'فرح',
+    groom: 'محمد',
+    bride: 'ساره',
+    latin: 'Mohamed & Sara',
+    dateISO: '2026-12-30T07:00:00+02:00',
+    venue: 'البيت',
+    area: 'التجمع الخامس',
+    maps: 'https://www.google.com/maps/search/?api=1&query=%D8%A7%D9%84%D8%AA%D8%AC%D9%85%D8%B9+%D8%A7%D9%84%D8%AE%D8%A7%D9%85%D8%B3%D8%8C+%D8%A7%D9%84%D9%82%D8%A7%D9%87%D8%B1%D8%A9',
+    photo: '',
+    inviteLine: 'بنفرح ونفرحكم معانا، ونفسنا تكونوا أول الناس',
+    storyTitle: 'الفرحة',
+    story: [
+      'يوم فرحنا قرّب، وأحلى حاجة فيه إنكم تكونوا معانا',
+      'من غيركم اليوم ناقص، وجودكم بيكمّله'
+    ],
+    storyEn: '',
+    closingNote: 'مستنيينكم تنورونا',
+    sheetUrl: '',
+    photosUrl: '',
+    music: ''
   }
 
 };
