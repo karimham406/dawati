@@ -84,6 +84,8 @@ header.top{padding:clamp(30px,6vw,52px) 0 6px;text-align:center}
 .pay__num{direction:ltr;unicode-bidi:embed;font-weight:700;color:var(--ink);letter-spacing:.02em}
 .note ol{margin:6px 0 0;padding-inline-start:18px;font-size:13px;color:var(--soft);line-height:1.95}
 
+.sent{display:none;margin:12px 0 0;font-size:13px;color:var(--plum);text-align:center;line-height:1.9}
+.sent.is-on{display:block}
 .fallback{margin:14px 0 0;font-size:13px;color:var(--soft)}
 .fallback summary{cursor:pointer;color:var(--plum)}
 .fallback .box{
@@ -165,6 +167,7 @@ footer .brand{font-size:18px;margin-bottom:2px}
     </div>
 
     <button class="btn btn--gold btn--wide" type="submit">كمّل الطلب على واتساب</button>
+    <p class="sent" id="sent"></p>
 
     <details class="fallback" id="fallback">
       <summary>واتساب مفتحش؟</summary>
@@ -200,8 +203,12 @@ footer .brand{font-size:18px;margin-bottom:2px}
 
 <script>
 (function () {
-  var WA_NUMBER = '201148551234';        /* 01148551234 — ٢٠١١٤٨٥٥١٢٣٤ */
+  var WA_NUMBER = '201148551234';        /* 01148551234 — ٢٠١٤٨٥٥١٢٣٤ */
   var PRICE = '٢٩٩ جنيه';
+
+  /* لينك استقبال الطلبات (Google Apps Script Web App).
+     فاضي = الطلب بيروح واتساب بس. بعد النشر بنحط اللينك اللي آخره /exec هنا. */
+  var ORDER_ENDPOINT = '';
 
   var DESIGNS = [
     { n: 1,  name: 'كلاسيك' },
@@ -267,9 +274,10 @@ footer .brand{font-size:18px;margin-bottom:2px}
     return /^01[0125]\d{8}$/.test(digits);
   }
 
-  function buildMessage() {
+  function buildMessage(code) {
     var lines = [
       'طلب دعوة جديدة — دعوتي',
+      'كود الطلب: ' + code,
       designName(val('design')),
       'العريس: ' + val('groom'),
       'العروسة: ' + val('bride'),
@@ -279,6 +287,52 @@ footer .brand{font-size:18px;margin-bottom:2px}
       'السعر: ' + PRICE
     ];
     return lines.join('\n');
+  }
+
+  function orderCode() {
+    var d = new Date();
+    function p(n) { return (n < 10 ? '0' : '') + n; }
+    var stamp = String(d.getFullYear()).slice(2) + p(d.getMonth() + 1) + p(d.getDate());
+    var rnd = Math.random().toString(36).slice(2, 6).toUpperCase();
+    return 'ORD-' + stamp + '-' + rnd;
+  }
+
+  function orderPayload(code) {
+    return {
+      code: code,
+      design: designName(val('design')),
+      designNo: val('design'),
+      groom: val('groom'),
+      bride: val('bride'),
+      date: val('date'),
+      dateText: arDate(val('date')),
+      time: val('time'),
+      venue: val('venue'),
+      area: val('area'),
+      phone: val('phone'),
+      price: '299',
+      source: 'order.html'
+    };
+  }
+
+  /* بنبعت الطلب للشيت قبل ما نفتح واتساب. sendBeacon بيكمّل البعت
+     حتى لو الصفحة سابت أو واتساب فتح — ومش محتاج قراءة رد. */
+  function sendOrder(data) {
+    if (!ORDER_ENDPOINT) return;
+    var body = JSON.stringify(data);
+    try {
+      if (navigator.sendBeacon) {
+        var blob = new Blob([body], { type: 'text/plain;charset=utf-8' });
+        if (navigator.sendBeacon(ORDER_ENDPOINT, blob)) return;
+      }
+    } catch (err) {}
+    try {
+      fetch(ORDER_ENDPOINT, {
+        method: 'POST', mode: 'no-cors', keepalive: true,
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: body
+      });
+    } catch (err) {}
   }
 
   form.addEventListener('submit', function (e) {
@@ -304,10 +358,18 @@ footer .brand{font-size:18px;margin-bottom:2px}
       return;
     }
 
-    var text = buildMessage();
+    var code = orderCode();
+    sendOrder(orderPayload(code));
+
+    var text = buildMessage(code);
     var url = 'https://wa.me/' + WA_NUMBER + '?text=' + encodeURIComponent(text);
     fallbackText.textContent = text;
     fallback.open = true;
+
+    var sent = document.getElementById('sent');
+    sent.textContent = 'كود طلبك: ' + code + ' — سجّلناه، وواتساب هيفتح بالرسالة. لو مفتحش، الرسالة موجودة تحت.';
+    sent.classList.add('is-on');
+
     window.open(url, '_blank', 'noopener');
   });
 
