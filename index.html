@@ -256,7 +256,8 @@ footer .brand{font-size:20px;margin-bottom:4px}
   </footer>
 </div>
 
-<script src="customers.js"></script>
+<script>/* بنحمّل البيانات بنسخة جديدة كل مرة، عشان مفيش متصفح يفضل شايل نسخة قديمة */
+document.write('<script src="customers.js?v=' + Date.now() + '"><\/script>');</script>
 <script>
 (function () {
   var slug = new URLSearchParams(location.search).get('c');

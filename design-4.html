@@ -373,8 +373,10 @@ button{font-family:inherit}
   <svg class="off" viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9H4zm12.5 3l2.5 2.5 2.5-2.5 1 1L20 15.5 22.5 18l-1 1L19 16.5 16.5 19l-1-1 2.5-2.5L15.5 13z"/></svg>
 </button>
 
-<script src="customers.js"></script>
-<script src="invite.js"></script>
+<script>/* بنحمّل البيانات بنسخة جديدة كل مرة، عشان مفيش متصفح يفضل شايل نسخة قديمة */
+document.write('<script src="customers.js?v=' + Date.now() + '"><\/script>');</script>
+<script>/* بنحمّل البيانات بنسخة جديدة كل مرة، عشان مفيش متصفح يفضل شايل نسخة قديمة */
+document.write('<script src="invite.js?v=' + Date.now() + '"><\/script>');</script>
 <script>
 (function () {
   var curtain = document.getElementById('curtain');
