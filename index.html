@@ -262,9 +262,29 @@ document.write('<script src="customers.js?v=' + Date.now() + '"><\/script>');</s
 (function () {
   var slug = new URLSearchParams(location.search).get('c');
   if (!slug) return;
-  var c = window.INVITE_CUSTOMERS && window.INVITE_CUSTOMERS[slug];
-  if (!c) { document.documentElement.classList.remove('routing'); return; }
-  location.replace('design-' + (c.design || 1) + '.html?c=' + encodeURIComponent(slug));
+
+  function open(map) {
+    var c = map && map[slug];
+    if (!c) return false;
+    location.replace('design-' + (c.design || 1) + '.html?c=' + encodeURIComponent(slug));
+    return true;
+  }
+
+  /* لو البيانات اللي في المتصفح قديمة، بنجيب الملف تاني من غير كاش ونحاول تاني */
+  function retry() {
+    fetch('customers.js?fresh=' + Date.now(), { cache: 'no-store' })
+      .then(function (r) { return r.text(); })
+      .then(function (txt) {
+        var box = {};
+        new Function('window', txt)(box);
+        if (open(box.INVITE_CUSTOMERS)) return;
+        document.documentElement.classList.remove('routing');
+      })
+      .catch(function () { document.documentElement.classList.remove('routing'); });
+  }
+
+  if (open(window.INVITE_CUSTOMERS)) return;
+  retry();
 })();
 </script>
 </body>
