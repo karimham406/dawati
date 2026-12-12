@@ -367,11 +367,16 @@ footer .brand{font-size:18px;margin-bottom:2px}
     fallback.open = true;
 
     var sent = document.getElementById('sent');
-    sent.textContent = 'كود طلبك: ' + code + ' — سجّلناه، وواتساب هيفتح بالرسالة. لو مفتحش، الرسالة موجودة تحت.';
+    sent.textContent = 'كود طلبك: ' + code + (ORDER_ENDPOINT
+      ? ' — وصلنا طلبك واتسجّل عندنا، وواتساب هيفتح بالرسالة. لو مفتحش، الرسالة موجودة تحت.'
+      : ' — واتساب هيفتح بالرسالة. لو مفتحش، الرسالة موجودة تحت.');
     sent.classList.add('is-on');
 
     window.open(url, '_blank', 'noopener');
   });
+
+  /* للمتابعة والاختبار: window.dawatiOrderPreview() بيرجّع نفس اللي بيتبعت للشيت */
+  window.dawatiOrderPreview = function (code) { return orderPayload(code || 'TEST-CODE'); };
 
   /* شيل علامة الخطأ أول ما العميل يصلّح الخانة */
   ['design', 'groom', 'bride', 'date', 'venue', 'phone'].forEach(function (id) {
