@@ -248,7 +248,7 @@
     oc.className = 'ordercta';
     oc.innerHTML = '<div class="ordercta__card"><p>عجبتك الدعوة دي؟</p><b>نعملها ليك باسمك وتفاصيلك</b>'
       + '<a class="ordercta__btn" href="order.html' + (dn ? '?d=' + dn : '') + '">اطلب دعوتك · ٢٩٩ جنيه</a>'
-      + '<span class="ordercta__note">الدفع إنستاباي على ٠١١٤٨٥٥١٢٣٤</span></div>';
+      + '<span class="ordercta__note">الدفع إنستاباي أو فودافون كاش</span></div>';
     document.body.appendChild(oc);
   }
 

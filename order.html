@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>اطلب دعوتك — دعوتي</title>
-<meta name="description" content="اطلب دعوة الخطوبة أو الفرح: تختار التصميم، تكتب الأسماء والتاريخ والمكان، وتبعت الطلب على واتساب. الدفع إنستاباي على ٠١١٤٨٥٥١٢٣٤.">
+<meta name="description" content="اطلب دعوة الخطوبة أو الفرح: تختار التصميم، تكتب الأسماء والتاريخ والمكان، وتبعت الطلب على واتساب. الدفع إنستاباي أو فودافون كاش.">
 <meta name="theme-color" content="#faf5ee">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -77,6 +77,11 @@ header.top{padding:clamp(30px,6vw,52px) 0 6px;text-align:center}
 .note{background:#fbf3e4;border:1px solid var(--line);border-radius:16px;padding:16px 18px;margin:16px 0 0}
 .note h3{margin:0 0 6px;font-size:14px;color:var(--plum)}
 .note p{margin:0;font-size:13px;color:var(--soft);line-height:1.95}
+.pay{margin:12px 0 0;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#fff}
+.pay__row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:11px 14px;font-size:14px}
+.pay__row + .pay__row{border-top:1px solid var(--line)}
+.pay__lbl{color:var(--plum);font-weight:700}
+.pay__num{direction:ltr;unicode-bidi:embed;font-weight:700;color:var(--ink);letter-spacing:.02em}
 .note ol{margin:6px 0 0;padding-inline-start:18px;font-size:13px;color:var(--soft);line-height:1.95}
 
 .fallback{margin:14px 0 0;font-size:13px;color:var(--soft)}
@@ -173,12 +178,15 @@ footer .brand{font-size:18px;margin-bottom:2px}
   <div class="card">
     <h2>الدفع والتسليم</h2>
     <div class="note">
-      <h3>الدفع إنستاباي</h3>
-      <p>مفيش دفع أونلاين على الموقع. بتحوّل <b>٢٩٩ جنيه</b> إنستاباي على الرقم ده:</p>
-      <p style="margin:10px 0 0;font-size:18px;font-weight:700;color:var(--plum)"><span style="direction:ltr;unicode-bidi:embed">01148551234</span></p>
+      <h3>الدفع</h3>
+      <p>مفيش دفع أونلاين على الموقع. بتحوّل <b>٢٩٩ جنيه</b> بالطريقة اللي تريحك، على أي رقم من الاتنين:</p>
+      <div class="pay">
+        <div class="pay__row"><span class="pay__lbl">إنستاباي</span><span class="pay__num">01148551234</span></div>
+        <div class="pay__row"><span class="pay__lbl">فودافون كاش</span><span class="pay__num">01507112927</span></div>
+      </div>
       <ol>
         <li>تبعت الطلب على واتساب ببياناتك.</li>
-        <li>تحوّل ٢٩٩ جنيه إنستاباي على ٠١١٤٨٥٥١٢٣٤.</li>
+        <li>تحوّل ٢٩٩ جنيه إنستاباي أو فودافون كاش.</li>
         <li>أول ما التحويل يوصل، بنجهّز لينك دعوتك وتبعتهولك جاهز تبعته لكل الناس.</li>
       </ol>
     </div>
