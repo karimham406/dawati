@@ -8,7 +8,7 @@ window.INVITE_CUSTOMERS = {
 
   /* ---------- العميل ١: النموذج الأساسي (كريم وبسمة) ---------- */
   sample: {
-    design: 1,                       /* 1 كلاسيك · 2 ليلي · 3 وردي · 4 مشربية · 5 قصاصة · 6 فانوس */
+    design: 1,                       /* 1 كلاسيك · 2 ليلي · 3 وردي · 4 مشربية · 5 قصاصة · 6 فانوس · 7 شباك */
     type: 'خطوبة',
     groom: 'كريم',
     bride: 'بسمة',
@@ -132,6 +132,33 @@ window.INVITE_CUSTOMERS = {
     ],
     storyEn: 'One lantern, one light, one beginning.',
     closingNote: 'نوركم بيزيد الفرحة',
+    sheetUrl: '',
+    photosUrl: '',
+    music: '',
+
+  },
+
+  /* ---------- العميل ٦: تصميم ٧ (شباك) — خالد وندى ---------- */
+  shabak: {
+    design: 7,
+    type: 'فرح',
+    groom: 'خالد',
+    bride: 'ندى',
+    latin: 'Khaled & Nada',
+    dateISO: '2027-04-10T19:30:00+02:00',
+    venue: 'قصر البارون',
+    area: 'مصر الجديدة، القاهرة',
+    maps: 'https://www.google.com/maps/search/?api=1&query=Baron+Palace+Heliopolis+Cairo',
+    photo: 'photo.jpeg',
+    inviteLine: 'الشباك اتفتح والنور دخل، وناقص نوركم انتوا',
+    storyTitle: 'حكايتنا',
+    story: [
+      'اتقابلنا في صيف، والكلام فضل مفتوح',
+      'كل مرة كان النور بيدخل من شباك مختلف',
+      'والنهارده بنفتح شباك واحد على عمر كامل'
+    ],
+    storyEn: 'The window opens, and the light comes in.',
+    closingNote: 'وجودكم هو النور',
     sheetUrl: '',
     photosUrl: '',
     music: ''
