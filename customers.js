@@ -8,7 +8,7 @@ window.INVITE_CUSTOMERS = {
 
   /* ---------- العميل ١: النموذج الأساسي (كريم وبسمة) ---------- */
   sample: {
-    design: 1,                       /* 1 كلاسيك · 2 ليلي · 3 وردي · 4 مشربية · 5 قصاصة · 6 فانوس · 7 شباك */
+    design: 1,                       /* 1 كلاسيك · 2 ليلي · 3 وردي · 4 مشربية · 5 قصاصة · 6 فانوس · 7 شباك · 8 ليالي */
     type: 'خطوبة',
     groom: 'كريم',
     bride: 'بسمة',
@@ -159,6 +159,33 @@ window.INVITE_CUSTOMERS = {
     ],
     storyEn: 'The window opens, and the light comes in.',
     closingNote: 'وجودكم هو النور',
+    sheetUrl: '',
+    photosUrl: '',
+    music: '',
+
+  },
+
+  /* ---------- العميل ٧: تصميم ٨ (ليالي) — طارق ولينا ---------- */
+  layla: {
+    design: 8,
+    type: 'فرح',
+    groom: 'طارق',
+    bride: 'لينا',
+    latin: 'Tarek & Lina',
+    dateISO: '2027-06-12T20:00:00+02:00',
+    venue: 'قصر القبة',
+    area: 'مصر الجديدة، القاهرة',
+    maps: 'https://www.google.com/maps/search/?api=1&query=Koubbeh+Palace+Cairo',
+    photo: 'photo.jpeg',
+    inviteLine: 'في ليلة من ليالي الحكايات، بنبدأ فصل جديد من حكايتنا، ونفسنا تكونوا جزء من الفرحة',
+    storyTitle: 'حكايتنا',
+    story: [
+      'الحكاية بدأت بكلمة، والكلمة بقت حكاية',
+      'كل ليلة كانت بتزيدها صفحة',
+      'والليلة دي أول صفحة في كتاب جديد'
+    ],
+    storyEn: 'وما زالت الحكاية تُروى',
+    closingNote: 'وجودكم هو أجمل هدية',
     sheetUrl: '',
     photosUrl: '',
     music: ''
