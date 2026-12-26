@@ -41,12 +41,12 @@ window.GIFT_CUSTOMERS = {
 
     memoriesTitle: 'ذكريات ٢٠٢٦',
     memories: [
-      { month: 'مارس',  photo: 'photos/demo-1.jpg', caption: 'قهوة الصبح قبل ما اليوم يبدأ.' },
-      { month: 'مايو',   photo: 'photos/demo-2.jpg', caption: 'كوباية سخنة وإيدين بتستدفى.' },
+      { month: 'مارس',  photo: 'photos/demo-1.jpg', caption: 'إيدك في إيدي أول مرة.' },
+      { month: 'مايو',   photo: 'photos/demo-2.jpg', caption: 'عشاء على ضوء شمعة، وضحك لآخر الليل.' },
       { month: 'يوليو',  caption: 'شهر الصيف الهادي، والليل بيطول.' },
-      { month: 'سبتمبر', photo: 'photos/demo-3.jpg', caption: 'طريق فاضي بالليل وضوء بيجري.' },
+      { month: 'سبتمبر', photo: 'photos/demo-3.jpg', caption: 'حضن في نص الغروب.' },
       { month: 'نوفمبر', caption: 'خطة سفرة اتأجلت، والحماس فضل زي ما هو.' },
-      { month: 'ديسمبر', photo: 'photos/demo-4.jpg', caption: 'غروب آخر جمعة في السنة.' }
+      { month: 'ديسمبر', photo: 'photos/demo-4.jpg', caption: 'آخر جمعة في السنة، والشمس بتغيب علينا.' }
     ],
 
     endQuestion: 'تخيل ٢٠٢٧ سوا؟',
