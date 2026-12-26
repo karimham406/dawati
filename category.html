@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>دعوتي — القسم</title>
+<meta name="description" content="تصاميم ومنتجات دعوتي مقسّمة على أقسام: أفراح، خطوبة، أعياد ميلاد، صفحات حب، ودعوة على مزاجك.">
+<meta name="theme-color" content="#faf2e0">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=Almarai:wght@300;400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="store.css">
+<style>
+  .cathead{position:relative;text-align:center;padding:clamp(58px,10vw,86px) 26px 0}
+  .cathead h1{font-family:'Aref Ruqaa',serif;font-size:clamp(26px,5.6vw,38px);color:var(--plum);margin:8px 0 8px;font-weight:700;line-height:1.4}
+  .cathead p{color:var(--soft);font-size:14px;margin:0 auto;max-width:520px;line-height:1.95}
+  .crumbs{font-size:12px;color:var(--soft);margin:14px 0 0}
+  .crumbs a{color:var(--wine);text-decoration:none;border-bottom:1px solid var(--line)}
+  .loveblock{display:grid;gap:26px;grid-template-columns:1fr;align-items:start;margin:26px 0 0}
+  @media (min-width:820px){.loveblock{grid-template-columns:1fr 1fr}}
+  .loveblock h2{font-family:'Aref Ruqaa',serif;font-size:clamp(24px,5vw,32px);color:var(--plum);margin:0 0 8px}
+  .loveblock p{font-size:14px;color:var(--soft);line-height:2;margin:0 0 14px}
+  .loveblock ul{list-style:none;padding:0;margin:0 0 18px}
+  .loveblock li{font-size:13.5px;color:var(--soft);padding:6px 26px 6px 0;position:relative}
+  .loveblock li::before{content:'✦';position:absolute;right:0;color:var(--gold);font-size:11px}
+  .catcount{text-align:center;font-size:13px;color:var(--soft);margin:18px 0 0}
+  .soon{position:relative;background:#fffdf7;border:1px dashed var(--line-2);border-radius:18px;padding:20px}
+  .soon h4{font-family:'Aref Ruqaa',serif;font-size:19px;color:var(--plum);margin:0 0 6px}
+  .soon p{margin:0;font-size:13px;color:var(--soft);line-height:1.95}
+  .soon b{display:inline-block;font-size:11px;color:var(--gold);letter-spacing:.2em;margin-bottom:6px}
+</style>
+<link rel="stylesheet" href="chrome.css?v=6">
+</head>
+<body>
+
+<div class="band" data-orn="band"></div>
+
+<nav class="nav" aria-label="أقسام الموقع">
+  <div class="nav__in">
+    <a class='nav__brand' href='/dawati/'>دعوتي</a>
+    <div class="nav__links">
+      <a href="/dawati/">الرئيسية</a>
+      <a aria-current='page' href='/dawati/category?cat=weddings'>أفراح</a>
+      <a href='/dawati/category?cat=engagement'>خطوبة</a>
+      <a href='/dawati/category?cat=birthday'>أعياد ميلاد</a>
+      <a href='/dawati/category?cat=love'>صفحات حب</a>
+      <a href='/dawati/custom'>على مزاجك</a>
+      <a href='/dawati/faq'>أسئلة شائعة</a>
+    </div>
+    <a class='nav__cta' href='/dawati/order'>اطلب دعوتك</a>
+  </div>
+</nav>
+
+<!-- ===== شريط عرض رأس السنة (موسمي) =====
+     بيتشال من تعديل واحد: امسح من السطر ده لحد «نهاية شريط رأس السنة» وهو يختفي من الصفحة.
+     موجود في كل الصفحات ما عدا الرئيسية. ===== -->
+<a class="seasonstrip" href="/dawati/gift/">
+  <span class="seasonstrip__tag">هدية رأس السنة</span>
+  <span class="seasonstrip__sep">·</span>
+  <span>٢٩٩ جنيه</span>
+  <span class="seasonstrip__sep">·</span>
+  <span>التسليم في خلال ساعات</span>
+</a>
+<!-- ===== نهاية شريط رأس السنة ===== -->
+
+<div class="wrap">
+  <header class="cathead">
+    <div data-orn="corner" class="orn--tl"></div>
+    <div data-orn="corner" class="orn--tr"></div>
+    <p class="eyebrow">دعوتي</p>
+    <h1 id="catName">القسم</h1>
+    <p id="catDesc"></p>
+    <div class="divider" data-orn="divider"></div>
+    <p class="crumbs"><a href='/dawati/'>الرئيسية</a> · كل الأقسام</p>
+  </header>
+
+  <main id="list"></main>
+
+  <div class="divider" data-orn="divider"></div>
+
+  <section class="block">
+    <h3>الدفع والتسليم</h3>
+    <div class="card" style="margin-top:0">
+      <div class="note" style="margin-top:0">
+        <h3>الدفع</h3>
+        <p>مفيش دفع أونلاين على الموقع. بتحوّل المبلغ بالطريقة اللي تريحك، على أي رقم من الاتنين، وأول ما التحويل يوصل بنجهّز صفحتك ونبعتهالك لينك.</p>
+        <div class="pay">
+          <div class="pay__row"><span class="pay__lbl">إنستاباي</span><span class="pay__num">01148551234</span></div>
+          <div class="pay__row"><span class="pay__lbl">فودافون كاش</span><span class="pay__num">01507112927</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<footer class="sitefoot">
+  <div class="sitefoot__in">
+    <div>
+      <p class="sitefoot__brand">دعوتي</p>
+      <p class="sitefoot__tag">دعوات إلكترونية على لينك: أفراح، خطوبة، أعياد ميلاد، صفحات حب، ودعوة على مزاجك. مفيش طباعة ولا مشاوير.</p>
+    </div>
+    <div>
+      <h4>تواصل معانا</h4>
+      <a href="https://wa.me/201148551234" target="_blank" rel="noopener">واتساب · <span class="ltr">01148551234</span></a>
+      <p>أي سؤال أو تعديل، ابعتلنا على واتساب.</p>
+    </div>
+    <div>
+      <h4>الدفع</h4>
+      <p>إنستاباي · <span class="ltr">01148551234</span></p>
+      <p>فودافون كاش · <span class="ltr">01507112927</span></p>
+    </div>
+    <div>
+      <h4>الموقع</h4>
+      <a href='/dawati/faq'>الأسئلة الشائعة</a>
+      <a href='/dawati/terms'>الشروط والأحكام</a>
+      <a href='/dawati/refund'>الاستبدال والاسترجاع</a>
+      <a href='/dawati/order'>اطلب دعوتك</a>
+    </div>
+  </div>
+  <p class="sitefoot__social">تابعنا على انستجرام <span class="ltr">@wasalak.eg</span> · تيك توك <span class="ltr">@wasalak.eg</span></p>
+  <!-- الحسابات لسه مش متعملة، فمفيش لينكات هنا عن قصد. أول ما تتعمل، شيل السطر اللي فوق وحط مكانه السطر ده:
+  <p class="sitefoot__social"><a href="https://www.instagram.com/wasalak.eg" target="_blank" rel="noopener">انستجرام · <span class="ltr">@wasalak.eg</span></a> · <a href="https://www.tiktok.com/@wasalak.eg" target="_blank" rel="noopener">تيك توك · <span class="ltr">@wasalak.eg</span></a></p>
+  -->
+  <p class="sitefoot__copy">© ٢٠٢٦ دعوتي</p>
+</footer>
+
+<div class="band" data-orn="band"></div>
+
+<script src="orn.js?v=1"></script>
+<script>
+(function () {
+  'use strict';
+  var DESIGNS = {
+    1:  { name: 'كلاسيك',        desc: 'كريمي وبنفسجي وذهبي، ورقة دعوة بتتفتح وعدّاد للفرحة.', tag: 'ينفع للاتنين' },
+    2:  { name: 'ليلي',          desc: 'غامق وذهبي، ختم بيتفتح على الأسماء في إطار قوس.', tag: 'ينفع للاتنين' },
+    3:  { name: 'وردي',          desc: 'حديث وبسيط، خطوط كبيرة وصورة كبيرة — أخف تصميم.', tag: 'خطوبة' },
+    4:  { name: 'مشربية',        desc: 'أزرق ليلي وذهبي، بابين مخرّمين بيتفتحوا على الدعوة.', tag: 'أفراح' },
+    5:  { name: 'قصاصة',         desc: 'ورق وحبر وأحمر طوبي، غلاف بيتشال زي ورقة وأقسام مرقّمة.', tag: 'خطوبة' },
+    6:  { name: 'فانوس',         desc: 'ليل وأمبير، المعزوم بينوّر الفانوس الأول وبعدها الدعوة تظهر.', tag: 'أفراح' },
+    7:  { name: 'شباك',          desc: 'أوضة قديمة وشباك مقفول، بيدوس فيتفتح والنور يدخل على الأسماء.', tag: 'خطوبة' },
+    8:  { name: 'ليالي',         desc: 'ستارة بتتفتح، ليل وذهبي، آية الروم وبرواز للصورة.', tag: 'أفراح' },
+    9:  { name: 'ليلة الفوانيس', desc: 'ليل بنفسجي، فانوس بيتطلق والسما تتملي فوانيس.', tag: 'أفراح' },
+    10: { name: 'جواب',          desc: 'جواب بالشمع بيتفتح على الرسالة والآية وصورة في برواز.', tag: 'ينفع للاتنين' },
+    11: { name: 'بالونات',       slug: 'sample',    desc: 'كريمي ووردي وذهبي، بالونات بتطير لفوق، اسم صاحب العيد وسنه وعدّاد للحفلة.', tag: 'أعياد ميلاد' },
+    12: { name: 'شمعة',          slug: 'b-candle',  desc: 'ليل بنفسجي وذهبي، شمعة بتنوّر وبتطفيها بإيدك قبل ما الدعوة تفتح.', tag: 'أعياد ميلاد' },
+    13: { name: 'سنة أولى',      slug: 'b-first',   desc: 'هلال ونجوم وألوان هادية، مخصوص لأول عيد ميلاد والسبوع.', tag: 'سنة أولى' }
+  };
+
+  var CATS = {
+    weddings: {
+      name: 'دعوات أفراح',
+      desc: 'دعوة الفرح على لينك: الأسماء والتاريخ والمكان والصورة، وعدّاد للفرحة، وشيت تهاني لكل الضيوف. تختار التصميم، وإحنا نجهّز الباقي.',
+      designs: [1, 2, 4, 6, 8, 9, 10]
+    },
+    engagement: {
+      name: 'دعوات خطوبة',
+      desc: 'نفس الدعوة بتصاميم أخف وأحدث للخطوبة والكتب كتاب. كل تصميم هنا بيشتغل للخطوبة زي ما هو.',
+      designs: [1, 2, 3, 5, 7, 10]
+    },
+    birthday: {
+      name: 'دعوات أعياد ميلاد',
+      desc: 'دعوة عيد الميلاد على لينك: اسم صاحب العيد وسنه، التاريخ والمكان، وعدّاد للحفلة، وكل التهاني في مكان واحد. تختار التصميم، وإحنا نجهّز الباقي.',
+      designs: [11, 12, 13],
+      order: 'birthday-order.html'
+    },
+    love: {
+      name: 'رسائل حب / صفحات حب',
+      desc: 'صفحة واحدة فيها حكايتكم كلها، بتوصل لينك خاص على واتساب.',
+      kind: 'love'
+    },
+    occasions: {
+      name: 'مناسبات',
+      desc: 'هدايا جاهزة ودعوات للمناسبات: رأس السنة، سبوع، مولود، حنّة، تخرج، عيد ميلاد.',
+      kind: 'occasions'
+    }
+  };
+
+  var key = new URLSearchParams(location.search).get('cat') || 'weddings';
+  /* قسم «مناسبات» اتشال: بقى «اعمل دعوتك على مزاجك» صفحة لوحدها */
+  if (key === 'occasions') { location.replace('custom.html'); return; }
+  var C = CATS[key] || CATS.weddings;
+
+  document.getElementById('catName').textContent = C.name;
+  document.getElementById('catDesc').textContent = C.desc;
+  document.title = C.name + ' — دعوتي';
+
+  var list = document.getElementById('list');
+  var html = '';
+
+  if (C.designs) {
+    html += '<p class="catcount">' + arNum(C.designs.length) + ' تصاميم في القسم ده · ٢٩٩ جنيه للدعوة</p>';
+    html += '<div class="picks">';
+    C.designs.forEach(function (n) {
+      var d = DESIGNS[n] || { name: 'تصميم ' + n, desc: '' };
+      html += '<article class="pick">' +
+        '<div class="pick__frame"><iframe src="design-' + n + '.html?c=' + (d.slug || 'sample') + '&amp;thumb=1" scrolling="no" tabindex="-1" title="تصميم ' + d.name + '"></iframe></div>' +
+        '<div class="pick__body">' +
+          '<h2>التصميم ' + arNum(n) + ' — ' + d.name + '</h2>' +
+          '<p>' + d.desc + '</p>' +
+          '<div class="pick__row">' +
+            '<a class="btn btn--gold" href="order.html?o=' + key + '&amp;d=' + n + '">اطلب دعوتك</a>' +
+            '<a class="btn btn--ghost" href="design-' + n + '.html?c=' + (d.slug || 'sample') + '" target="_blank" rel="noopener">شوف الدعوة</a>' +
+          '</div>' +
+        '</div></article>';
+    });
+    html += '</div>';
+    html += '<div class="pricebox" style="margin-top:26px">' +
+      '<p class="was">السعر — بدل <s>٥٠٠ جنيه</s></p>' +
+      '<div class="num">٢٩٩ جنيه</div>' +
+      '<p class="sub">للدعوة الواحدة، وبتوصلك لينك جاهز تبعته لكل الناس</p>' +
+      '<div style="text-align:center;margin-top:18px"><a class="btn btn--gold hero-cta" href="order.html?o=' + key + '">اطلب دعوتك دلوقتي</a></div>' +
+      '</div>';
+  }
+
+  if (C.kind === 'love') {
+    html += '<div class="loveblock">' +
+      '<div>' +
+        '<h2>حكايتنا — صفحة حب على لينك</h2>' +
+        '<p>صفحة واحدة بتبدأ بأسمائكم وصورتكم، وبتعدّ الأيام اللي بقالكم مع بعض بالثانية، وبعدها لحظاتكم بالتواريخ، ورسالتك بكلماتك، وأغنيتكم شغالة، وصوركم في براويز، وختام بيقول «والباقي جاي».</p>' +
+        '<ul>' +
+          '<li>الغلاف: الأسماء والصورة</li>' +
+          '<li>عدّاد بقالكم مع بعض — سنين وشهور وأيام وثواني بتزيد</li>' +
+          '<li>لحظات بالتواريخ: «يوم ما عرفتك»، «يوم ما قلتلك بحبك»…</li>' +
+          '<li>رسالة مكتوبة بكلماتك، باسم اللي بتحبها</li>' +
+          '<li>أغنيتكم شغالة على الصفحة</li>' +
+          '<li>ألبوم صور في براويز مرسومة</li>' +
+          '<li>ختام واسمين</li>' +
+        '</ul>' +
+        '<p style="font-size:13px">الباقة بلس بتضيف حاجتين: <b>خريطة سما</b> الليلة اللي بدأت فيها حكايتكم، و<b>فانوس أمنية</b> يكتب فيه اللي بيفتح الصفحة أمنيته ويسيبها تطلع.</p>' +
+        '<div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:6px">' +
+          '<a class="btn btn--gold hero-cta" href="love-order.html">اطلب صفحة الحب · من ٢٤٩ جنيه</a>' +
+          '<a class="btn btn--ghost hero-cta" href="love.html?c=demo" target="_blank" rel="noopener">شوف النموذج</a>' +
+        '</div>' +
+      '</div>' +
+      '<div class="phone"><iframe src="love.html?c=demo" title="نموذج صفحة الحب" loading="lazy"></iframe></div>' +
+    '</div>';
+
+    html += '<div class="tiers" style="margin-top:26px">' +
+      '<div class="tier"><h3 class="tier__name">العادية</h3><p class="tier__price">٢٤٩ <small>جنيه · صفحة واحدة لشخص واحد</small></p>' +
+        '<ul><li>الأقسام السبعة كاملة</li><li>لينك خاص تبعته بنفسك</li><li>تعديل الأسماء والتواريخ مرة مجاناً</li></ul>' +
+        '<a class="btn btn--gold btn--wide" href="love-order.html?t=1">اطلبها</a></div>' +
+      '<div class="tier tier--plus"><span class="tier__badge">الأكثر طلباً</span><h3 class="tier__name">بلس</h3><p class="tier__price">٣٤٩ <small>جنيه · بزيادة خريطة نجوم وفانوس أمنية</small></p>' +
+        '<ul><li>كل حاجة في العادية</li><li>خريطة سما الليلة اللي بدأت فيها حكايتكم</li><li>فانوس أمنية تفاعلي</li></ul>' +
+        '<a class="btn btn--wine btn--wide" href="love-order.html?t=2">اطلب بلس</a></div>' +
+      '</div>';
+
+    html += '<p style="text-align:center;margin:22px 0 0;font-size:13px;color:var(--soft)">' +
+      'نموذجين شغالين: <a href="love.html?c=demo" target="_blank" rel="noopener" style="color:var(--wine)">العادية</a> · ' +
+      '<a href="love.html?c=demo-plus" target="_blank" rel="noopener" style="color:var(--wine)">بلس</a></p>';
+  }
+
+  if (C.kind === 'occasions') {
+    html += '<div class="picks">' +
+      '<article class="pick">' +
+        '<div class="pick__frame"><iframe src="gift/gift.html?c=demo" scrolling="no" tabindex="-1" title="هدية رأس السنة"></iframe></div>' +
+        '<div class="pick__body">' +
+          '<h2>هدية رأس السنة</h2>' +
+          '<p>هدية على لينك: عدّاد تنازلي للسنة الجديدة، رسالة، لحظاتكم، موسيقى وصور. جاهزة تتبعت في دقيقة.</p>' +
+          '<div class="pick__row">' +
+            '<a class="btn btn--gold" href="gift/gift-order.html">اطلب الهدية</a>' +
+            '<a class="btn btn--ghost" href="gift/" target="_blank" rel="noopener">شوفها</a>' +
+          '</div>' +
+        '</div>' +
+      '</article>' +
+    '</div>';
+
+    html += '<div class="soon" style="margin-top:22px">' +
+      '<b>قريب</b>' +
+      '<h4>دعوات المناسبات</h4>' +
+      '<p>سبوع · مولود · حنّة · تخرج · عيد ميلاد · كتب كتاب — بنفس محرّك الدعوات، بتصاميم مخصوصة لكل مناسبة. لسه مش منشورة على الموقع.</p>' +
+      '</div>';
+  }
+
+  list.innerHTML = html;
+
+  function arNum(n) { return new Intl.NumberFormat('ar-EG', { useGrouping: false }).format(n); }
+})();
+</script>
+</body>
+</html>

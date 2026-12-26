@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>اعمل دعوتك على مزاجك — دعوتي</title>
+<meta name="description" content="دعوة على مزاجك: أي مناسبة، بفكرتك وألوانك. تقول لنا المناسبة والفكرة والألوان، وإحنا نصمّمها من الصفر ونبعتلك لينك.">
+<meta name="theme-color" content="#faf2e0">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=Almarai:wght@300;400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="store.css">
+<style>
+  .chead{position:relative;text-align:center;padding:clamp(58px,10vw,80px) 30px 0}
+  .chead .orn--tl,.chead .orn--tr{width:58px;height:58px;opacity:.5;top:6px}
+  .chead h1{font-family:'Aref Ruqaa',serif;font-size:clamp(28px,6.4vw,42px);color:var(--plum);margin:10px 0 8px;line-height:1.4}
+  .chead p{color:var(--soft);font-size:14px;margin:0 auto;max-width:540px;line-height:2}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:18px auto 0;max-width:560px}
+  .chips span{
+    font-size:12.5px;color:var(--plum);border:1px solid var(--line-2);border-radius:100px;
+    padding:6px 14px;background:#fffdf7;
+  }
+  .swatches{display:flex;gap:8px;margin:10px 0 0;flex-wrap:wrap}
+  .swatches button{
+    width:34px;height:34px;border-radius:50%;border:2px solid #fff;cursor:pointer;
+    box-shadow:0 0 0 1px var(--line-2);
+  }
+  .swatches button.on{box-shadow:0 0 0 2px var(--wine)}
+</style>
+<link rel="stylesheet" href="chrome.css?v=6">
+</head>
+<body>
+
+<div class="band" data-orn="band"></div>
+
+<nav class="nav" aria-label="أقسام الموقع">
+  <div class="nav__in">
+    <a class='nav__brand' href='/dawati/'>دعوتي</a>
+    <div class="nav__links">
+      <a href="/dawati/">الرئيسية</a>
+      <a href='/dawati/category?cat=weddings'>أفراح</a>
+      <a href='/dawati/category?cat=engagement'>خطوبة</a>
+      <a href='/dawati/category?cat=birthday'>أعياد ميلاد</a>
+      <a href='/dawati/category?cat=love'>صفحات حب</a>
+      <a aria-current='page' href='/dawati/custom'>على مزاجك</a>
+      <a href='/dawati/faq'>أسئلة شائعة</a>
+    </div>
+    <a class='nav__cta' href='/dawati/order'>اطلب دعوتك</a>
+  </div>
+</nav>
+
+<!-- ===== شريط عرض رأس السنة (موسمي) =====
+     بيتشال من تعديل واحد: امسح من السطر ده لحد «نهاية شريط رأس السنة» وهو يختفي من الصفحة.
+     موجود في كل الصفحات ما عدا الرئيسية. ===== -->
+<a class="seasonstrip" href="/dawati/gift/">
+  <span class="seasonstrip__tag">هدية رأس السنة</span>
+  <span class="seasonstrip__sep">·</span>
+  <span>٢٩٩ جنيه</span>
+  <span class="seasonstrip__sep">·</span>
+  <span>التسليم في خلال ساعات</span>
+</a>
+<!-- ===== نهاية شريط رأس السنة ===== -->
+
+<div class="wrap wrap--narrow">
+  <header class="chead">
+    <div data-orn="corner" class="orn--tl"></div>
+    <div data-orn="corner" class="orn--tr"></div>
+    <p class="eyebrow">على مزاجك</p>
+    <h1>اعمل دعوتك على مزاجك</h1>
+    <p>مش لازم تختار من تصاميم جاهزة. قول لنا المناسبة، والفكرة اللي في دماغك، والألوان اللي بتحبها — وإحنا نصمّم الدعوة من الصفر، على لينك جاهز تبعته لكل الناس.</p>
+    <div class="chips">
+      <span>سبوع</span><span>مولود</span><span>حنّة</span><span>تخرج</span>
+      <span>عيد ميلاد</span><span>كتب كتاب</span><span>خطوبة</span><span>أو أي حاجة تانية</span>
+    </div>
+    <div class="divider" data-orn="divider"></div>
+    <p style="font-size:12px;color:var(--soft)"><a href='/dawati/' style='color:var(--wine);text-decoration:none;border-bottom:1px solid var(--line)'>الرئيسية</a> · كل الأقسام</p>
+  </header>
+
+  <form class="card" id="customForm" novalidate>
+    <h2>قول لنا فكرتك</h2>
+    <p class="sub">كل اللي تكتبه هنا بيوصلنا على واتساب، وبنجاوبك بالسعر والوقت قبل أي دفع.</p>
+
+    <div class="field" id="f-occasion">
+      <label for="occasion">المناسبة</label>
+      <select id="occasion" name="occasion">
+        <option value="">اختار المناسبة</option>
+        <option>سبوع</option>
+        <option>مولود</option>
+        <option>حنّة</option>
+        <option>تخرج</option>
+        <option>عيد ميلاد</option>
+        <option>كتب كتاب</option>
+        <option>خطوبة</option>
+        <option>حاجة تانية</option>
+      </select>
+      <p class="err">اختار المناسبة</p>
+    </div>
+
+    <div class="field" id="f-idea">
+      <label for="idea">الفكرة</label>
+      <textarea id="idea" name="idea" placeholder="مثال: عايز دعوة لسبوع بنت، طابع هادي، فيها اسم البنت وتاريخ اليوم ومكان، وصورة صغيرة في برواز."></textarea>
+      <span class="hint">اكتبها بالتفصيل اللي في دماغك — كل ما كانت أوضح، التصميم يطلع أقرب للي عايزه</span>
+      <p class="err">اكتب فكرتك (٢٠ حرف على الأقل)</p>
+    </div>
+
+    <div class="field" id="f-colors">
+      <label for="colors">الألوان اللي بتحبها</label>
+      <input id="colors" name="colors" type="text" autocomplete="off" placeholder="أحمر وذهبي، أخضر فاتح، أبيض وسماوي…">
+      <div class="swatches" id="swatches" aria-label="ألوان سريعة">
+        <button type="button" data-c="أحمر وذهبي" style="background:#8c2b45" title="أحمر وذهبي"></button>
+        <button type="button" data-c="أخضر زيتي" style="background:#4a6b52" title="أخضر زيتي"></button>
+        <button type="button" data-c="أزرق ليلي" style="background:#3b4a72" title="أزرق ليلي"></button>
+        <button type="button" data-c="وردي فاتح" style="background:#e0b7a4" title="وردي فاتح"></button>
+        <button type="button" data-c="بنفسجي" style="background:#5b2c4e" title="بنفسجي"></button>
+        <button type="button" data-c="ذهبي وبيج" style="background:#d7b171" title="ذهبي وبيج"></button>
+      </div>
+    </div>
+
+    <div class="field">
+      <label for="ref">عندك حاجة عجبتك؟ <span class="hint">اختياري</span></label>
+      <input id="ref" name="ref" type="text" autocomplete="off" placeholder="لينك تصميم أو ريل، أو وصف لحاجة شوفتها">
+    </div>
+
+    <div class="two">
+      <div class="field">
+        <label for="names">الأسماء أو التفاصيل</label>
+        <input id="names" name="names" type="text" autocomplete="off" placeholder="اسم البيبي، العروسين…">
+      </div>
+      <div class="field">
+        <label for="date">تاريخ المناسبة <span class="hint">اختياري</span></label>
+        <input id="date" name="date" type="date">
+      </div>
+    </div>
+
+    <div class="field" id="f-phone">
+      <label for="phone">تليفونك</label>
+      <input id="phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="01xxxxxxxxx">
+      <p class="err">رقم مصري صحيح (٠١…)</p>
+    </div>
+
+    <div class="note">
+      <h3>السعر</h3>
+      <p>الدعوة على مزاجك سعرها بيتحدد بعد ما نشوف الفكرة (حجم التصميم والصور والموسيقى). بنبعتلك السعر والوقت على واتساب، ومفيش أي دفع قبل ما توافق.</p>
+    </div>
+
+    <div style="height:16px"></div>
+    <button class="btn btn--gold btn--wide" type="submit">ابعت الفكرة على واتساب</button>
+    <p class="sent" id="sent"></p>
+
+    <details class="fallback" id="fallback">
+      <summary>واتساب مفتحش؟</summary>
+      <div class="box" id="fallbackText"></div>
+      <p style="margin:10px 0 0;font-size:13px;color:var(--soft)">ابعت الرسالة دي على واتساب: <span class="num">01148551234</span></p>
+    </details>
+
+    <a class='back' href='/dawati/'>رجوع للرئيسية</a>
+  </form>
+
+  <section class="block">
+    <h3>إزاي بنشتغل</h3>
+    <div class="steps">
+      <div class="step"><b>١</b><p>تبعت المناسبة والفكرة والألوان من هنا، أو على واتساب لو عندك صور ومراجع.</p></div>
+      <div class="step"><b>٢</b><p>بنبعتلك تصميم تجريبي على لينك + السعر والوقت، وتقول لنا التعديلات.</p></div>
+      <div class="step"><b>٣</b><p>بعد ما توافق وتدفع، بنسلّمك اللينك النهائي باسمك وتفاصيلك.</p></div>
+    </div>
+  </section>
+
+</div>
+
+<footer class="sitefoot">
+  <div class="sitefoot__in">
+    <div>
+      <p class="sitefoot__brand">دعوتي</p>
+      <p class="sitefoot__tag">دعوات إلكترونية على لينك: أفراح، خطوبة، أعياد ميلاد، صفحات حب، ودعوة على مزاجك. مفيش طباعة ولا مشاوير.</p>
+    </div>
+    <div>
+      <h4>تواصل معانا</h4>
+      <a href="https://wa.me/201148551234" target="_blank" rel="noopener">واتساب · <span class="ltr">01148551234</span></a>
+      <p>أي سؤال أو تعديل، ابعتلنا على واتساب.</p>
+    </div>
+    <div>
+      <h4>الدفع</h4>
+      <p>إنستاباي · <span class="ltr">01148551234</span></p>
+      <p>فودافون كاش · <span class="ltr">01507112927</span></p>
+    </div>
+    <div>
+      <h4>الموقع</h4>
+      <a href='/dawati/faq'>الأسئلة الشائعة</a>
+      <a href='/dawati/terms'>الشروط والأحكام</a>
+      <a href='/dawati/refund'>الاستبدال والاسترجاع</a>
+      <a href='/dawati/order'>اطلب دعوتك</a>
+    </div>
+  </div>
+  <p class="sitefoot__social">تابعنا على انستجرام <span class="ltr">@wasalak.eg</span> · تيك توك <span class="ltr">@wasalak.eg</span></p>
+  <!-- الحسابات لسه مش متعملة، فمفيش لينكات هنا عن قصد. أول ما تتعمل، شيل السطر اللي فوق وحط مكانه السطر ده:
+  <p class="sitefoot__social"><a href="https://www.instagram.com/wasalak.eg" target="_blank" rel="noopener">انستجرام · <span class="ltr">@wasalak.eg</span></a> · <a href="https://www.tiktok.com/@wasalak.eg" target="_blank" rel="noopener">تيك توك · <span class="ltr">@wasalak.eg</span></a></p>
+  -->
+  <p class="sitefoot__copy">© ٢٠٢٦ دعوتي</p>
+</footer>
+
+<div class="band" data-orn="band"></div>
+<script src="orn.js?v=2"></script>
+<script>
+(function () {
+  'use strict';
+  var WA_NUMBER = '201148551234';
+  var form = document.getElementById('customForm');
+  var fallback = document.getElementById('fallback');
+  var fallbackText = document.getElementById('fallbackText');
+
+  function val(id) { return (document.getElementById(id).value || '').trim(); }
+  function mark(id, bad) { document.getElementById(id).classList.toggle('bad', bad); }
+  function arDate(v) {
+    if (!v) return '';
+    var d = new Date(v + 'T00:00:00+02:00');
+    if (isNaN(d.getTime())) return v;
+    return new Intl.DateTimeFormat('ar-EG', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'Africa/Cairo' }).format(d);
+  }
+  function phoneOk(v) {
+    var d = v.replace(/[^\d]/g, '');
+    if (d.indexOf('0020') === 0) d = d.slice(4);
+    if (d.indexOf('20') === 0 && d.length === 12) d = '0' + d.slice(2);
+    return /^01[0125]\d{8}$/.test(d);
+  }
+  function orderCode() {
+    var d = new Date();
+    function p(n) { return (n < 10 ? '0' : '') + n; }
+    return 'CS-' + String(d.getFullYear()).slice(2) + p(d.getMonth() + 1) + p(d.getDate()) + '-' +
+      Math.random().toString(36).slice(2, 6).toUpperCase();
+  }
+  function buildMessage(code) {
+    var lines = [
+      'طلب دعوة على مزاجي — دعوتي',
+      'كود الطلب: ' + code,
+      'المناسبة: ' + val('occasion'),
+      'الفكرة: ' + val('idea'),
+      'الألوان: ' + (val('colors') || 'مفتوح'),
+      'مرجع: ' + (val('ref') || 'مفيش'),
+      'الأسماء/التفاصيل: ' + (val('names') || 'مفيش'),
+      'التاريخ: ' + (val('date') ? arDate(val('date')) : 'مش محدد'),
+      'تليفوني: ' + val('phone'),
+      'السعر: بيتحدد بعد مراجعة الفكرة'
+    ];
+    return lines.join('\n');
+  }
+
+  document.querySelectorAll('#swatches button').forEach(function (b) {
+    b.addEventListener('click', function () {
+      document.getElementById('colors').value = b.getAttribute('data-c');
+      document.querySelectorAll('#swatches button').forEach(function (x) { x.classList.remove('on'); });
+      b.classList.add('on');
+    });
+  });
+
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var checks = [
+      ['f-occasion', val('occasion').length > 0],
+      ['f-idea', val('idea').length >= 20],
+      ['f-phone', phoneOk(val('phone'))]
+    ];
+    var firstBad = null;
+    checks.forEach(function (c) {
+      mark(c[0], !c[1]);
+      if (!c[1] && !firstBad) firstBad = c[0];
+    });
+    if (firstBad) {
+      var el = document.getElementById(firstBad);
+      el.scrollIntoView({ block: 'center', behavior: 'smooth' });
+      var input = el.querySelector('input,textarea,select');
+      if (input) input.focus({ preventScroll: true });
+      return;
+    }
+
+    var code = orderCode();
+    var text = buildMessage(code);
+    fallbackText.textContent = text;
+    fallback.open = true;
+
+    var sent = document.getElementById('sent');
+    sent.textContent = 'كود طلبك: ' + code + ' — واتساب هيفتح بالرسالة. لو مفتحش، الرسالة موجودة تحت.';
+    sent.classList.add('is-on');
+
+    window.open('https://wa.me/' + WA_NUMBER + '?text=' + encodeURIComponent(text), '_blank', 'noopener');
+  });
+
+  ['occasion', 'idea', 'phone'].forEach(function (id) {
+    var el = document.getElementById(id);
+    var wrap = el.closest('.field');
+    el.addEventListener(el.tagName === 'SELECT' ? 'change' : 'input', function () { wrap.classList.remove('bad'); });
+  });
+
+  window.customOrderPreview = function (code) { return buildMessage(code || 'TEST-CODE'); };
+})();
+</script>
+</body>
+</html>

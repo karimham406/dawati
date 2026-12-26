@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>اطلب دعوة عيد ميلاد — دعوتي</title>
+<meta name="description" content="طلب دعوة عيد ميلاد في دعوتي: بنوديك على صفحة الطلب الموحّدة، قسم أعياد ميلاد.">
+<meta name="theme-color" content="#faf5ee">
+<link rel="canonical" href="order.html">
+<script>
+  /* صفحة الطلب بقت واحدة لكل الأقسام — اللينك القديم بيتحوّل عليها */
+  (function () {
+    var p = new URLSearchParams(location.search);
+    var d = p.get('d') || '11';
+    location.replace('order.html?o=birthday&d=' + encodeURIComponent(d));
+  })();
+</script>
+</head>
+<body style="font-family:'Almarai',system-ui,sans-serif;background:#faf5ee;color:#5b2c4e;text-align:center;padding:60px 20px">
+  <p>بنوديك على صفحة الطلب…</p>
+  <p><a href='/dawati/order?o=birthday' style='color:#a97f45'>اضغط هنا لو الصفحة ما اتحولتش</a></p>
+</body>
+</html>

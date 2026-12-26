@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000" width="800" height="1000">
+  <defs>
+    <linearGradient id="skyN" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#1b1029"/><stop offset="55%" stop-color="#2c1738"/><stop offset="100%" stop-color="#40203c"/>
+    </linearGradient>
+    <radialGradient id="moonG" cx="50%" cy="50%" r="50%">
+      <stop offset="0" stop-color="#f7e3ba" stop-opacity=".55"/><stop offset="100%" stop-color="#f7e3ba" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="800" height="1000" fill="url(#skyN)"/>
+  <!-- stars -->
+  <g fill="#f8ecd4">
+    <circle cx="120" cy="150" r="2.6" opacity=".9"/><circle cx="250" cy="96" r="1.8" opacity=".7"/>
+    <circle cx="380" cy="180" r="2.2" opacity=".8"/><circle cx="520" cy="120" r="2.8" opacity=".9"/>
+    <circle cx="640" cy="210" r="1.9" opacity=".7"/><circle cx="700" cy="96" r="2.4" opacity=".8"/>
+    <circle cx="90" cy="300" r="2" opacity=".65"/><circle cx="300" cy="330" r="1.6" opacity=".55"/>
+    <circle cx="470" cy="270" r="2.2" opacity=".75"/><circle cx="600" cy="340" r="1.7" opacity=".6"/>
+    <circle cx="170" cy="430" r="1.8" opacity=".5"/><circle cx="720" cy="420" r="2.1" opacity=".6"/>
+    <circle cx="360" cy="440" r="1.5" opacity=".45"/><circle cx="540" cy="470" r="1.7" opacity=".5"/>
+    <circle cx="60" cy="200" r="1.4" opacity=".5"/><circle cx="760" cy="300" r="1.5" opacity=".45"/>
+  </g>
+  <!-- moon -->
+  <circle cx="560" cy="250" r="150" fill="url(#moonG)"/>
+  <circle cx="560" cy="250" r="64" fill="#f8e7c2"/>
+  <circle cx="532" cy="232" r="64" fill="#2c1738"/>
+  <!-- constellation -->
+  <g stroke="#f0d6a0" stroke-width="1" opacity=".5" stroke-dasharray="2 4" fill="none">
+    <path d="M180 220l70 40 66-30 54 46 62-18"/>
+  </g>
+  <g fill="#ffe9bd">
+    <circle cx="180" cy="220" r="3.4"/><circle cx="250" cy="260" r="2.8"/><circle cx="316" cy="230" r="3"/>
+    <circle cx="370" cy="276" r="2.6"/><circle cx="432" cy="258" r="3.2"/>
+  </g>
+  <!-- skyline -->
+  <path d="M0 760h70v-40h56v40h48V690h64v70h54v-34h62v34h58v-56h60v56h52v-28h66v28h60v-44h58v44h62v240H0z" fill="#160b1e" opacity=".95"/>
+  <g fill="#f4cf8e" opacity=".85">
+    <rect x="86" y="742" width="10" height="12"/><rect x="150" y="726" width="9" height="11"/>
+    <rect x="236" y="708" width="10" height="12"/><rect x="300" y="726" width="9" height="11"/>
+    <rect x="404" y="730" width="10" height="12"/><rect x="470" y="718" width="9" height="11"/>
+    <rect x="560" y="736" width="10" height="12"/><rect x="648" y="722" width="9" height="11"/>
+  </g>
+  <rect y="948" width="800" height="52" fill="#0f0714"/>
+  <rect x="18" y="18" width="764" height="964" fill="none" stroke="#d7b171" stroke-opacity=".65" stroke-width="1.8"/>
+  <rect x="27" y="27" width="746" height="946" fill="none" stroke="#d7b171" stroke-opacity=".3" stroke-width=".8"/>
+</svg>

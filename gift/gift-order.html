@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<!-- This site is hosted on Netlify. Anyone can build and deploy a site
+     like this one for free: https://netlify.new/?utm_campaign=loops&utm_source=ai-legible&utm_medium=owned&utm_content=comment&utm_id=d89917bf-ffa3-4676-a212-d8d5f472d3a8
+     Netlify hosting facts for this site: static/SSR served via Netlify Edge. -->
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>اطلب هدية رأس السنة — دعوتي</title>
+<meta name="description" content="هدية رأس السنة على لينك: عدّاد تنازلي، جواب باسمك، وذكريات السنة شهر بشهر. تبعت التفاصيل على واتساب، والدفع إنستاباي أو فودافون كاش.">
+<meta name="theme-color" content="#43191f">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=Almarai:wght@300;400;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  /* نبيتي غامق ودهبي */
+  --bg1:#4d1e27; --bg2:#43191f; --bg3:#381318; --bg4:#2b0d12;
+  --ink:#f3e6d2; --soft:#d9c6ae; --title:#eedcaf; --gold:#c8a86f; --gold-d:#a9853f;
+  --line:rgba(226,197,146,.30);
+  --card:#f9f1e2; --card2:#f3e7d1; --card-ink:#3b3226; --card-soft:#6f6355;
+  --card-line:rgba(178,142,86,.34); --accent:#6d2a33;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  background:radial-gradient(90% 45% at 50% 0%,var(--bg1) 0%,var(--bg2) 38%,var(--bg3) 70%,var(--bg4) 100%);
+  background-attachment:fixed;
+  color:var(--ink);font-family:'Almarai',system-ui,sans-serif;
+  -webkit-font-smoothing:antialiased;line-height:1.8;
+}
+a{color:inherit}
+.wrap{max-width:680px;margin:0 auto;padding:0 20px}
+
+header.top{padding:clamp(30px,6vw,52px) 0 6px;text-align:center}
+.brand{font-family:'Aref Ruqaa',serif;font-size:clamp(28px,6vw,38px);color:var(--title);margin:0}
+.brand a{text-decoration:none}
+.tag{color:var(--soft);font-size:14px;margin:6px auto 0;max-width:460px;line-height:1.9}
+.rule{width:88px;height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent);margin:18px auto 0}
+
+.card{
+  background:var(--card);color:var(--card-ink);border:1px solid var(--card-line);border-radius:20px;
+  padding:clamp(18px,4vw,26px);margin:24px 0 0;
+  box-shadow:0 26px 48px -34px rgba(0,0,0,.55);
+}
+.card h2{font-family:'Aref Ruqaa',serif;font-size:clamp(21px,4.6vw,26px);color:var(--accent);margin:0 0 4px;font-weight:400}
+.card .sub{margin:0 0 18px;font-size:13px;color:var(--card-soft)}
+
+/* معاينة صغيرة */
+.preview{margin:22px 0 0;text-align:center}
+.preview__lbl{font-size:11.5px;letter-spacing:.22em;color:var(--gold);margin-bottom:10px}
+.preview__card{
+  max-width:320px;margin:0 auto;padding:20px 18px 18px;border-radius:16px;
+  background:radial-gradient(120% 70% at 50% 0%,#4d1e27,#35121a);
+  border:1px solid rgba(226,197,146,.40);box-shadow:0 20px 40px -28px rgba(0,0,0,.7);
+}
+.preview__kick{font-size:10px;letter-spacing:.3em;color:var(--gold);margin:0}
+.preview__name{font-family:'Aref Ruqaa',serif;font-size:26px;color:#eedcaf;margin:6px 0 0;line-height:1.4}
+.preview__name span{color:#eedcaf}
+.preview__from{font-size:12.5px;color:#d9c6ae;margin:4px 0 0}
+.preview__from b{color:#eedcaf}
+.preview__q{font-family:'Aref Ruqaa',serif;font-size:15px;color:#dcc08a;margin:12px 0 0;padding-top:12px;border-top:1px solid rgba(226,197,146,.30)}
+
+.field{margin:0 0 14px}
+.field label{display:block;font-size:13px;color:var(--accent);margin-bottom:6px;font-weight:700}
+.field .hint{font-weight:400;color:var(--card-soft);font-size:12px;display:block;margin-top:2px}
+.field input,.field select,.field textarea{
+  width:100%;font-family:inherit;font-size:15px;color:var(--card-ink);
+  background:#fffdf7;border:1px solid var(--card-line);border-radius:12px;
+  padding:12px 14px;line-height:1.7;appearance:none;
+}
+.field textarea{min-height:130px;resize:vertical}
+.field select{
+  background-image:linear-gradient(45deg,transparent 50%,var(--gold) 50%),linear-gradient(135deg,var(--gold) 50%,transparent 50%);
+  background-position:calc(0% + 18px) calc(50% - 2px),calc(0% + 23px) calc(50% - 2px);
+  background-size:5px 5px,5px 5px;background-repeat:no-repeat;padding-inline-start:38px;
+}
+.field input:focus,.field select:focus,.field textarea:focus{outline:none;border-color:#b08a4e;box-shadow:0 0 0 3px rgba(200,168,111,.18)}
+.field.bad input,.field.bad select,.field.bad textarea{border-color:#c08e93;background:#fdf4f3}
+.field .err{display:none;color:#b06a63;font-size:12px;margin-top:5px}
+.field.bad .err{display:block}
+.two{display:grid;gap:0 12px;grid-template-columns:1fr 1fr}
+@media (max-width:460px){.two{grid-template-columns:1fr}}
+
+/* صفوف الذكريات */
+.mem-row{display:grid;grid-template-columns:120px 1fr;gap:10px;align-items:start;margin-bottom:10px}
+.mem-row select,.mem-row input{margin:0}
+@media (max-width:460px){.mem-row{grid-template-columns:104px 1fr;gap:8px}}
+.mem-add{
+  background:#fffdf7;border:1px dashed var(--card-line);color:var(--accent);border-radius:12px;
+  padding:10px 16px;font-family:inherit;font-size:13px;cursor:pointer;width:100%;
+}
+.mem-add:disabled{opacity:.45;cursor:default}
+.mem-note{font-size:12px;color:var(--card-soft);margin:10px 0 0;line-height:1.8}
+
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;
+  border-radius:100px;padding:13px 24px;font-family:inherit;font-size:15px;
+  border:1px solid rgba(226,197,146,.55);cursor:pointer;
+}
+.btn--solid{background:linear-gradient(180deg,#eed9aa,#cdb077);color:#3a121b;font-weight:700;box-shadow:0 14px 26px -18px rgba(0,0,0,.7)}
+.btn--wide{width:100%;margin-top:6px;padding:15px 20px;font-size:16px}
+.total{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:18px 0 4px;font-size:14px;color:var(--card-soft)}
+.total b{font-family:'Aref Ruqaa',serif;font-size:26px;color:var(--accent);font-weight:400}
+.total .was{color:#a9767a;text-decoration:line-through;margin-inline-start:6px}
+.sent{display:none;margin:14px 0 0;font-size:13px;color:var(--accent);background:#f3e8d2;border:1px solid var(--card-line);border-radius:12px;padding:10px 14px;line-height:1.8}
+.sent.is-on{display:block}
+details.fallback{margin-top:14px;font-size:13px;color:var(--card-soft)}
+details.fallback summary{cursor:pointer;color:var(--accent)}
+details.fallback .box{
+  margin-top:10px;background:#f3e8d2;border:1px solid var(--card-line);border-radius:12px;
+  padding:12px;white-space:pre-wrap;font-size:12.5px;line-height:1.9;color:var(--card-ink);
+  max-height:280px;overflow:auto;
+}
+.num{direction:ltr;unicode-bidi:embed;font-weight:700}
+.pay{display:grid;gap:8px;margin:12px 0 0}
+.pay__row{display:flex;align-items:center;justify-content:space-between;background:#f3e8d2;border:1px solid var(--card-line);border-radius:12px;padding:10px 14px;font-size:14px}
+.pay__lbl{color:var(--card-soft)}
+.note h3{font-family:'Aref Ruqaa',serif;font-size:17px;color:var(--accent);margin:14px 0 4px;font-weight:400}
+.note p,.note li{font-size:13.5px;color:var(--card-soft);line-height:1.9}
+.note ol{padding-inline-start:18px;margin:8px 0 0}
+.back{display:block;text-align:center;margin:18px 0 0;font-size:13px;color:var(--gold-d);text-decoration:none}
+footer{padding:34px 0 46px;text-align:center;color:var(--soft);font-size:12px;opacity:.85}
+footer .brand{font-size:20px;margin-bottom:4px}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="top">
+    <p class="brand"><a href='/dawati/gift/gift?c=demo'>دعوتي</a></p>
+    <p class="tag">هدية رأس السنة على لينك: عدّاد تنازلي، جواب باسمك، وذكريات السنة شهر بشهر. تبعتلنا التفاصيل، وإحنا نجهّزلك اللينك.</p>
+    <div class="rule"></div>
+  </header>
+
+  <div class="preview">
+    <p class="preview__lbl">هديتك هتبدأ كده</p>
+    <div class="preview__card">
+      <p class="preview__kick">هدية رأس السنة</p>
+      <p class="preview__name">لـ <span id="pvName">سارة</span></p>
+      <p class="preview__from">من <b id="pvFrom">أحمد</b></p>
+      <p class="preview__q" id="pvQ">تخيل ٢٠٢٧ سوا؟</p>
+    </div>
+  </div>
+
+  <form id="orderForm" novalidate>
+
+    <div class="card">
+      <h2>الهدية لمين؟</h2>
+      <p class="sub">الاسم ده هو أول حاجة هتشوفها اللي بتهاديه.</p>
+      <div class="two">
+        <div class="field" id="f-recipient">
+          <label for="recipient">اسم اللي بتهاديه</label>
+          <input id="recipient" name="recipient" type="text" placeholder="مثال: سارة" autocomplete="off">
+          <p class="err">اكتب اسم اللي بتهاديه</p>
+        </div>
+        <div class="field" id="f-sender">
+          <label for="sender">اسمك انت</label>
+          <input id="sender" name="sender" type="text" placeholder="مثال: أحمد" autocomplete="off">
+          <p class="err">اكتب اسمك</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>الجواب</h2>
+      <p class="sub">اكتبه بالعامية اللي بتحبها. كل سطر بيطلع فقرة لوحده في الصفحة.</p>
+      <div class="field" id="f-letter">
+        <label for="letter">كلامك ليه/لها <span class="hint">من ٣ لـ ٦ سطور أحلى حاجة</span></label>
+        <textarea id="letter" name="letter" placeholder="كل سنة وإنت طيبة…&#10;السنة دي كانت أحلى بسببك…&#10;ومستني ٢٠٢٧ وأنا مطمن."></textarea>
+        <p class="err">اكتب سطرين على الأقل</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>ذكريات السنة</h2>
+      <p class="sub">اختار الشهور اللي عندك ليها ذكرى، واكتب سطر واحد تحت كل شهر. مش لازم كل الشهور.</p>
+      <div id="memRows"></div>
+      <button class="mem-add" id="memAdd" type="button">+ ضيف شهر تاني</button>
+      <p class="mem-note">الصور مش بتترفع هنا — بعد ما تبعت الطلب، ابعتلنا صور الشهور على واتساب ومعاها اسم الشهر، وإحنا نحطها في مكانها. لو مفيش صور خالص، الشهور بتطلع كلام بس وشكلها حلو برضه.</p>
+    </div>
+
+    <div class="card">
+      <h2>آخر صفحة</h2>
+      <p class="sub">السؤال اللي بيقفل الهدية، والزرار، والرد اللي بيطلع لما يدوس عليه.</p>
+      <div class="field">
+        <label for="endQuestion">السؤال</label>
+        <input id="endQuestion" type="text" value="تخيل ٢٠٢٧ سوا؟">
+      </div>
+      <div class="two">
+        <div class="field">
+          <label for="yesLabel">نص الزرار</label>
+          <input id="yesLabel" type="text" value="أكيد">
+        </div>
+        <div class="field">
+          <label for="endAnswer">الرد بعد الزرار</label>
+          <input id="endAnswer" type="text" value="خلاص.. الزرار استقال">
+        </div>
+      </div>
+      <div class="field">
+        <label for="endNote">سطر صغير تحت الرد <span class="hint">اختياري</span></label>
+        <input id="endNote" type="text" value="كل سنة وإنت معايا، و٢٠٢٧ هتبقى أحلى.">
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>الموسيقى والتواصل</h2>
+      <div class="field">
+        <label for="sound">الموسيقى اللي تشتغل مع الهدية</label>
+        <select id="sound">
+          <option value="audio/clair-de-lune.mp3">بيانو هادي (Clair de Lune)</option>
+          <option value="audio/gymnopedie.mp3">بيانو خفيف (Gymnopédie)</option>
+          <option value="audio/nocturne.mp3">نوكتيرن حزين شوية</option>
+          <option value="">من غير موسيقى</option>
+        </select>
+      </div>
+      <div class="field" id="f-phone">
+        <label for="phone">تليفونك على واتساب</label>
+        <input id="phone" type="tel" inputmode="tel" placeholder="01xxxxxxxxx" autocomplete="tel">
+        <p class="err">اكتب رقم موبايل مصري صح</p>
+      </div>
+      <div class="field">
+        <label for="notes">أي تفاصيل زيادة؟ <span class="hint">اختياري</span></label>
+        <textarea id="notes" style="min-height:80px" placeholder="مثال: عايز الهدية تفتح يوم ٣١ بالليل، والاسم يتكتب بالإنجليزي كمان…"></textarea>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="total">
+        <span>السعر <span class="was">٥٠٠ جنيه</span></span>
+        <b>٢٩٩ جنيه</b>
+      </div>
+      <button class="btn btn--solid btn--wide" type="submit">كمّل الطلب على واتساب</button>
+      <p class="sent" id="sent"></p>
+
+      <details class="fallback" id="fallback">
+        <summary>واتساب مفتحش؟</summary>
+        <div class="box" id="fallbackText"></div>
+        <p style="margin:10px 0 0;font-size:13px;color:var(--soft)">ابعت الرسالة دي على واتساب: <span class="num">01148551234</span></p>
+      </details>
+
+      <a class='back' href='/dawati/gift/gift?c=demo'>أو شوف شكل الهدية الأول</a>
+    </div>
+  </form>
+
+  <div class="card">
+    <h2>الدفع والتسليم</h2>
+    <div class="note">
+      <h3>الدفع</h3>
+      <p>مفيش دفع أونلاين على الموقع. بتحوّل <b>٢٩٩ جنيه</b> بالطريقة اللي تريحك، على أي رقم من الاتنين:</p>
+      <div class="pay">
+        <div class="pay__row"><span class="pay__lbl">إنستاباي</span><span class="pay__num">01148551234</span></div>
+        <div class="pay__row"><span class="pay__lbl">فودافون كاش</span><span class="pay__num">01507112927</span></div>
+      </div>
+      <ol>
+        <li>تبعت الطلب على واتساب ببياناتك.</li>
+        <li>تبعت صور الشهور على واتساب.</li>
+        <li>تحوّل ٢٩٩ جنيه إنستاباي أو فودافون كاش.</li>
+        <li>أول ما التحويل يوصل، بنجهّز اللينك وتبعتهولك جاهز تبعته للي بتحبه.</li>
+      </ol>
+      <h3>التسليم</h3>
+      <p>لينك جاهز على الموبايل، بيشتغل على أي متصفح، ومش محتاج تسجيل دخول. الهدية بتتفتح في ميعادها لوحدها، ولو مستعجل تقدر تفتحها على طول.</p>
+    </div>
+  </div>
+
+  <footer>
+    <div class="brand">دعوتي</div>
+    هدايا ودعوات إلكترونية · القاهرة
+  </footer>
+</div>
+
+<script>
+(function () {
+  var WA_NUMBER = '201148551234';        /* 01148551234 — ٢٠١٤٨٥٥١٢٣٤ */
+  var PRICE = '٢٩٩ جنيه';
+  var MAX_MEM = 8;
+
+  var MONTHS = ['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
+  var memRows = document.getElementById('memRows');
+  var memAdd = document.getElementById('memAdd');
+
+  function addRow(monthIndex, caption) {
+    if (memRows.children.length >= MAX_MEM) return;
+    var row = document.createElement('div');
+    row.className = 'mem-row';
+    var sel = document.createElement('select');
+    sel.className = 'mem-month';
+    sel.innerHTML = '<option value="">— الشهر —</option>' + MONTHS.map(function (m, i) {
+      return '<option value="' + m + '"' + (i === monthIndex ? ' selected' : '') + '>' + m + '</option>';
+    }).join('');
+    var inp = document.createElement('input');
+    inp.type = 'text';
+    inp.className = 'mem-cap';
+    inp.placeholder = 'سطر واحد عن الشهر ده';
+    inp.value = caption || '';
+    row.appendChild(sel);
+    row.appendChild(inp);
+    memRows.appendChild(row);
+    memAdd.disabled = memRows.children.length >= MAX_MEM;
+  }
+  addRow(2, 'أول مرة نقعد مع بعض ساعتين ونحس إنهم دقيقتين.');
+  addRow(8, 'أول مرة أقولك إني بحبك وإيديّ بتترعش.');
+  memAdd.addEventListener('click', function () { addRow(-1, ''); });
+
+  /* ---------- المعاينة الحية ---------- */
+  function val(id) { var el = document.getElementById(id); return el ? el.value.trim() : ''; }
+  var pvName = document.getElementById('pvName');
+  var pvFrom = document.getElementById('pvFrom');
+  var pvQ = document.getElementById('pvQ');
+  function syncPreview() {
+    pvName.textContent = val('recipient') || 'سارة';
+    pvFrom.textContent = val('sender') || 'أحمد';
+    pvQ.textContent = val('endQuestion') || 'تخيل ٢٠٢٧ سوا؟';
+  }
+  ['recipient', 'sender', 'endQuestion'].forEach(function (id) {
+    document.getElementById(id).addEventListener('input', syncPreview);
+  });
+
+  /* ---------- قراءة الذكريات ---------- */
+  function memories() {
+    var out = [];
+    [].forEach.call(memRows.children, function (row) {
+      var m = row.querySelector('.mem-month').value;
+      var c = row.querySelector('.mem-cap').value.trim();
+      if (m || c) out.push({ month: m || 'ذكرى', caption: c });
+    });
+    return out;
+  }
+
+  function phoneOk(v) {
+    var digits = v.replace(/[^\d]/g, '');
+    if (digits.indexOf('0020') === 0) digits = digits.slice(4);
+    if (digits.indexOf('20') === 0 && digits.length === 12) digits = '0' + digits.slice(2);
+    return /^01[0125]\d{8}$/.test(digits);
+  }
+
+  function soundLabel() {
+    var s = document.getElementById('sound');
+    return s.value ? s.options[s.selectedIndex].text : 'من غير موسيقى';
+  }
+
+  function orderCode() {
+    var d = new Date();
+    function p(n) { return (n < 10 ? '0' : '') + n; }
+    return 'GIF-' + String(d.getFullYear()).slice(2) + p(d.getMonth() + 1) + p(d.getDate())
+      + '-' + Math.random().toString(36).slice(2, 6).toUpperCase();
+  }
+
+  function buildMessage(code) {
+    var mems = memories();
+    var lines = [
+      'طلب هدية رأس السنة — دعوتي',
+      'كود الطلب: ' + code,
+      'الهدية لـ: ' + val('recipient'),
+      'من: ' + val('sender'),
+      'تليفوني: ' + val('phone'),
+      'الموسيقى: ' + soundLabel(),
+      '',
+      '— الجواب —'
+    ];
+    val('letter').split(/\n+/).forEach(function (l) { if (l.trim()) lines.push(l.trim()); });
+    lines.push('', '— الذكريات —');
+    if (mems.length) {
+      mems.forEach(function (m) { lines.push(m.month + ': ' + (m.caption || '(من غير تعليق)')); });
+    } else {
+      lines.push('(مفيش ذكريات)');
+    }
+    lines.push('', '— آخر صفحة —');
+    lines.push('السؤال: ' + val('endQuestion'));
+    lines.push('الزرار: ' + val('yesLabel'));
+    lines.push('الرد: ' + val('endAnswer'));
+    if (val('endNote')) lines.push('سطر تحت الرد: ' + val('endNote'));
+    if (val('notes')) lines.push('', 'ملاحظات: ' + val('notes'));
+    lines.push('', 'السعر: ' + PRICE, '(الصور هتتبعت على واتساب)');
+    return lines.join('\n');
+  }
+
+  var form = document.getElementById('orderForm');
+  var fallbackText = document.getElementById('fallbackText');
+  var fallback = document.getElementById('fallback');
+
+  function mark(id, bad) {
+    var f = document.getElementById(id);
+    if (f) f.classList.toggle('bad', !!bad);
+  }
+
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var letterLines = val('letter').split(/\n+/).filter(function (l) { return l.trim(); });
+    var checks = [
+      ['f-recipient', val('recipient').length > 0],
+      ['f-sender', val('sender').length > 0],
+      ['f-letter', letterLines.length >= 1],
+      ['f-phone', phoneOk(val('phone'))]
+    ];
+    var firstBad = null;
+    checks.forEach(function (c) {
+      mark(c[0], !c[1]);
+      if (!c[1] && !firstBad) firstBad = c[0];
+    });
+    if (firstBad) {
+      var el = document.getElementById(firstBad);
+      el.scrollIntoView({ block: 'center', behavior: 'smooth' });
+      var input = el.querySelector('input,textarea');
+      if (input) input.focus({ preventScroll: true });
+      return;
+    }
+
+    var code = orderCode();
+    var text = buildMessage(code);
+    var url = 'https://wa.me/' + WA_NUMBER + '?text=' + encodeURIComponent(text);
+    fallbackText.textContent = text;
+    fallback.open = true;
+
+    var sent = document.getElementById('sent');
+    sent.textContent = 'كود طلبك: ' + code + ' — واتساب هيفتح بالرسالة. لو مفتحش، الرسالة موجودة تحت.';
+    sent.classList.add('is-on');
+
+    window.open(url, '_blank', 'noopener');
+  });
+
+  ['recipient', 'sender', 'letter', 'phone'].forEach(function (id) {
+    var el = document.getElementById(id);
+    el.addEventListener('input', function () { mark('f-' + id, false); });
+  });
+
+  if (new URLSearchParams(location.search).get('msg') === '1') {
+    document.getElementById('fallbackText').textContent = buildMessage('TEST-CODE');
+    document.getElementById('fallback').open = true;
+  }
+
+  /* للاختبار: نفس نص الرسالة اللي بتوصل واتساب */
+  window.giftOrderPreview = function () { return buildMessage('TEST-CODE'); };
+})();
+</script>
+</body>
+</html>

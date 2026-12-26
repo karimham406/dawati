@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>دعوة عيد ميلاد</title>
+<meta name="description" content="دعوة عيد ميلاد على لينك">
+<meta property="og:type" content="website">
+<meta property="og:title" content="دعوة عيد ميلاد">
+<meta property="og:description" content="دعوة عيد ميلاد على لينك — التفاصيل جوه الدعوة.">
+<meta property="og:image" content="og-cover.jpg">
+<meta property="og:locale" content="ar_EG">
+<meta name="theme-color" content="#1b1024">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=Almarai:wght@300;400;700&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<script>if(location.search.indexOf('thumb=1')>-1)document.documentElement.classList.add('thumb');</script>
+<style>
+:root{
+  --night:#1b1024; --night2:#2a1636; --night3:#3a1f47;
+  --cream:#f6ead6; --soft:#c3aec2; --gold:#d9be8b; --gold2:#a97f45;
+  --line:rgba(217,190,139,.26);
+  --maxw:620px;
+  --display:'Aref Ruqaa',serif; --body:'Almarai',system-ui,-apple-system,sans-serif;
+  --serif:'Cormorant Garamond',serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  background:radial-gradient(120% 60% at 50% 0%,#33203f 0%,#241330 45%,#180d20 100%);
+  color:var(--cream);font-family:var(--body);overflow-x:hidden;
+  -webkit-font-smoothing:antialiased;
+}
+body.locked{overflow:hidden;height:100vh}
+img{max-width:100%;display:block}
+button{font-family:inherit}
+
+/* ---------- ستارة الافتتاح ---------- */
+.curtain{
+  position:fixed;inset:0;z-index:60;display:flex;overflow-y:auto;
+  background:radial-gradient(120% 90% at 50% 10%,#3a2048 0%,#241330 55%,#150c1d 100%);
+  transition:opacity .9s ease,transform .9s ease;
+}
+.curtain.is-gone{opacity:0;transform:scale(1.02);pointer-events:none}
+.curtain__inner{
+  position:relative;z-index:2;margin:auto;width:100%;
+  display:flex;flex-direction:column;align-items:center;text-align:center;
+  gap:clamp(12px,2.2vh,20px);padding:clamp(20px,4vh,34px) 22px clamp(26px,6vh,56px);
+}
+.kicker{font-size:11px;letter-spacing:.34em;color:var(--gold);margin:0;opacity:.9}
+.curtain__name{font-family:var(--display);font-size:clamp(24px,7vw,32px);color:var(--cream);margin:0;line-height:1.5}
+.curtain__age{font-size:12.5px;color:var(--gold);margin:0}
+
+.candle{position:relative;width:74px;height:172px;margin:6px auto 0}
+.candle__body{
+  position:absolute;bottom:0;left:50%;transform:translateX(-50%);
+  width:52px;height:122px;border-radius:12px 12px 8px 8px;
+  background:linear-gradient(180deg,#f6e8cd,#e8d3af 42%,#d3b183);
+  box-shadow:inset -10px 0 16px rgba(120,80,40,.22),inset 8px 0 12px rgba(255,255,255,.5);
+}
+.candle__body::before{
+  content:'';position:absolute;top:-9px;left:50%;transform:translateX(-50%);
+  width:2px;height:10px;background:#3a2a1c;border-radius:2px;
+}
+.candle__flame{
+  position:absolute;left:50%;bottom:118px;transform:translateX(-50%);
+  width:20px;height:38px;border-radius:50% 50% 46% 46%/62% 62% 38% 38%;
+  background:radial-gradient(50% 62% at 50% 72%,#fff8dd 0%,#ffe08a 34%,#f7a13a 66%,rgba(247,161,58,0) 100%);
+  filter:blur(.3px);
+  box-shadow:0 0 34px 12px rgba(255,190,90,.35),0 0 78px 30px rgba(255,160,60,.18);
+  animation:flicker 1.7s ease-in-out infinite;
+  transition:opacity .35s ease,transform .35s ease;
+}
+@keyframes flicker{
+  0%,100%{transform:translateX(-50%) scale(1) rotate(-1deg)}
+  35%{transform:translateX(-52%) scale(1.06,.95) rotate(2deg)}
+  70%{transform:translateX(-48%) scale(.95,1.05) rotate(-2deg)}
+}
+.candle.is-out .candle__flame{opacity:0;transform:translateX(-50%) scale(.4)}
+.candle__smoke{
+  position:absolute;left:50%;bottom:126px;width:8px;height:8px;border-radius:50%;
+  background:rgba(230,220,235,.4);opacity:0;transform:translateX(-50%);
+}
+.candle.is-out .candle__smoke{animation:smoke 2.2s ease-out forwards}
+@keyframes smoke{
+  0%{opacity:.55;transform:translateX(-50%) translateY(0) scale(.6)}
+  100%{opacity:0;transform:translateX(-56%) translateY(-78px) scale(2.4)}
+}
+.blow-btn{
+  appearance:none;border:1px solid rgba(217,190,139,.6);
+  background:linear-gradient(180deg,rgba(217,190,139,.22),rgba(169,127,69,.12));
+  color:var(--cream);padding:13px 34px;border-radius:100px;font-size:14px;letter-spacing:.1em;cursor:pointer;
+  transition:background .3s ease,transform .25s ease;
+}
+.blow-btn:hover{background:linear-gradient(180deg,rgba(217,190,139,.34),rgba(169,127,69,.2))}
+.blow-btn:active{transform:translateY(1px)}
+.hint{font-size:11px;color:var(--soft);opacity:.85;margin:0;letter-spacing:.05em}
+
+/* ---------- نجوم ---------- */
+.stars{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:1}
+.stars i{position:absolute;border-radius:50%;background:#fff3d6;display:block}
+
+/* ---------- الصفحة ---------- */
+.page{position:relative;z-index:2;opacity:0;transition:opacity 1.1s ease .1s}
+.page.is-in{opacity:1}
+
+.hero{position:relative;max-width:var(--maxw);margin:0 auto;padding:clamp(46px,10vw,80px) 26px clamp(18px,4vw,30px);text-align:center}
+.hero__inner{position:relative;z-index:1;max-width:430px;margin:0 auto}
+.name{font-family:var(--display);font-size:clamp(38px,11.5vw,58px);color:var(--cream);line-height:1.35;margin:8px 0 0}
+.age{font-family:var(--display);font-size:clamp(30px,9vw,44px);color:var(--gold);margin:6px 0 0;line-height:1.4}
+.latin{font-family:var(--serif);letter-spacing:.3em;text-transform:uppercase;font-size:11px;color:var(--gold2);margin:12px 0 0}
+.orn{width:150px;margin:14px auto 12px;color:var(--gold);opacity:.85}
+.dateline{font-size:13.5px;color:var(--soft);letter-spacing:.03em;margin:0}
+.invite-line{font-size:13.5px;color:var(--soft);margin:16px 0 0;line-height:1.95}
+
+.sheet{max-width:var(--maxw);margin:0 auto;padding:0 22px 70px}
+.section{margin:clamp(38px,7vh,62px) 0;text-align:center}
+.sec-title{font-family:var(--display);font-size:clamp(22px,5.6vw,27px);color:var(--cream);margin:0;font-weight:400}
+.rule{width:80px;height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent);margin:14px auto 26px;position:relative}
+.rule::after{content:'◆';position:absolute;top:-8px;left:50%;transform:translateX(-50%);font-size:8px;color:var(--gold)}
+
+.count{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;max-width:400px;margin:0 auto}
+.count__cell{border:1px solid var(--line);border-radius:14px;padding:12px 4px;background:rgba(255,255,255,.04)}
+.count__num{font-family:var(--display);font-size:clamp(20px,5.4vw,26px);color:var(--gold);display:block;line-height:1.3}
+.count__lbl{font-size:10.5px;color:var(--soft);letter-spacing:.1em}
+.count-done{font-family:var(--display);color:var(--gold);font-size:22px}
+
+.photo{margin:0 auto;max-width:340px}
+.photo__frame{
+  border-radius:18px;overflow:hidden;border:1px solid var(--line);
+  padding:8px;background:rgba(255,255,255,.05);
+  box-shadow:0 24px 50px -30px rgba(0,0,0,.8);
+}
+.photo__frame img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:12px}
+.no-photo{display:none}
+
+.line{font-size:15px;line-height:2.1;color:var(--cream);margin:0;opacity:.94}
+.line--gold{color:var(--gold);font-weight:700;margin-top:6px}
+
+.details{display:grid;max-width:420px;margin:0 auto;background:rgba(255,255,255,.045);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.detail{padding:16px 18px;border-bottom:1px solid rgba(217,190,139,.16)}
+.detail:last-child{border-bottom:0}
+.detail__lbl{font-size:10.5px;letter-spacing:.22em;color:var(--gold);margin:0 0 5px}
+.detail__val{margin:0;font-size:15px;color:var(--cream);line-height:1.7;opacity:.95}
+.detail__val b{font-weight:700;color:var(--gold)}
+
+.btn-row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:18px}
+.btn{
+  display:inline-flex;align-items:center;gap:8px;text-decoration:none;border-radius:100px;
+  padding:12px 22px;font-size:13.5px;cursor:pointer;font-family:inherit;
+}
+.btn--gold{background:linear-gradient(180deg,#e3c894,#c39a55);color:#241020;border:1px solid #e3c894;box-shadow:0 12px 26px -18px rgba(0,0,0,.9)}
+.btn--ghost{background:rgba(255,255,255,.05);color:var(--cream);border:1px solid var(--line)}
+
+.wishes{max-width:440px;margin:0 auto;background:rgba(255,255,255,.045);border:1px solid var(--line);border-radius:18px;padding:20px}
+.wishes .sub{font-size:12.5px;color:var(--soft);margin:0 0 14px;line-height:1.85}
+.field{margin-bottom:10px;text-align:right}
+.field input,.field textarea{
+  width:100%;font-family:inherit;font-size:14px;padding:12px 14px;
+  border:1px solid rgba(217,190,139,.3);border-radius:12px;
+  background:rgba(255,255,255,.06);color:var(--cream);outline:none;
+}
+.field input::placeholder,.field textarea::placeholder{color:rgba(195,174,194,.65)}
+.field input:focus,.field textarea:focus{border-color:var(--gold)}
+.field textarea{min-height:92px;resize:vertical}
+.wish-status{font-size:12.5px;color:var(--gold);min-height:18px;margin:8px 0 0}
+.wish-status.is-err{color:#e29a8a}
+.btn--wish{width:100%;justify-content:center}
+
+.closing{text-align:center}
+.closing__mark{font-size:20px;color:var(--gold2);margin:0 0 10px}
+.dua{font-family:var(--display);font-size:22px;color:var(--gold);margin:0}
+.closing__hosts{font-size:13px;color:var(--soft);margin:12px 0 0}
+.foot{font-size:11px;color:var(--soft);opacity:.6;text-align:center;margin-top:34px;line-height:1.9}
+
+.confetti{position:fixed;inset:0;pointer-events:none;z-index:5;overflow:hidden}
+.confetti__bit{
+  position:absolute;top:-8vh;width:calc(6px * var(--s,1));height:calc(10px * var(--s,1));
+  border-radius:2px;animation:fall linear infinite;
+}
+@keyframes fall{
+  0%{transform:translateY(-10vh) rotate(0deg)}
+  100%{transform:translateY(112vh) rotate(540deg)}
+}
+.reveal{opacity:0;transform:translateY(14px);transition:opacity .8s ease,transform .8s ease}
+.reveal.in{opacity:1;transform:none}
+
+.music{
+  position:fixed;left:14px;bottom:14px;z-index:40;width:42px;height:42px;border-radius:50%;
+  border:1px solid var(--line);background:rgba(30,16,40,.8);color:var(--gold);
+  display:grid;place-items:center;cursor:pointer;box-shadow:0 8px 20px -14px rgba(0,0,0,.9);
+}
+.music svg{width:18px;height:18px;fill:currentColor}
+.music .off{display:none}
+.music.is-on .on{display:none}
+.music.is-on .off{display:block}
+
+/* معاينة مصغّرة */
+.thumb body.locked{overflow:auto;height:auto}
+.thumb .curtain{display:none!important}
+.thumb .page{opacity:1!important}
+</style>
+</head>
+<body class="locked">
+
+<div class="curtain" id="curtain">
+  <div class="stars" id="starsCurtain" aria-hidden="true"></div>
+  <div class="curtain__inner">
+    <p class="kicker" data-bind="type">عيد ميلاد</p>
+    <div class="candle" id="candle">
+      <span class="candle__flame"></span>
+      <span class="candle__smoke"></span>
+      <span class="candle__body"></span>
+    </div>
+    <p class="curtain__name" data-bind="name"></p>
+    <p class="curtain__age" data-bind="ageLabel"></p>
+    <button class="blow-btn" id="blowBtn">اطفِ الشمعة</button>
+    <p class="hint">اطفِ الشمعة واتمنى أمنية</p>
+  </div>
+</div>
+
+<div class="confetti" id="confetti" aria-hidden="true"></div>
+
+<main class="page" id="page">
+  <div class="stars" id="starsPage" aria-hidden="true"></div>
+  <header class="hero">
+    <div class="hero__inner">
+      <p class="kicker" data-bind="type">عيد ميلاد</p>
+      <h1 class="name" data-bind="name"></h1>
+      <p class="age" data-bind="ageLabel"></p>
+      <p class="latin" data-bind="latin"></p>
+      <svg class="orn" viewBox="0 0 160 24" fill="none" stroke="currentColor" stroke-width="1" aria-hidden="true">
+        <path d="M2 12h44M114 12h44"/><path d="M80 4l6 8-6 8-6-8z"/><circle cx="62" cy="12" r="3"/><circle cx="98" cy="12" r="3"/>
+      </svg>
+      <p class="dateline" data-bind="dateLine"></p>
+      <p class="invite-line" data-bind="inviteLine"></p>
+    </div>
+  </header>
+
+  <div class="sheet">
+    <section class="section reveal">
+      <h2 class="sec-title">باقي على الليلة</h2>
+      <div class="rule"></div>
+      <div class="count" data-countdown>
+        <div class="count__cell"><span class="count__num" data-cd="d">٠</span><span class="count__lbl">يوم</span></div>
+        <div class="count__cell"><span class="count__num" data-cd="h">٠</span><span class="count__lbl">ساعة</span></div>
+        <div class="count__cell"><span class="count__num" data-cd="m">٠</span><span class="count__lbl">دقيقة</span></div>
+        <div class="count__cell"><span class="count__num" data-cd="s">٠</span><span class="count__lbl">ثانية</span></div>
+      </div>
+    </section>
+
+    <section class="section reveal" data-photo-wrap>
+      <figure class="photo">
+        <div class="photo__frame"><img data-img="photo" alt="صورة صاحب العيد"></div>
+      </figure>
+    </section>
+
+    <section class="section reveal">
+      <h2 class="sec-title">كلمة صغيرة</h2>
+      <div class="rule"></div>
+      <div data-lines></div>
+    </section>
+
+    <section class="section reveal">
+      <h2 class="sec-title">التفاصيل</h2>
+      <div class="rule"></div>
+      <div class="details">
+        <div class="detail">
+          <p class="detail__lbl">اليوم</p>
+          <p class="detail__val"><b data-bind="dayLine"></b></p>
+        </div>
+        <div class="detail">
+          <p class="detail__lbl">الموعد</p>
+          <p class="detail__val" data-bind="timeLine"></p>
+        </div>
+        <div class="detail">
+          <p class="detail__lbl">المكان</p>
+          <p class="detail__val"><b data-bind="venue"></b><br><span data-bind="area"></span></p>
+        </div>
+      </div>
+      <div class="btn-row">
+        <a class="btn btn--gold" data-href="maps" target="_blank" rel="noopener">خريطة المكان</a>
+        <a class="btn btn--ghost" data-href="calendar" target="_blank" rel="noopener">ضيفه للتقويم</a>
+      </div>
+    </section>
+
+    <section class="section reveal">
+      <h2 class="sec-title">ابعتله تهنئة</h2>
+      <div class="rule"></div>
+      <form class="wishes" data-wish-form>
+        <p class="sub">كلمة منك بتنوّر الليلة.</p>
+        <div class="field"><input type="text" name="name" placeholder="اسمك" autocomplete="name"></div>
+        <div class="field"><textarea name="message" placeholder="كل سنة وانتي طيبة…"></textarea></div>
+        <button class="btn btn--gold btn--wish" type="submit">ابعت التهنئة</button>
+        <p class="wish-status" data-wish-status></p>
+      </form>
+    </section>
+
+    <section class="section closing reveal">
+      <p class="closing__mark">✦</p>
+      <p class="dua" data-bind="closingNote"></p>
+      <p class="closing__hosts">من <span data-bind="hosts"></span></p>
+    </section>
+
+    <p class="foot">الدعوة إلكترونية · بتتفتح على الموبايل والكمبيوتر</p>
+  </div>
+</main>
+
+<button class="music" data-music aria-label="الموسيقى">
+  <svg class="on" viewBox="0 0 24 24"><path d="M12 3v10.55A4 4 0 1014 17V7h4V3z"/></svg>
+  <svg class="off" viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9H4zm12.5 3l2.5 2.5 2.5-2.5 1 1L20 15.5 22.5 18l-1 1L19 16.5 16.5 19l-1-1 2.5-2.5L15.5 13z"/></svg>
+</button>
+
+<script>document.write('<script src="birthday-data.js?v=' + Date.now() + '"><\/script>');</script>
+<script>document.write('<script src="birthday.js?v=' + Date.now() + '"><\/script>');</script>
+<script>
+(function () {
+  var curtain = document.getElementById('curtain');
+  var blowBtn = document.getElementById('blowBtn');
+  var candle = document.getElementById('candle');
+  var page = document.getElementById('page');
+  var opened = false;
+
+  function stars(host, n) {
+    if (!host) return;
+    var out = '', seed = 11;
+    function rnd() { seed = (seed * 16807) % 2147483647; return seed / 2147483647; }
+    for (var i = 0; i < n; i++) {
+      var s = (0.8 + rnd() * 2).toFixed(1);
+      out += '<i style="left:' + (rnd() * 100).toFixed(2) + '%;top:' + (rnd() * 100).toFixed(2) +
+        '%;width:' + s + 'px;height:' + s + 'px;opacity:' + (0.18 + rnd() * 0.6).toFixed(2) + '"></i>';
+    }
+    host.innerHTML = out;
+  }
+  stars(document.getElementById('starsCurtain'), 64);
+  stars(document.getElementById('starsPage'), 48);
+
+  function revealAll() {
+    var els = [].slice.call(document.querySelectorAll('.reveal'));
+    if (!('IntersectionObserver' in window)) {
+      els.forEach(function (el) { el.classList.add('in'); });
+      return;
+    }
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+      });
+    }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
+    els.forEach(function (el) { io.observe(el); });
+  }
+
+  function openInvitation() {
+    if (opened) return;
+    opened = true;
+    candle.classList.add('is-out');
+    blowBtn.textContent = 'اتمنيت؟';
+    setTimeout(function () {
+      curtain.classList.add('is-gone');
+      page.classList.add('is-in');
+      document.body.classList.remove('locked');
+      revealAll();
+    }, 1300);
+    setTimeout(function () { curtain.style.display = 'none'; }, 2300);
+  }
+
+  blowBtn.addEventListener('click', openInvitation);
+  if (window.BIRTHDAY_CONFETTI) {
+    BIRTHDAY_CONFETTI(document.getElementById('confetti'), 26, ['#d9be8b', '#a97f45', '#f6ead6', '#7a4f8f', '#e3c894']);
+  }
+
+  if (location.search.indexOf('thumb=1') > -1) {
+    page.classList.add('is-in');
+    document.body.classList.remove('locked');
+    revealAll();
+  }
+})();
+</script>
+</body>
+</html>

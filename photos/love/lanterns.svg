@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000" width="800" height="1000">
+  <defs>
+    <linearGradient id="skyL" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#150c20"/><stop offset="60%" stop-color="#2a1636"/><stop offset="100%" stop-color="#4a2140"/>
+    </linearGradient>
+    <radialGradient id="lampG" cx="50%" cy="60%" r="50%">
+      <stop offset="0" stop-color="#ffe0a6"/><stop offset="55%" stop-color="#eda349"/><stop offset="100%" stop-color="#a1511f"/>
+    </radialGradient>
+    <radialGradient id="haloG" cx="50%" cy="50%" r="50%">
+      <stop offset="0" stop-color="#ffb968" stop-opacity=".55"/><stop offset="100%" stop-color="#ffb968" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="800" height="1000" fill="url(#skyL)"/>
+  <g fill="#f8ecd4" opacity=".8">
+    <circle cx="90" cy="120" r="2.2"/><circle cx="210" cy="70" r="1.6"/><circle cx="330" cy="140" r="2"/>
+    <circle cx="470" cy="90" r="1.8"/><circle cx="610" cy="150" r="2.4"/><circle cx="720" cy="80" r="1.7"/>
+    <circle cx="150" cy="250" r="1.5"/><circle cx="660" cy="260" r="1.9"/><circle cx="520" cy="300" r="1.4"/>
+  </g>
+  <!-- lanterns -->
+  <g>
+    <circle cx="230" cy="330" r="120" fill="url(#haloG)"/>
+    <path d="M230 258c26 0 42 16 42 40s-16 52-42 52-42-28-42-52 16-40 42-40z" fill="url(#lampG)"/>
+    <path d="M230 258c26 0 42 16 42 40s-16 52-42 52-42-28-42-52 16-40 42-40z" fill="none" stroke="#f6d79c" stroke-width="1.4" opacity=".7"/>
+    <path d="M204 300h52M208 330h44" stroke="#f6d79c" stroke-width="1.2" opacity=".55"/>
+    <circle cx="230" cy="350" r="5" fill="#fff3d0"/>
+
+    <circle cx="520" cy="210" r="96" fill="url(#haloG)"/>
+    <path d="M520 154c20 0 34 13 34 32s-13 42-34 42-34-23-34-42 14-32 34-32z" fill="url(#lampG)"/>
+    <path d="M520 154c20 0 34 13 34 32s-13 42-34 42-34-23-34-42 14-32 34-32z" fill="none" stroke="#f6d79c" stroke-width="1.2" opacity=".7"/>
+    <circle cx="520" cy="226" r="4" fill="#fff3d0"/>
+
+    <circle cx="640" cy="470" r="78" fill="url(#haloG)"/>
+    <path d="M640 424c17 0 28 11 28 27s-11 35-28 35-28-19-28-35 11-27 28-27z" fill="url(#lampG)"/>
+    <circle cx="640" cy="486" r="3.4" fill="#fff3d0"/>
+
+    <circle cx="150" cy="560" r="64" fill="url(#haloG)"/>
+    <path d="M150 522c14 0 23 9 23 22s-9 29-23 29-23-16-23-29 9-22 23-22z" fill="url(#lampG)"/>
+  </g>
+  <!-- garden silhouette -->
+  <path d="M0 840c60-30 110-70 160-64 40 5 60 34 96 30 44-5 60-52 106-56 44-4 58 44 100 44 46 0 62-46 108-42 40 4 52 42 90 42 40 0 70-26 140 6v200H0z" fill="#120a18"/>
+  <g stroke="#120a18" stroke-width="6" stroke-linecap="round" opacity=".95">
+    <path d="M96 840V700M96 760l-38-30M96 720l40-34"/>
+    <path d="M700 840V690M700 748l42-34M700 712l-40-32"/>
+  </g>
+  <rect x="18" y="18" width="764" height="964" fill="none" stroke="#d7b171" stroke-opacity=".65" stroke-width="1.8"/>
+  <rect x="27" y="27" width="746" height="946" fill="none" stroke="#d7b171" stroke-opacity=".3" stroke-width=".8"/>
+</svg>

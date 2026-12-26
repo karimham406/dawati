@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000" width="800" height="1000">
+  <defs>
+    <linearGradient id="skyS" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f7e6c9"/><stop offset="45%" stop-color="#efc9ae"/>
+      <stop offset="72%" stop-color="#c99aa2"/><stop offset="100%" stop-color="#8e6f92"/>
+    </linearGradient>
+    <linearGradient id="seaS" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#6a5878"/><stop offset="60%" stop-color="#3d3554"/><stop offset="100%" stop-color="#241f33"/>
+    </linearGradient>
+    <radialGradient id="sunS" cx="50%" cy="50%" r="50%">
+      <stop offset="0" stop-color="#ffe6b8"/><stop offset="70%" stop-color="#ffcf94"/><stop offset="100%" stop-color="#ffcf94" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="800" height="1000" fill="url(#skyS)"/>
+  <circle cx="400" cy="470" r="150" fill="url(#sunS)" opacity=".85"/>
+  <circle cx="400" cy="470" r="74" fill="#ffe3b2" opacity=".95"/>
+  <g stroke="#b3893f" stroke-width="1.2" opacity=".45" fill="none">
+    <path d="M120 300h180M520 260h150M160 200h110M540 380h120"/>
+  </g>
+  <rect y="560" width="800" height="440" fill="url(#seaS)"/>
+  <path d="M0 560h800" stroke="#f0cfa6" stroke-width="1.4" opacity=".6"/>
+  <!-- sun path on water -->
+  <g stroke="#ffd79f" stroke-linecap="round" opacity=".8">
+    <path d="M352 578h96" stroke-width="4"/><path d="M340 600h120" stroke-width="3.4" opacity=".8"/>
+    <path d="M326 626h148" stroke-width="3" opacity=".65"/><path d="M310 656h180" stroke-width="2.6" opacity=".5"/>
+    <path d="M292 692h216" stroke-width="2.2" opacity=".38"/><path d="M272 736h256" stroke-width="1.8" opacity=".28"/>
+  </g>
+  <g stroke="#e9d3b4" stroke-width="1.6" opacity=".35" stroke-linecap="round">
+    <path d="M60 640h90M640 700h110M90 760h120M600 800h140M120 860h90M540 880h160"/>
+  </g>
+  <!-- birds -->
+  <g stroke="#3a2427" stroke-width="2.2" fill="none" stroke-linecap="round" opacity=".7">
+    <path d="M196 388c10-10 20-10 28 0 8-10 18-10 28 0"/>
+    <path d="M556 336c8-8 16-8 22 0 6-8 14-8 22 0"/>
+    <path d="M470 412c6-6 12-6 17 0 5-6 11-6 17 0"/>
+  </g>
+  <!-- frame -->
+  <rect x="18" y="18" width="764" height="964" fill="none" stroke="#b3893f" stroke-opacity=".7" stroke-width="1.8"/>
+  <rect x="27" y="27" width="746" height="946" fill="none" stroke="#b3893f" stroke-opacity=".35" stroke-width=".8"/>
+</svg>

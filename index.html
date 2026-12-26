@@ -3,261 +3,324 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>دعوتي — دعوات خطوبة وفرح على لينك</title>
-<meta name="description" content="دعوة خطوبة أو فرح إلكترونية: تختار التصميم، تبعت بياناتك، وتوصلك دعوتك على لينك جاهز تبعته لكل الناس.">
-<meta name="theme-color" content="#faf5ee">
+<title>دعوتي — دعوات إلكترونية وصفحات حب</title>
+<meta name="description" content="دعوتي: دعوات أفراح وخطوبة وأعياد ميلاد إلكترونية على لينك، صفحات حب، ودعوات على مزاجك لأي مناسبة. اختار القسم اللي محتاجه.">
+<meta name="theme-color" content="#faf2e0">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=Almarai:wght@300;400;700&family=Tajawal:wght@300;400;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=Almarai:wght@300;400;700&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
 <script>
   /* لو اللينك فيه ?c=slug بنروح على تصميم العميل على طول */
   if (/[?&]c=/.test(location.search)) document.documentElement.classList.add('routing');
 </script>
+<link rel="stylesheet" href="store.css">
 <style>
-:root{
-  --cream:#faf5ee; --ink:#2f2530; --soft:#6f6070; --plum:#5b2c4e; --gold:#a97f45;
-  --line:rgba(169,127,69,.25);
-}
-*{box-sizing:border-box}
-html,body{margin:0;padding:0}
-body{
-  background:radial-gradient(120% 60% at 50% 0%,#fffdf9,#faf5ee 55%,#f3ead9);
-  color:var(--ink);font-family:'Almarai',system-ui,sans-serif;
-  -webkit-font-smoothing:antialiased;line-height:1.8;
-}
-.routing body{visibility:hidden}
-a{color:inherit}
-.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
-
-header.top{padding:clamp(36px,7vw,68px) 0 clamp(20px,4vw,32px);text-align:center}
-.brand{font-family:'Aref Ruqaa',serif;font-size:clamp(30px,6vw,44px);color:var(--plum);margin:0}
-.tag{color:var(--soft);font-size:14.5px;margin:8px auto 0;max-width:520px;line-height:1.9}
-.rule{width:88px;height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent);margin:22px auto 0}
-
-.picks{display:grid;gap:22px;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));margin:34px 0 10px}
-.pick{
-  background:#fffdfa;border:1px solid var(--line);border-radius:20px;overflow:hidden;
-  box-shadow:0 22px 44px -38px rgba(67,32,58,.6);display:flex;flex-direction:column;
-}
-.pick__frame{position:relative;height:330px;overflow:hidden;background:#f7f0e3;border-bottom:1px solid var(--line)}
-.pick__frame iframe{
-  position:absolute;top:0;left:50%;width:390px;height:844px;border:0;
-  transform:translateX(-50%) scale(.395);transform-origin:top center;pointer-events:none;
-}
-.pick__body{padding:16px 18px 20px}
-.pick__body h2{font-family:'Aref Ruqaa',serif;font-size:22px;color:var(--plum);margin:0 0 6px;font-weight:400}
-.pick__body p{margin:0 0 14px;font-size:13.5px;color:var(--soft);line-height:1.9;min-height:76px}
-.pick__row{display:flex;align-items:center;justify-content:space-between;gap:10px}
-.btn{
-  display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;
-  border-radius:100px;padding:11px 20px;font-size:13.5px;border:1px solid #b98d4c;cursor:pointer;
-}
-.btn--gold{background:linear-gradient(180deg,#d6b276,#b0863f);color:#fffdf6;box-shadow:0 10px 22px -18px rgba(67,32,58,.8)}
-.btn--ghost{background:#fff;color:var(--plum);border-color:var(--line)}
-.price{font-size:13px;color:var(--gold);font-weight:700;white-space:nowrap}
-.price s{opacity:.55;font-weight:400;margin-inline-end:3px}
-.pricebox .was{margin:0 0 4px;font-size:13.5px;color:#a3908f}
-.pricebox .was s{color:#b0736a;text-decoration-thickness:1.5px}
-.pick__price{margin:0 0 10px;font-size:13px;color:var(--gold);font-weight:700}
-.pick__row .btn{flex:1;padding:11px 12px}
-.hero-cta{margin:20px auto 0;display:inline-flex;padding:14px 28px;font-size:15px}
-.hero-cta-wrap{text-align:center}
-
-section.block{margin:clamp(40px,7vw,64px) 0}
-.block h3{font-family:'Aref Ruqaa',serif;font-size:clamp(22px,4vw,28px);color:var(--plum);text-align:center;margin:0 0 6px;font-weight:400}
-.block .lead{text-align:center;color:var(--soft);font-size:14px;margin:0 auto 26px;max-width:520px}
-.steps{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
-.step{background:#fffdfa;border:1px solid var(--line);border-radius:16px;padding:18px}
-.step b{display:block;font-size:12px;letter-spacing:.2em;color:var(--gold);margin-bottom:6px}
-.step p{margin:0;font-size:13.5px;color:var(--soft);line-height:1.9}
-
-.pricebox{
-  background:#fffdfa;border:1px solid var(--line);border-radius:20px;padding:26px 22px;text-align:center;
-  box-shadow:0 22px 44px -40px rgba(67,32,58,.6);
-}
-.pricebox .num{font-family:'Aref Ruqaa',serif;font-size:clamp(34px,7vw,46px);color:var(--plum);line-height:1.2}
-.pricebox .sub{color:var(--soft);font-size:13.5px;margin:6px 0 0}
-.pricebox ul{list-style:none;padding:0;margin:18px auto 0;max-width:440px;text-align:right}
-.pricebox li{font-size:13.5px;color:var(--soft);padding:7px 26px 7px 0;position:relative}
-.pricebox li::before{content:'✓';position:absolute;right:0;color:var(--gold);font-weight:700}
-
-footer{padding:34px 0 46px;text-align:center;color:var(--soft);font-size:12px;opacity:.85}
-footer .brand{font-size:20px;margin-bottom:4px}
+  .routing body{visibility:hidden}
+  .hero{position:relative;text-align:center;padding:clamp(40px,8vw,64px) 34px clamp(10px,2vw,16px)}
+  .hero .orn--tl,.hero .orn--tr{width:62px;height:62px;opacity:.55;top:6px}
+  .hero__cta{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:22px 0 0}
+  .sechead{text-align:center;margin:clamp(34px,6vw,54px) 0 0}
+  .sechead h2{font-family:'Aref Ruqaa',serif;font-size:clamp(24px,4.6vw,32px);color:var(--plum);margin:0;font-weight:400}
+  .sechead p{color:var(--soft);font-size:13.5px;margin:8px auto 0;max-width:520px}
+  .medallion{width:120px;height:120px;color:var(--gold-2);opacity:.95}
+  .medallion svg{width:100%;height:100%;display:block}
+  .cat__chip{position:absolute;top:12px;left:12px;background:rgba(255,253,247,.92);border:1px solid var(--line-2);color:var(--wine);font-size:11px;padding:4px 11px;border-radius:100px;font-weight:700}
 </style>
+<link rel="stylesheet" href="chrome.css?v=6">
 </head>
 <body>
 
+<div class="band" data-orn="band"></div>
+
+<nav class="nav" aria-label="أقسام الموقع">
+  <div class="nav__in">
+    <a class='nav__brand' href='/dawati/'>دعوتي</a>
+    <div class="nav__links">
+      <a href="/dawati/" aria-current="page">الرئيسية</a>
+      <a href='/dawati/category?cat=weddings'>أفراح</a>
+      <a href='/dawati/category?cat=engagement'>خطوبة</a>
+      <a href='/dawati/category?cat=birthday'>أعياد ميلاد</a>
+      <a href='/dawati/category?cat=love'>صفحات حب</a>
+      <a href='/dawati/custom'>على مزاجك</a>
+      <a href='/dawati/faq'>أسئلة شائعة</a>
+    </div>
+    <a class='nav__cta' href='/dawati/order'>اطلب دعوتك</a>
+  </div>
+</nav>
+
 <div class="wrap">
-  <header class="top">
+  <header class="top hero">
+    <div data-orn="corner" class="orn--tl"></div>
+    <div data-orn="corner" class="orn--tr"></div>
+    <p class="eyebrow">دعوات · أعياد ميلاد · صفحات حب · على مزاجك</p>
     <h1 class="brand">دعوتي</h1>
-    <p class="tag">دعوة خطوبة أو فرح على لينك، بتصميم يعجبك، وبتفاصيلك انت. مفيش طباعة، مفيش مشاوير، والدعوة بتوصل في دقايق.</p>
+    <p class="tag">كل مناسبة ليها حاجة تليق بيها: دعوة على لينك، صفحة حب، أو هدية. مفيش طباعة، مفيش مشاوير، والتسليم في خلال ساعات.</p>
     <div class="rule"></div>
-    <div class="hero-cta-wrap"><a class="btn btn--gold hero-cta" href="order.html">اطلب دعوتك · ٢٩٩ جنيه</a></div>
   </header>
 
-  <section class="picks">
-    <article class="pick">
-      <div class="pick__frame"><iframe src="design-1.html?c=sample&amp;thumb=1" scrolling="no" tabindex="-1" title="تصميم كلاسيك"></iframe></div>
-      <div class="pick__body">
-        <h2>كلاسيك</h2>
-        <p>ورق كريمي، ورد بنفسجي، وذهبي هادي. أرقى شكل وأقرب حاجة للدعوات المطبوعة.</p>
-        <p class="pick__price"><s>٥٠٠</s> ٢٩٩ جنيه</p>
-        <div class="pick__row">
-          <a class="btn btn--gold" href="order.html?d=1">اطلب دعوتك</a>
-          <a class="btn btn--ghost" href="design-1.html?c=sample" target="_blank" rel="noopener">شوف الدعوة</a>
+  <!-- ================= الحدث: هدية رأس السنة ================= -->
+  <section class="feature-event" id="event">
+    <div class="feature-event__stars" id="eventStars" aria-hidden="true"></div>
+    <div class="feature-event__inner">
+      <div>
+        <p class="feature-event__label"><b></b> حدث الموسم في دعوتي</p>
+        <h2>هدية رأس السنة</h2>
+        <p>هدية على لينك بتفتح زي حكاية: عدّاد تنازلي للسنة الجديدة، رسالة مكتوبة باسمها، لحظاتكم بالتواريخ، موسيقى وصور، وفي الآخر سؤال بسيط. جاهزة تتبعت في دقيقة.</p>
+        <div class="countdown" id="countdown" aria-label="الوقت الباقي للسنة الجديدة">
+          <div class="cell"><span class="n" id="cdD">—</span><span class="k">يوم</span></div>
+          <div class="cell"><span class="n" id="cdH">—</span><span class="k">ساعة</span></div>
+          <div class="cell"><span class="n" id="cdM">—</span><span class="k">دقيقة</span></div>
+        </div>
+        <div class="feature-event__cta">
+          <a class="btn btn--gold2 hero-cta" href="gift/" target="_blank" rel="noopener">افتح الهدية</a>
+          <a class='btn btn--outline hero-cta' href='/dawati/gift/gift-order'>اطلب هدية</a>
         </div>
       </div>
-    </article>
-
-    <article class="pick">
-      <div class="pick__frame"><iframe src="design-2.html?c=sample&amp;thumb=1" scrolling="no" tabindex="-1" title="تصميم ليلي"></iframe></div>
-      <div class="pick__body">
-        <h2>ليلي</h2>
-        <p>خلفية غامقة وذهبي لامع، وإضاءة زي القاعات بالليل. للناس اللي بتحب شكل مختلف وواضح.</p>
-        <p class="pick__price"><s>٥٠٠</s> ٢٩٩ جنيه</p>
-        <div class="pick__row">
-          <a class="btn btn--gold" href="order.html?d=2">اطلب دعوتك</a>
-          <a class="btn btn--ghost" href="design-2.html?c=sample" target="_blank" rel="noopener">شوف الدعوة</a>
-        </div>
+      <div class="feature-event__art" aria-hidden="true">
+        <div class="lantern-art"><span class="l l1"></span><span class="l l2"></span><span class="l l3"></span></div>
       </div>
-    </article>
-
-    <article class="pick">
-      <div class="pick__frame"><iframe src="design-3.html?c=sample&amp;thumb=1" scrolling="no" tabindex="-1" title="تصميم وردي"></iframe></div>
-      <div class="pick__body">
-        <h2>وردي</h2>
-        <p>بسيط وحديث، خطوط كبيرة وصورة كبيرة. مريح للعين وسريع في الفتح على أي موبايل.</p>
-        <p class="pick__price"><s>٥٠٠</s> ٢٩٩ جنيه</p>
-        <div class="pick__row">
-          <a class="btn btn--gold" href="order.html?d=3">اطلب دعوتك</a>
-          <a class="btn btn--ghost" href="design-3.html?c=sample" target="_blank" rel="noopener">شوف الدعوة</a>
-        </div>
-      </div>
-    </article>
-
-    <article class="pick">
-      <div class="pick__frame"><iframe src="design-4.html?c=sample&amp;thumb=1" scrolling="no" tabindex="-1" title="تصميم مشربية"></iframe></div>
-      <div class="pick__body">
-        <h2>مشربية</h2>
-        <p>أزرق ليلي وذهبي، وبابين مخرّمين بيتفتحوا على الدعوة. الصورة في دايرة دهبية والخط نسخي كبير.</p>
-        <p class="pick__price"><s>٥٠٠</s> ٢٩٩ جنيه</p>
-        <div class="pick__row">
-          <a class="btn btn--gold" href="order.html?d=4">اطلب دعوتك</a>
-          <a class="btn btn--ghost" href="design-4.html?c=sample" target="_blank" rel="noopener">شوف الدعوة</a>
-        </div>
-      </div>
-    </article>
-
-    <article class="pick">
-      <div class="pick__frame"><iframe src="design-5.html?c=sample&amp;thumb=1" scrolling="no" tabindex="-1" title="تصميم قصاصة"></iframe></div>
-      <div class="pick__body">
-        <h2>قصاصة</h2>
-        <p>ورق وحبر وأحمر طوبي، وحروف كبيرة بترتيب مجلة. الغلاف بيتشال من فوق زي ورقة، وفي شريط سفلي للمكان والتقويم.</p>
-        <p class="pick__price"><s>٥٠٠</s> ٢٩٩ جنيه</p>
-        <div class="pick__row">
-          <a class="btn btn--gold" href="order.html?d=5">اطلب دعوتك</a>
-          <a class="btn btn--ghost" href="design-5.html?c=sample" target="_blank" rel="noopener">شوف الدعوة</a>
-        </div>
-      </div>
-    </article>
-
-    <article class="pick">
-      <div class="pick__frame"><iframe src="design-6.html?c=sample&amp;thumb=1" scrolling="no" tabindex="-1" title="تصميم فانوس"></iframe></div>
-      <div class="pick__body">
-        <h2>فانوس</h2>
-        <p>ليل وأمبير دافي. المعزوم بيدوس على الفانوس فينوّر، وبعدها الأسماء والتفاصيل بتطلع في النور.</p>
-        <p class="pick__price"><s>٥٠٠</s> ٢٩٩ جنيه</p>
-        <div class="pick__row">
-          <a class="btn btn--gold" href="order.html?d=6">اطلب دعوتك</a>
-          <a class="btn btn--ghost" href="design-6.html?c=sample" target="_blank" rel="noopener">شوف الدعوة</a>
-        </div>
-      </div>
-    </article>
-    <article class="pick">
-      <div class="pick__frame"><iframe src="design-7.html?c=sample&amp;thumb=1" scrolling="no" tabindex="-1" title="تصميم شباك"></iframe></div>
-      <div class="pick__body">
-        <h2>شباك</h2>
-        <p>أوضة قديمة وشباك مقفول. المعزوم بيدوس، الشباك بيتفتح والنور بيدخل، وبعدها الأسماء بالذهبي على ورق قديم والصور معلّقة على الحيطة.</p>
-        <p class="pick__price"><s>٥٠٠</s> ٢٩٩ جنيه</p>
-        <div class="pick__row">
-          <a class="btn btn--gold" href="order.html?d=7">اطلب دعوتك</a>
-          <a class="btn btn--ghost" href="design-7.html?c=sample" target="_blank" rel="noopener">شوف الدعوة</a>
-        </div>
-      </div>
-    </article>
-    <article class="pick">
-      <div class="pick__frame"><iframe src="design-8.html?c=sample&amp;thumb=1" scrolling="no" tabindex="-1" title="تصميم ليالي"></iframe></div>
-      <div class="pick__body">
-        <h2>ليالي</h2>
-        <p>ليل غامق وذهبي، ستارة بتتفتح على قوس، وآية وبرواز للصورة. حكاية من ألف ليلة وليلة من أول ثانية لآخرها.</p>
-        <p class="pick__price"><s>٥٠٠</s> ٢٩٩ جنيه</p>
-        <div class="pick__row">
-          <a class="btn btn--gold" href="order.html?d=8">اطلب دعوتك</a>
-          <a class="btn btn--ghost" href="design-8.html?c=sample" target="_blank" rel="noopener">شوف الدعوة</a>
-        </div>
-      </div>
-    </article>
-    <article class="pick">
-      <div class="pick__frame"><iframe src="design-9.html?c=sample&amp;thumb=1" scrolling="no" tabindex="-1" title="تصميم ليلة الفوانيس"></iframe></div>
-      <div class="pick__body">
-        <h2>ليلة الفوانيس</h2>
-        <p>ليل بنفسجي وفوانيس طايرة. المعزوم بيدوس على الفانوس فينطلق والسما تتملي فوانيس، وبعدها الحكاية والتفاصيل.</p>
-        <p class="pick__price"><s>٥٠٠</s> ٢٩٩ جنيه</p>
-        <div class="pick__row">
-          <a class="btn btn--gold" href="order.html?d=9">اطلب دعوتك</a>
-          <a class="btn btn--ghost" href="design-9.html?c=sample" target="_blank" rel="noopener">شوف الدعوة</a>
-        </div>
-      </div>
-    </article>
-    <article class="pick">
-      <div class="pick__frame"><iframe src="design-10.html?c=sample&amp;thumb=1" scrolling="no" tabindex="-1" title="تصميم جواب"></iframe></div>
-      <div class="pick__body">
-        <h2>جواب</h2>
-        <p>ليل بنفسجي هادي وجواب مقفول بالشمع. المعزوم بيدوس على الجواب فيتفتح على الرسالة والآية، وبعدها الصورة والموعد.</p>
-        <p class="pick__price"><s>٥٠٠</s> ٢٩٩ جنيه</p>
-        <div class="pick__row">
-          <a class="btn btn--gold" href="order.html?d=10">اطلب دعوتك</a>
-          <a class="btn btn--ghost" href="design-10.html?c=sample" target="_blank" rel="noopener">شوف الدعوة</a>
-        </div>
-      </div>
-    </article>
+    </div>
   </section>
+
+  <div class="divider" data-orn="divider"></div>
+
+  <!-- ================= الأقسام ================= -->
+  <style>
+    /* خمس كروت: الكارت المخصوص بياخد مكانين عشان الصف الأخير يتقفل */
+    @media (min-width:640px){ .cats .cat--custom{grid-column:span 2} }
+    @media (min-width:640px){ .cat--custom .cat__frame{height:340px} }
+  </style>
+
+  <section id="categories">
+    <div class="sechead">
+      <h2>اختار القسم</h2>
+      <p>كل قسم فيه منتجاته بس، عشان توصل للي محتاجه من غير لف.<br>١٦ تصميم في تلات أقسام: أفراح ٧ · خطوبة ٦ · أعياد ميلاد ٣.</p>
+    </div>
+
+    <div class="cats">
+
+      <a class='cat' href='/dawati/category?cat=weddings'>
+        <div class="cat__frame"><iframe src="design-1.html?c=sample&amp;thumb=1" scrolling="no" tabindex="-1" title="دعوات أفراح"></iframe></div>
+        <div class="cat__body">
+          <h2 class="cat__name">دعوات أفراح</h2>
+          <p class="cat__desc">دعوة الفرح على لينك: الأسماء، التاريخ، المكان، صورة، وعدّاد للفرحة، وشيت تهاني للضيوف.</p>
+          <p class="cat__meta">٧ تصاميم · ٢٩٩ جنيه</p>
+          <span class="cat__go">شوف تصاميم الأفراح ←</span>
+        </div>
+      </a>
+
+      <a class='cat' href='/dawati/category?cat=engagement'>
+        <div class="cat__frame"><iframe src="design-3.html?c=sample&amp;thumb=1" scrolling="no" tabindex="-1" title="دعوات خطوبة"></iframe></div>
+        <div class="cat__body">
+          <h2 class="cat__name">دعوات خطوبة</h2>
+          <p class="cat__desc">نفس الفكرة بتصاميم أخف وأحدث، مخصوصة للخطوبة والكتب كتاب.</p>
+          <p class="cat__meta">٦ تصاميم · ٢٩٩ جنيه</p>
+          <span class="cat__go">شوف تصاميم الخطوبة ←</span>
+        </div>
+      </a>
+
+      <a class='cat' href='/dawati/category?cat=birthday'>
+        <div class="cat__frame"><iframe src="design-11.html?c=sample&amp;thumb=1" scrolling="no" tabindex="-1" title="دعوات أعياد ميلاد"></iframe></div>
+        <div class="cat__body">
+          <h2 class="cat__name">دعوات أعياد ميلاد</h2>
+          <p class="cat__desc">دعوة عيد الميلاد على لينك: اسم صاحب العيد وسنه، التاريخ والمكان، صورة، وعدّاد للحفلة، وشيت تهاني.</p>
+          <p class="cat__meta">٣ تصاميم · ٢٩٩ جنيه</p>
+          <span class="cat__go">شوف تصاميم أعياد الميلاد ←</span>
+        </div>
+      </a>
+
+      <a class='cat' href='/dawati/category?cat=love'>
+        <div class="cat__frame"><img src="photos/love/card.jpg" alt="نموذج صفحة حب" style="width:100%;height:100%;object-fit:cover;object-position:top center;display:block"></div>
+        <div class="cat__body">
+          <h2 class="cat__name">رسائل حب / صفحات حب</h2>
+          <p class="cat__desc">صفحة واحدة فيها حكايتكم: عدّاد بقالكم مع بعض، لحظاتكم بالتواريخ، رسالتك بكلماتك، أغنيتكم وصوركم.</p>
+          <p class="cat__meta">من ٢٤٩ جنيه</p>
+          <span class="cat__go">شوف صفحة الحب ←</span>
+        </div>
+      </a>
+
+      <a class='cat cat--custom' href='/dawati/custom'>
+        <div class="cat__frame cat__frame--flat">
+          <span class="cat__chip">على مزاجك</span>
+          <div class="medallion" data-orn="medallion"></div>
+        </div>
+        <div class="cat__body">
+          <div class="palette" aria-hidden="true">
+            <i style="background:#7d2439"></i><i style="background:#b3893f"></i>
+            <i style="background:#4a6b52"></i><i style="background:#3b4a72"></i>
+            <i style="background:#e0b7a4"></i>
+          </div>
+          <h2 class="cat__name">اعمل دعوتك على مزاجك</h2>
+          <p class="cat__desc">أي مناسبة — سبوع، مولود، حنّة، تخرج، عيد ميلاد، أو حاجة من دماغك. تقول لنا المناسبة والفكرة والألوان، وإحنا نصمّمها من الصفر.</p>
+          <p class="cat__meta">تصميم مخصوص · السعر حسب الفكرة</p>
+          <span class="cat__go">قول لنا فكرتك ←</span>
+        </div>
+      </a>
+
+    </div>
+  </section>
+
+  <div class="divider" data-orn="divider"></div>
 
   <section class="block">
     <h3>إزاي بتشتغل</h3>
-    <p class="lead">تختار التصميم، تبعت بياناتك، وتستلم لينك دعوتك جاهز تبعته لكل الناس.</p>
+    <p class="lead">تختار المنتج، تبعت بياناتك، وتستلم لينك جاهز تبعته لكل الناس.</p>
     <div class="steps">
-      <div class="step"><b>١</b><p>تختار تصميم من العشرة، وتقول لنا: الأسماء، التاريخ، الساعة، المكان، وصورة.</p></div>
-      <div class="step"><b>٢</b><p>بندخّل بياناتك في الدعوة، ونضيف لينكات المكان والتقويم، ونجهّزلك شيت التهاني.</p></div>
-      <div class="step"><b>٣</b><p>تستلم لينك خاص بدعوتك تبعته واتساب، والناس تفتحه وتكتب تهانينها في مكان واحد.</p></div>
+      <div class="step"><b>١</b><p>تختار من القسم اللي محتاجه، وتقول لنا التفاصيل: الأسماء، التاريخ، المكان، الصور.</p></div>
+      <div class="step"><b>٢</b><p>بنجهّز الصفحة ببياناتك، ونضيف لينكات المكان والتقويم، وشيت التهاني لو دعوة.</p></div>
+      <div class="step"><b>٣</b><p>تستلم لينك خاص بيك، تبعته واتساب، والناس تفتحه من الموبايل في ثانية.</p></div>
     </div>
   </section>
 
   <section class="block">
     <h3>الأسعار</h3>
     <div class="pricebox">
-      <p class="was">بدل <s>٥٠٠ جنيه</s></p>
+      <div data-orn="corner" class="orn--tl"></div>
+      <div data-orn="corner" class="orn--br"></div>
+      <p class="was">دعوة الفرح أو الخطوبة أو عيد الميلاد — بدل <s>٥٠٠ جنيه</s></p>
       <div class="num">٢٩٩ جنيه</div>
-      <p class="sub">للدعوة الواحدة</p>
+      <p class="sub">للدعوة الواحدة · صفحة الحب من ٢٤٩ جنيه · الدعوة على مزاجك بسعر الفكرة</p>
       <ul>
         <li>دعوة كاملة على لينك باسمك وتفاصيلك</li>
         <li>صورة أو أكتر + عدّاد للفرحة</li>
-        <li>خرّيطة المكان وزر يضيف الموعد للتقويم</li>
+        <li>خريطة المكان وزر يضيف الموعد للتقويم</li>
         <li>شيت تهاني: كل تهاني الضيوف في مكان واحد</li>
         <li>تعديل الأسماء والتاريخ والمكان مرة واحدة مجاناً</li>
       </ul>
-      <div style="text-align:center;margin-top:20px"><a class="btn btn--gold" style="padding:14px 28px;font-size:15px" href="order.html">اطلب دعوتك دلوقتي</a></div>
+      <div style="text-align:center;margin-top:20px"><a class='btn btn--gold hero-cta' href='/dawati/order'>اطلب دعوتك دلوقتي</a></div>
     </div>
   </section>
 
-  <footer>
-    <div class="brand">دعوتي</div>
-    دعوات إلكترونية · القاهرة
-  </footer>
 </div>
 
+  <div class="divider" data-orn="divider"></div>
+
+  <!-- ================= آراء العملاء ================= -->
+  <section class="block" id="reviews">
+    <h3>آراء العملاء</h3>
+    <p class="lead">بننشر رأي العميل زي ما هو، بالاسم اللي يختاره.</p>
+    <!-- ===== آراء العملاء المنشورة =====
+         كل رأي في <figure class="review"> لوحده، بالترتيب اللي بيتعرض بيه على الصفحة.
+         تشيل رأي: امسح الـ figure بتاعه بس. تضيف رأي: انسخ figure كامل وغيّر الاسم والكلام.
+         الرأي لازم يكون من عميل حقيقي وبكلامه، من غير نجوم ولا صور. ===== -->
+    <div class="reviews__grid">
+      <figure class="review">
+        <blockquote>«اللينك وصل في وقت قياسي والتعامل احترافي جداً.»</blockquote>
+        <figcaption>محمد</figcaption>
+      </figure>
+      <figure class="review">
+        <blockquote>«تعديل البيانات كان سهل ومباشر ومخدش أي وقت.»</blockquote>
+        <figcaption>إبراهيم</figcaption>
+      </figure>
+      <figure class="review">
+        <blockquote>«التعامل كان في قمة اللطف والسرعة، فعلاً تجربة ممتازة.»</blockquote>
+        <figcaption>سلوى</figcaption>
+      </figure>
+      <figure class="review">
+        <blockquote>«الدعوة طلعت شكلها يشرف، وكل اللي شافوها شكروا فيها.»</blockquote>
+        <figcaption>هاني</figcaption>
+      </figure>
+    </div>
+    <!-- ===== نهاية الآراء ===== -->
+  </section>
+
+  <div class="divider" data-orn="divider"></div>
+
+  <!-- ================= أسئلة شائعة ================= -->
+  <section class="block">
+    <h3>أسئلة بتتكرر</h3>
+    <p class="lead">أربع إجابات على أهم أسئلة قبل الطلب.</p>
+    <div class="faq" style="max-width:680px">
+      <details class="faq__item">
+        <summary>الدعوة بتوصلني إزاي والتسليم بياخد قد إيه؟</summary>
+        <p>بتوصلك لينك خاص على واتساب، في خلال ساعات من ما الدفع يوصل والبيانات تكون كاملة. اللينك بيفتح على أي موبايل أو كمبيوتر من غير تطبيق.</p>
+      </details>
+      <details class="faq__item">
+        <summary>بدفع إزاي؟</summary>
+        <p>إنستاباي أو فودافون كاش على الأرقام اللي في آخر الصفحة. مفيش دفع أونلاين على الموقع، والدفع بيتم قبل ما نبدأ نجهّز الصفحة.</p>
+      </details>
+      <details class="faq__item">
+        <summary>الصور بتبعت إزاي؟</summary>
+        <p>بعد الطلب بيوصلك كود الطلب، وتبعت الصور على واتساب على نفس الرقم ومعاها الكود. صورة واحدة تكفي.</p>
+      </details>
+      <details class="faq__item">
+        <summary>أقدر أعدّل بعد ما تبعت؟</summary>
+        <p>تعديل الأسماء والتاريخ والمكان مرة واحدة مجاناً. أي تعديلات زيادة بنتفق عليها.</p>
+      </details>
+    </div>
+    <p style="text-align:center;margin:20px 0 0"><a class='btn btn--ghost' href='/dawati/faq'>كل الأسئلة الشائعة ←</a></p>
+  </section>
+
+<footer class="sitefoot">
+  <div class="sitefoot__in">
+    <div>
+      <p class="sitefoot__brand">دعوتي</p>
+      <p class="sitefoot__tag">دعوات إلكترونية على لينك: أفراح، خطوبة، أعياد ميلاد، صفحات حب، ودعوة على مزاجك. مفيش طباعة ولا مشاوير.</p>
+    </div>
+    <div>
+      <h4>تواصل معانا</h4>
+      <a href="https://wa.me/201148551234" target="_blank" rel="noopener">واتساب · <span class="ltr">01148551234</span></a>
+      <p>أي سؤال أو تعديل، ابعتلنا على واتساب.</p>
+    </div>
+    <div>
+      <h4>الدفع</h4>
+      <p>إنستاباي · <span class="ltr">01148551234</span></p>
+      <p>فودافون كاش · <span class="ltr">01507112927</span></p>
+    </div>
+    <div>
+      <h4>الموقع</h4>
+      <a href='/dawati/faq'>الأسئلة الشائعة</a>
+      <a href='/dawati/terms'>الشروط والأحكام</a>
+      <a href='/dawati/refund'>الاستبدال والاسترجاع</a>
+      <a href='/dawati/order'>اطلب دعوتك</a>
+    </div>
+  </div>
+  <p class="sitefoot__social">تابعنا على انستجرام <span class="ltr">@wasalak.eg</span> · تيك توك <span class="ltr">@wasalak.eg</span></p>
+  <!-- الحسابات لسه مش متعملة، فمفيش لينكات هنا عن قصد. أول ما تتعمل، شيل السطر اللي فوق وحط مكانه السطر ده:
+  <p class="sitefoot__social"><a href="https://www.instagram.com/wasalak.eg" target="_blank" rel="noopener">انستجرام · <span class="ltr">@wasalak.eg</span></a> · <a href="https://www.tiktok.com/@wasalak.eg" target="_blank" rel="noopener">تيك توك · <span class="ltr">@wasalak.eg</span></a></p>
+  -->
+  <p class="sitefoot__copy">© ٢٠٢٦ دعوتي</p>
+</footer>
+
+<div class="band" data-orn="band"></div>
+
+<script src="orn.js?v=2"></script>
 <script>/* بنحمّل البيانات بنسخة جديدة كل مرة، عشان مفيش متصفح يفضل شايل نسخة قديمة */
 document.write('<script src="customers.js?v=' + Date.now() + '"><\/script>');</script>
+<script>
+(function () {
+  /* ---------- نجوم الحدث ---------- */
+  var stars = document.getElementById('eventStars');
+  if (stars) {
+    var out = '', seed = 7;
+    function rnd() { seed = (seed * 16807) % 2147483647; return seed / 2147483647; }
+    for (var i = 0; i < 54; i++) {
+      var s = (0.8 + rnd() * 1.8).toFixed(1);
+      out += '<i style="left:' + (rnd() * 100).toFixed(2) + '%;top:' + (rnd() * 100).toFixed(2) +
+        '%;width:' + s + 'px;height:' + s + 'px;opacity:' + (0.15 + rnd() * 0.65).toFixed(2) + '"></i>';
+    }
+    stars.innerHTML = out;
+  }
+
+  /* ---------- عدّاد السنة الجديدة ---------- */
+  var target = new Date('2027-01-01T00:00:00+02:00').getTime();
+  var dEl = document.getElementById('cdD'), hEl = document.getElementById('cdH'), mEl = document.getElementById('cdM');
+  var nf = new Intl.NumberFormat('ar-EG', { useGrouping: false });
+  function tick() {
+    var left = target - Date.now();
+    if (left < 0) left = 0;
+    var days = Math.floor(left / 86400000);
+    var hrs = Math.floor(left / 3600000) % 24;
+    var mins = Math.floor(left / 60000) % 60;
+    if (dEl) dEl.textContent = nf.format(days);
+    if (hEl) hEl.textContent = nf.format(hrs);
+    if (mEl) mEl.textContent = nf.format(mins);
+  }
+  tick();
+  setInterval(tick, 30000);
+
+})();
+</script>
 <script>
 (function () {
   var slug = new URLSearchParams(location.search).get('c');

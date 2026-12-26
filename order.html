@@ -4,11 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>اطلب دعوتك — دعوتي</title>
-<meta name="description" content="اطلب دعوة الخطوبة أو الفرح: تختار التصميم، تكتب الأسماء والتاريخ والمكان، وتبعت الطلب على واتساب. الدفع إنستاباي أو فودافون كاش.">
+<meta name="description" content="اطلب دعوتك الإلكترونية: أفراح، خطوبة، أو أعياد ميلاد. ١٦ تصميم، ٢٩٩ جنيه، والتسليم في خلال ساعات. الطلب بيوصل على واتساب والدفع إنستاباي أو فودافون كاش.">
 <meta name="theme-color" content="#faf5ee">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=Almarai:wght@300;400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="chrome.css?v=6">
 <style>
 :root{
   --cream:#faf5ee; --ink:#2f2530; --soft:#6f6070; --plum:#5b2c4e; --gold:#a97f45;
@@ -24,10 +25,10 @@ body{
 a{color:inherit}
 .wrap{max-width:680px;margin:0 auto;padding:0 20px}
 
-header.top{padding:clamp(30px,6vw,52px) 0 6px;text-align:center}
+header.top{padding:clamp(26px,5vw,44px) 0 6px;text-align:center}
 .brand{font-family:'Aref Ruqaa',serif;font-size:clamp(28px,6vw,38px);color:var(--plum);margin:0}
 .brand a{text-decoration:none}
-.tag{color:var(--soft);font-size:14px;margin:6px auto 0;max-width:460px;line-height:1.9}
+.tag{color:var(--soft);font-size:14px;margin:6px auto 0;max-width:480px;line-height:1.9}
 .rule{width:88px;height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent);margin:18px auto 0}
 
 .card{
@@ -36,7 +37,7 @@ header.top{padding:clamp(30px,6vw,52px) 0 6px;text-align:center}
   box-shadow:0 22px 44px -38px rgba(67,32,58,.6);
 }
 .card h2{font-family:'Aref Ruqaa',serif;font-size:clamp(21px,4.6vw,26px);color:var(--plum);margin:0 0 4px;font-weight:400}
-.card .sub{margin:0 0 18px;font-size:13px;color:var(--soft)}
+.card .sub{margin:0 0 18px;font-size:13px;color:var(--soft);line-height:1.95}
 
 .field{margin:0 0 14px}
 .field label{display:block;font-size:13px;color:var(--plum);margin-bottom:6px;font-weight:700}
@@ -53,8 +54,12 @@ header.top{padding:clamp(30px,6vw,52px) 0 6px;text-align:center}
 .field.bad input,.field.bad select{border-color:#b0736a;background:#fff8f6}
 .field .err{display:none;color:#a4523f;font-size:12px;margin-top:5px}
 .field.bad .err{display:block}
+[hidden]{display:none!important}
 .two{display:grid;gap:0 12px;grid-template-columns:1fr 1fr}
 @media (max-width:460px){.two{grid-template-columns:1fr}}
+
+.pickline{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:10px 0 0;font-size:13px;color:var(--soft)}
+.pickline a{color:var(--plum);text-decoration:none;border-bottom:1px solid var(--line)}
 
 .total{
   display:flex;align-items:center;justify-content:space-between;gap:10px;
@@ -72,7 +77,6 @@ header.top{padding:clamp(30px,6vw,52px) 0 6px;text-align:center}
 .btn--gold{background:linear-gradient(180deg,#d6b276,#b0863f);color:#fffdf6;box-shadow:0 10px 22px -18px rgba(67,32,58,.8)}
 .btn--ghost{background:#fff;color:var(--plum);border-color:var(--line)}
 .btn--wide{width:100%;padding:15px 20px;font-size:15.5px}
-.btn--wa{background:linear-gradient(180deg,#d6b276,#b0863f)}
 
 .note{background:#fbf3e4;border:1px solid var(--line);border-radius:16px;padding:16px 18px;margin:16px 0 0}
 .note h3{margin:0 0 6px;font-size:14px;color:var(--plum)}
@@ -94,32 +98,78 @@ header.top{padding:clamp(30px,6vw,52px) 0 6px;text-align:center}
 }
 .fallback .num{font-weight:700;color:var(--plum);direction:ltr;unicode-bidi:embed}
 
-.back{display:block;text-align:center;margin:22px 0 0;font-size:13px;color:var(--soft);text-decoration:none}
+.steps3{list-style:none;margin:0 0 14px;padding:0}
+.steps3 li{
+  position:relative;padding:0 30px 12px 0;font-size:13.5px;color:var(--soft);line-height:1.95;
+}
+.steps3 li::before{
+  content:attr(data-n);position:absolute;right:0;top:2px;
+  width:20px;height:20px;border-radius:50%;background:#fbf3e4;border:1px solid var(--line);
+  color:var(--plum);font-size:11px;font-weight:700;display:grid;place-items:center;
+}
+.steps3 li b{color:var(--plum)}
+.photowa{margin-top:6px}
 
-footer{padding:30px 0 44px;text-align:center;color:var(--soft);font-size:12px;opacity:.85;margin-top:14px}
-footer .brand{font-size:18px;margin-bottom:2px}
+.back{display:block;text-align:center;margin:22px 0 0;font-size:13px;color:var(--soft);text-decoration:none}
 </style>
 </head>
 <body>
 
+<nav class="nav" aria-label="أقسام الموقع">
+  <div class="nav__in">
+    <a class='nav__brand' href='/dawati/'>دعوتي</a>
+    <div class="nav__links">
+      <a href="/dawati/">الرئيسية</a>
+      <a href='/dawati/category?cat=weddings'>أفراح</a>
+      <a href='/dawati/category?cat=engagement'>خطوبة</a>
+      <a href='/dawati/category?cat=birthday'>أعياد ميلاد</a>
+      <a href='/dawati/category?cat=love'>صفحات حب</a>
+      <a href='/dawati/custom'>على مزاجك</a>
+      <a href='/dawati/faq'>أسئلة شائعة</a>
+    </div>
+    <a aria-current='page' class='nav__cta' href='/dawati/order'>اطلب دعوتك</a>
+  </div>
+</nav>
+
+<!-- ===== شريط عرض رأس السنة (موسمي) =====
+     بيتشال من تعديل واحد: امسح من السطر ده لحد «نهاية شريط رأس السنة» وهو يختفي من الصفحة.
+     موجود في كل الصفحات ما عدا الرئيسية. ===== -->
+<a class="seasonstrip" href="/dawati/gift/">
+  <span class="seasonstrip__tag">هدية رأس السنة</span>
+  <span class="seasonstrip__sep">·</span>
+  <span>٢٩٩ جنيه</span>
+  <span class="seasonstrip__sep">·</span>
+  <span>التسليم في خلال ساعات</span>
+</a>
+<!-- ===== نهاية شريط رأس السنة ===== -->
+
 <div class="wrap">
   <header class="top">
-    <h1 class="brand"><a href="index.html">دعوتي</a></h1>
-    <p class="tag">املأ بياناتك، وابعت الطلب على واتساب. بنجهّزلك لينك دعوتك باسمك وتفاصيلك.</p>
+    <h1 class="brand"><a href='/dawati/'>دعوتي</a></h1>
+    <p class="tag">١٦ تصميم في تلات أقسام: أفراح ٧، خطوبة ٦، أعياد ميلاد ٣. اختار القسم والتصميم، ابعت بياناتك، والتسليم في خلال ساعات.</p>
     <div class="rule"></div>
   </header>
 
   <form class="card" id="orderForm" novalidate>
     <h2>اطلب دعوتك</h2>
-    <p class="sub">كل البيانات دي بندخلها في التصميم اللي هتختاره.</p>
+    <p class="sub">اختار المناسبة الأول، والصفحة هتغيّر الحقول على حسب القسم اللي اخترته.</p>
+
+    <div class="field" id="f-occasion">
+      <label for="occasion">القسم</label>
+      <select id="occasion" name="occasion"></select>
+    </div>
 
     <div class="field" id="f-design">
       <label for="design">التصميم</label>
       <select id="design" name="design"></select>
       <div class="err">اختار التصميم الأول</div>
     </div>
+    <div class="pickline">
+      <span>عايز تشوف التصميم قبل ما تطلب؟</span>
+      <a href='/dawati/design-1?c=sample' id='previewLink' rel='noopener' target='_blank'>شوف الدعوة</a>
+    </div>
 
-    <div class="two">
+    <div class="two" id="coupleRow" style="margin-top:14px">
       <div class="field" id="f-groom">
         <label for="groom">اسم العريس</label>
         <input id="groom" name="groom" type="text" autocomplete="off" placeholder="كريم">
@@ -132,11 +182,23 @@ footer .brand{font-size:18px;margin-bottom:2px}
       </div>
     </div>
 
+    <div class="two" id="birthdayRow" style="margin-top:14px" hidden>
+      <div class="field" id="f-bname">
+        <label for="bname">اسم صاحب العيد</label>
+        <input id="bname" name="bname" type="text" autocomplete="off" placeholder="يوسف">
+        <div class="err">اكتب اسم صاحب العيد</div>
+      </div>
+      <div class="field" id="f-bage">
+        <label for="bage">السن <span class="hint">(اختياري)</span></label>
+        <input id="bage" name="bage" type="number" inputmode="numeric" min="1" max="120" placeholder="7">
+      </div>
+    </div>
+
     <div class="two">
       <div class="field" id="f-date">
-        <label for="date">تاريخ الفرح</label>
+        <label for="date" id="dateLabel">تاريخ المناسبة</label>
         <input id="date" name="date" type="date">
-        <div class="err">اختار تاريخ الفرح</div>
+        <div class="err">اختار التاريخ</div>
       </div>
       <div class="field" id="f-time">
         <label for="time">الساعة <span class="hint">(اختياري)</span></label>
@@ -145,9 +207,9 @@ footer .brand{font-size:18px;margin-bottom:2px}
     </div>
 
     <div class="field" id="f-venue">
-      <label for="venue">مكان الفرح</label>
+      <label for="venue" id="venueLabel">مكان المناسبة</label>
       <input id="venue" name="venue" type="text" autocomplete="off" placeholder="قاعة الفرح">
-      <div class="err">اكتب مكان الفرح</div>
+      <div class="err">اكتب المكان</div>
     </div>
 
     <div class="field">
@@ -171,9 +233,9 @@ footer .brand{font-size:18px;margin-bottom:2px}
       <label for="sound">موسيقى الدعوة <span class="hint">(اختياري)</span></label>
       <select id="sound" name="sound">
         <option value="">من غير موسيقى</option>
-        <option value="audio/gymnopedie.mp3">جيمنوبيدي — بيانو هادي</option>
-        <option value="audio/clair-de-lune.mp3">ضوء القمر — بيانو حالم</option>
-        <option value="audio/nocturne.mp3">نوكتيرن — بيانو رومانسي</option>
+        <option value="audio/gymnopedie.mp3">جيمنوبيدي · بيانو هادي</option>
+        <option value="audio/clair-de-lune.mp3">ضوء القمر · بيانو حالم</option>
+        <option value="audio/nocturne.mp3">نوكتيرن · بيانو رومانسي</option>
       </select>
       <button type="button" class="btn btn--ghost" id="previewBtn" style="margin-top:10px;padding:9px 16px;font-size:13px">اسمع اللي اخترته</button>
     </div>
@@ -192,8 +254,20 @@ footer .brand{font-size:18px;margin-bottom:2px}
       <p style="margin:10px 0 0;font-size:13px;color:var(--soft)">ابعت الرسالة دي على واتساب: <span class="num">01148551234</span></p>
     </details>
 
-    <a class="back" href="index.html">أو ارجع تشوف التصاميم العشرة</a>
+    <a class='back' href='/dawati/'>أو ارجع تشوف باقي الأقسام</a>
   </form>
+
+  <section class="card" id="photoCard">
+    <h2>الصور</h2>
+    <p class="sub" id="photoSub">الصورة بتبعت على واتساب بعد الطلب، مش من الموقع.</p>
+    <ul class="steps3">
+      <li data-n="١">تبعت الطلب من الفورم اللي فوق، وبيوصلك <b>كود الطلب</b>.</li>
+      <li data-n="٢">تفتح واتساب على رقمنا وتفتح الصور من الموبايل أو الكمبيوتر، وتختار الصورة (أو أكتر من صورة).</li>
+      <li data-n="٣">تبعت الصور مع كود الطلب في نفس الرسالة، وإحنا بنحطها في الدعوة.</li>
+    </ul>
+    <a class="btn btn--ghost photowa" id="photoWa" href="https://wa.me/201148551234" target="_blank" rel="noopener">ابعت الصور على واتساب · 01148551234</a>
+    <p style="margin:10px 0 0;font-size:12px;color:var(--soft)">صورة واحدة تكفي. لو بعت أكتر، بنختار أحسنها في الإطار.</p>
+  </section>
 
   <div class="card">
     <h2>الدفع والتسليم</h2>
@@ -207,59 +281,189 @@ footer .brand{font-size:18px;margin-bottom:2px}
       <ol>
         <li>تبعت الطلب على واتساب ببياناتك.</li>
         <li>تحوّل ٢٩٩ جنيه إنستاباي أو فودافون كاش.</li>
-        <li>أول ما التحويل يوصل، بنجهّز لينك دعوتك وتبعتهولك جاهز تبعته لكل الناس.</li>
+        <li>أول ما التحويل يوصل، بنجهّز لينك دعوتك ونبعتهولك في خلال ساعات.</li>
       </ol>
     </div>
+    <p style="margin:14px 0 0;font-size:12.5px;color:var(--soft)">الشروط كاملة في <a href='/dawati/terms' style='color:var(--plum)'>الشروط والأحكام</a>، والاسترجاع في <a href='/dawati/refund' style='color:var(--plum)'>الاستبدال والاسترجاع</a>.</p>
   </div>
-
-  <footer>
-    <div class="brand">دعوتي</div>
-    دعوات إلكترونية · القاهرة
-  </footer>
 </div>
+
+<footer class="sitefoot">
+  <div class="sitefoot__in">
+    <div>
+      <p class="sitefoot__brand">دعوتي</p>
+      <p class="sitefoot__tag">دعوات إلكترونية على لينك: أفراح، خطوبة، أعياد ميلاد، صفحات حب، ودعوة على مزاجك. مفيش طباعة ولا مشاوير.</p>
+    </div>
+    <div>
+      <h4>تواصل معانا</h4>
+      <a href="https://wa.me/201148551234" target="_blank" rel="noopener">واتساب · <span class="ltr">01148551234</span></a>
+      <p>أي سؤال أو تعديل، ابعتلنا على واتساب.</p>
+    </div>
+    <div>
+      <h4>الدفع</h4>
+      <p>إنستاباي · <span class="ltr">01148551234</span></p>
+      <p>فودافون كاش · <span class="ltr">01507112927</span></p>
+    </div>
+    <div>
+      <h4>الموقع</h4>
+      <a href='/dawati/faq'>الأسئلة الشائعة</a>
+      <a href='/dawati/terms'>الشروط والأحكام</a>
+      <a href='/dawati/refund'>الاستبدال والاسترجاع</a>
+      <a href='/dawati/order'>اطلب دعوتك</a>
+    </div>
+  </div>
+  <p class="sitefoot__social">تابعنا على انستجرام <span class="ltr">@wasalak.eg</span> · تيك توك <span class="ltr">@wasalak.eg</span></p>
+  <!-- الحسابات لسه مش متعملة، فمفيش لينكات هنا عن قصد. أول ما تتعمل، شيل السطر اللي فوق وحط مكانه السطر ده:
+  <p class="sitefoot__social"><a href="https://www.instagram.com/wasalak.eg" target="_blank" rel="noopener">انستجرام · <span class="ltr">@wasalak.eg</span></a> · <a href="https://www.tiktok.com/@wasalak.eg" target="_blank" rel="noopener">تيك توك · <span class="ltr">@wasalak.eg</span></a></p>
+  -->
+  <p class="sitefoot__copy">© ٢٠٢٦ دعوتي</p>
+</footer>
 
 <script>
 (function () {
-  var WA_NUMBER = '201148551234';        /* 01148551234 — ٢٠١٤٨٥٥١٢٣٤ */
+  'use strict';
+
+  var WA_NUMBER = '201148551234';
   var PRICE = '٢٩٩ جنيه';
 
-  /* لينك استقبال الطلبات (Google Apps Script Web App).
-     فاضي = الطلب بيروح واتساب بس. بعد النشر بنحط اللينك اللي آخره /exec هنا. */
+  /* لينك استقبال الطلبات (Google Apps Script Web App). فاضي = الطلب بيروح واتساب بس. */
   var ORDER_ENDPOINT = '';
 
-  var DESIGNS = [
-    { n: 1,  name: 'كلاسيك' },
-    { n: 2,  name: 'ليلي' },
-    { n: 3,  name: 'وردي' },
-    { n: 4,  name: 'مشربية' },
-    { n: 5,  name: 'قصاصة' },
-    { n: 6,  name: 'فانوس' },
-    { n: 7,  name: 'شباك' },
-    { n: 8,  name: 'ليالي' },
-    { n: 9,  name: 'ليلة الفوانيس' },
-    { n: 10, name: 'جواب' }
-  ];
+  var DESIGNS = {
+    1:  { name: 'كلاسيك',        slug: 'sample' },
+    2:  { name: 'ليلي',          slug: 'sample' },
+    3:  { name: 'وردي',          slug: 'sample' },
+    4:  { name: 'مشربية',        slug: 'sample' },
+    5:  { name: 'قصاصة',         slug: 'sample' },
+    6:  { name: 'فانوس',         slug: 'sample' },
+    7:  { name: 'شباك',          slug: 'sample' },
+    8:  { name: 'ليالي',         slug: 'sample' },
+    9:  { name: 'ليلة الفوانيس', slug: 'sample' },
+    10: { name: 'جواب',          slug: 'sample' },
+    11: { name: 'بالونات',       slug: 'sample' },
+    12: { name: 'شمعة',          slug: 'b-candle' },
+    13: { name: 'سنة أولى',      slug: 'b-first' }
+  };
 
-  var sel = document.getElementById('design');
-  DESIGNS.forEach(function (d) {
-    var o = document.createElement('option');
-    o.value = String(d.n);
-    o.textContent = 'التصميم ' + arNum(d.n) + ' — ' + d.name;
-    sel.appendChild(o);
-  });
-
-  var preset = new URLSearchParams(location.search).get('d');
-  if (preset && DESIGNS.some(function (d) { return String(d.n) === preset; })) sel.value = preset;
+  var OCCASIONS = {
+    weddings: {
+      label: 'أفراح', count: 7, designs: [1, 2, 4, 6, 8, 9, 10], kind: 'couple',
+      type: 'فرح', dateLabel: 'تاريخ الفرح', venueLabel: 'مكان الفرح',
+      photoSubject: 'العروسين'
+    },
+    engagement: {
+      label: 'خطوبة', count: 6, designs: [1, 2, 3, 5, 7, 10], kind: 'couple',
+      type: 'خطوبة', dateLabel: 'تاريخ الخطوبة', venueLabel: 'مكان الخطوبة',
+      photoSubject: 'العروسين'
+    },
+    birthday: {
+      label: 'أعياد ميلاد', count: 3, designs: [11, 12, 13], kind: 'birthday',
+      type: 'عيد ميلاد', dateLabel: 'تاريخ الحفلة', venueLabel: 'مكان الحفلة',
+      photoSubject: 'صاحب العيد'
+    }
+  };
 
   function arNum(n) {
     return new Intl.NumberFormat('ar-EG', { useGrouping: false }).format(n);
   }
 
-  function designName(n) {
-    var d = DESIGNS.filter(function (x) { return String(x.n) === String(n); })[0];
-    return d ? ('التصميم ' + arNum(d.n) + ' — ' + d.name) : '';
+  function ageText(n) {
+    n = parseInt(n, 10);
+    if (!n || n < 1) return '';
+    if (n === 1) return 'سنة أولى';
+    if (n === 2) return 'سنتين';
+    if (n <= 10) return arNum(n) + ' سنين';
+    return arNum(n) + ' سنة';
   }
 
+  var params = new URLSearchParams(location.search);
+  var occasionSel = document.getElementById('occasion');
+  var designSel = document.getElementById('design');
+  var form = document.getElementById('orderForm');
+  var fallback = document.getElementById('fallback');
+  var fallbackText = document.getElementById('fallbackText');
+  var coupleRow = document.getElementById('coupleRow');
+  var birthdayRow = document.getElementById('birthdayRow');
+  var current = 'weddings';
+  var lastCode = '';
+
+  /* ---------- القسم ---------- */
+  Object.keys(OCCASIONS).forEach(function (key) {
+    var o = document.createElement('option');
+    o.value = key;
+    o.textContent = OCCASIONS[key].label + ' · ' + arNum(OCCASIONS[key].count) + ' تصاميم';
+    occasionSel.appendChild(o);
+  });
+
+  function designName(n) {
+    var d = DESIGNS[n];
+    return d ? ('التصميم ' + arNum(n) + ' · ' + d.name) : '';
+  }
+
+  function fillDesigns(preselect) {
+    var C = OCCASIONS[current];
+    designSel.innerHTML = '';
+    C.designs.forEach(function (n) {
+      var o = document.createElement('option');
+      o.value = String(n);
+      o.textContent = designName(n);
+      designSel.appendChild(o);
+    });
+    if (preselect && C.designs.indexOf(parseInt(preselect, 10)) > -1) {
+      designSel.value = String(preselect);
+    }
+    updatePreview();
+  }
+
+  function updatePreview() {
+    var n = designSel.value;
+    var d = DESIGNS[n] || DESIGNS[1];
+    document.getElementById('previewLink').href = 'design-' + n + '.html?c=' + d.slug;
+  }
+
+  function applyOccasion() {
+    var C = OCCASIONS[current];
+    var isBday = C.kind === 'birthday';
+    coupleRow.hidden = isBday;
+    birthdayRow.hidden = !isBday;
+    ['groom', 'bride'].forEach(function (id) { document.getElementById(id).disabled = isBday; });
+    ['bname', 'bage'].forEach(function (id) { document.getElementById(id).disabled = !isBday; });
+    document.getElementById('dateLabel').textContent = C.dateLabel;
+    document.getElementById('venueLabel').textContent = C.venueLabel;
+    document.getElementById('photoSub').textContent =
+      'صورة ' + C.photoSubject + ' بتبعت على واتساب بعد الطلب، مش من الموقع.';
+    document.getElementById('venue').placeholder = isBday ? 'بيتنا' : 'قاعة الفرح';
+    updatePhotoLink();
+  }
+
+  /* لو اللينك جاي بتصميم بس (?d=)، بنعرف القسم من التصميم نفسه */
+  var presetD = params.get('d');
+  var presetO = params.get('o');
+  if (!presetO && presetD) {
+    ['weddings', 'engagement', 'birthday'].forEach(function (k) {
+      if (!presetO && OCCASIONS[k].designs.indexOf(parseInt(presetD, 10)) > -1) presetO = k;
+    });
+  }
+  occasionSel.value = presetO && OCCASIONS[presetO] ? presetO : 'weddings';
+  current = occasionSel.value;
+  fillDesigns(presetD);
+  applyOccasion();
+
+  occasionSel.addEventListener('change', function () {
+    current = occasionSel.value;
+    fillDesigns();
+    applyOccasion();
+  });
+  designSel.addEventListener('change', updatePreview);
+
+  /* ---------- الصور على واتساب ---------- */
+  function updatePhotoLink() {
+    var C = OCCASIONS[current];
+    var txt = 'بعتلك صور ' + C.photoSubject + ' بتاعت الدعوة' + (lastCode ? '، كود الطلب: ' + lastCode : '');
+    document.getElementById('photoWa').href = 'https://wa.me/' + WA_NUMBER + '?text=' + encodeURIComponent(txt);
+  }
+
+  /* ---------- التواريخ ---------- */
   function arDate(v) {
     if (!v) return '';
     var d = new Date(v + 'T00:00:00+02:00');
@@ -277,17 +481,13 @@ footer .brand{font-size:18px;margin-bottom:2px}
     return arNum(h12) + (mm === '00' ? '' : ':' + arNum(parseInt(mm, 10))) + ' ' + (hh >= 12 ? 'مساءً' : 'صباحاً');
   }
 
-  var form = document.getElementById('orderForm');
-  var fallback = document.getElementById('fallback');
-  var fallbackText = document.getElementById('fallbackText');
-
   function val(id) { return (document.getElementById(id).value || '').trim(); }
   function mark(id, bad) { document.getElementById(id).classList.toggle('bad', bad); }
 
   function soundLabel() {
-    var sel2 = document.getElementById('sound');
-    if (!sel2 || !sel2.value) return '';
-    return sel2.options[sel2.selectedIndex].textContent;
+    var s = document.getElementById('sound');
+    if (!s || !s.value) return '';
+    return s.options[s.selectedIndex].textContent;
   }
 
   function mapsOk(v) {
@@ -295,9 +495,16 @@ footer .brand{font-size:18px;margin-bottom:2px}
     return /^https?:\/\/(maps\.app\.goo\.gl|goo\.gl\/maps|(www\.)?google\.[a-z.]+\/maps|maps\.google\.[a-z.]+)/i.test(v);
   }
 
+  function phoneOk(v) {
+    var digits = v.replace(/[^\d]/g, '');
+    if (digits.indexOf('0020') === 0) digits = digits.slice(4);
+    if (digits.indexOf('20') === 0 && digits.length === 12) digits = '0' + digits.slice(2);
+    return /^01[0125]\d{8}$/.test(digits);
+  }
+
   var previewAudio = null;
   var previewBtn = document.getElementById('previewBtn');
-  if (previewBtn) previewBtn.addEventListener('click', function () {
+  previewBtn.addEventListener('click', function () {
     var src = val('sound');
     if (!src) { previewBtn.textContent = 'اختار موسيقى الأول'; return; }
     if (previewAudio && !previewAudio.paused) {
@@ -313,27 +520,30 @@ footer .brand{font-size:18px;margin-bottom:2px}
     });
   });
 
-  function phoneOk(v) {
-    var digits = v.replace(/[^\d]/g, '');
-    if (digits.indexOf('0020') === 0) digits = digits.slice(4);
-    if (digits.indexOf('20') === 0 && digits.length === 12) digits = '0' + digits.slice(2);
-    return /^01[0125]\d{8}$/.test(digits);
-  }
-
+  /* ---------- الرسالة ---------- */
   function buildMessage(code) {
+    var C = OCCASIONS[current];
+    var isBday = C.kind === 'birthday';
+    var age = isBday ? ageText(val('bage')) : '';
     var lines = [
-      'طلب دعوة جديدة — دعوتي',
+      'طلب دعوة جديدة · دعوتي',
       'كود الطلب: ' + code,
-      designName(val('design')),
-      'العريس: ' + val('groom'),
-      'العروسة: ' + val('bride'),
-      'التاريخ: ' + arDate(val('date')) + (val('time') ? ' — ' + arTime(val('time')) : ''),
-      'المكان: ' + val('venue') + (val('area') ? '، ' + val('area') : ''),
-      'تليفوني: ' + val('phone'),
-      'الموسيقى: ' + (soundLabel() || 'من غير موسيقى'),
-      'لينك المكان: ' + (val('maps') || 'مش محدد'),
-      'السعر: ' + PRICE
+      'القسم: ' + C.label + ' · ' + C.type,
+      designName(designSel.value)
     ];
+    if (isBday) {
+      lines.push('صاحب العيد: ' + val('bname') + (age ? ' · ' + age : ''));
+    } else {
+      lines.push('العريس: ' + val('groom'));
+      lines.push('العروسة: ' + val('bride'));
+    }
+    lines.push('التاريخ: ' + arDate(val('date')) + (val('time') ? ' · ' + arTime(val('time')) : ''));
+    lines.push('المكان: ' + val('venue') + (val('area') ? '، ' + val('area') : ''));
+    lines.push('تليفوني: ' + val('phone'));
+    lines.push('الموسيقى: ' + (soundLabel() || 'من غير موسيقى'));
+    lines.push('لينك المكان: ' + (val('maps') || 'مش محدد'));
+    lines.push('الصور: هتتبعت على واتساب');
+    lines.push('السعر: ' + PRICE);
     return lines.join('\n');
   }
 
@@ -346,12 +556,19 @@ footer .brand{font-size:18px;margin-bottom:2px}
   }
 
   function orderPayload(code) {
+    var C = OCCASIONS[current];
     return {
       code: code,
-      design: designName(val('design')),
-      designNo: val('design'),
-      groom: val('groom'),
-      bride: val('bride'),
+      occasion: C.label,
+      occasionKey: current,
+      type: C.type,
+      design: designName(designSel.value),
+      designNo: designSel.value,
+      groom: C.kind === 'birthday' ? '' : val('groom'),
+      bride: C.kind === 'birthday' ? '' : val('bride'),
+      name: C.kind === 'birthday' ? val('bname') : '',
+      age: C.kind === 'birthday' ? val('bage') : '',
+      ageText: C.kind === 'birthday' ? ageText(val('bage')) : '',
       date: val('date'),
       dateText: arDate(val('date')),
       time: val('time'),
@@ -366,8 +583,6 @@ footer .brand{font-size:18px;margin-bottom:2px}
     };
   }
 
-  /* بنبعت الطلب للشيت قبل ما نفتح واتساب. sendBeacon بيكمّل البعت
-     حتى لو الصفحة سابت أو واتساب فتح — ومش محتاج قراءة رد. */
   function sendOrder(data) {
     if (!ORDER_ENDPOINT) return;
     var body = JSON.stringify(data);
@@ -388,15 +603,22 @@ footer .brand{font-size:18px;margin-bottom:2px}
 
   form.addEventListener('submit', function (e) {
     e.preventDefault();
+    var C = OCCASIONS[current];
+    var isBday = C.kind === 'birthday';
     var checks = [
-      ['f-design', !!val('design')],
-      ['f-groom', val('groom').length > 0],
-      ['f-bride', val('bride').length > 0],
+      ['f-occasion', !!occasionSel.value],
+      ['f-design', !!designSel.value],
       ['f-date', !!val('date')],
       ['f-venue', val('venue').length > 0],
       ['f-phone', phoneOk(val('phone'))],
       ['f-maps', mapsOk(val('maps'))]
     ];
+    if (isBday) {
+      checks.push(['f-bname', val('bname').length > 0]);
+    } else {
+      checks.push(['f-groom', val('groom').length > 0]);
+      checks.push(['f-bride', val('bride').length > 0]);
+    }
     var firstBad = null;
     checks.forEach(function (c) {
       mark(c[0], !c[1]);
@@ -411,7 +633,9 @@ footer .brand{font-size:18px;margin-bottom:2px}
     }
 
     var code = orderCode();
+    lastCode = code;
     sendOrder(orderPayload(code));
+    updatePhotoLink();
 
     var text = buildMessage(code);
     var url = 'https://wa.me/' + WA_NUMBER + '?text=' + encodeURIComponent(text);
@@ -419,20 +643,18 @@ footer .brand{font-size:18px;margin-bottom:2px}
     fallback.open = true;
 
     var sent = document.getElementById('sent');
-    sent.textContent = 'كود طلبك: ' + code + (ORDER_ENDPOINT
-      ? ' — وصلنا طلبك واتسجّل عندنا، وواتساب هيفتح بالرسالة. لو مفتحش، الرسالة موجودة تحت.'
-      : ' — واتساب هيفتح بالرسالة. لو مفتحش، الرسالة موجودة تحت.');
+    sent.textContent = 'كود طلبك: ' + code + ' · واتساب هيفتح بالرسالة. بعد ما تبعتها، ابعت صورة '
+      + C.photoSubject + ' على نفس الرقم ومعاها الكود. لو واتساب مفتحش، الرسالة موجودة تحت.';
     sent.classList.add('is-on');
 
     window.open(url, '_blank', 'noopener');
   });
 
-  /* للمتابعة والاختبار: window.dawatiOrderPreview() بيرجّع نفس اللي بيتبعت للشيت */
   window.dawatiOrderPreview = function (code) { return orderPayload(code || 'TEST-CODE'); };
 
-  /* شيل علامة الخطأ أول ما العميل يصلّح الخانة */
-  ['design', 'groom', 'bride', 'date', 'venue', 'phone', 'maps'].forEach(function (id) {
+  ['design', 'occasion', 'groom', 'bride', 'bname', 'date', 'venue', 'phone', 'maps'].forEach(function (id) {
     var el = document.getElementById(id);
+    if (!el) return;
     var wrap = el.closest('.field');
     var ev = (el.tagName === 'SELECT' || el.type === 'date') ? 'change' : 'input';
     el.addEventListener(ev, function () { wrap.classList.remove('bad'); });

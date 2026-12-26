@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>اطلب صفحة حب — دعوتي</title>
+<meta name="description" content="اطلب صفحة حب: الأسماء، يوم البداية، اللحظات، الرسالة، والأغنية. الطلب بيوصل على واتساب، والدفع إنستاباي أو فودافون كاش.">
+<meta name="theme-color" content="#faf2e0">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=Almarai:wght@300;400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="store.css">
+<link rel="stylesheet" href="chrome.css?v=6">
+</head>
+<body>
+
+<div class="band" data-orn="band"></div>
+
+<nav class="nav" aria-label="أقسام الموقع">
+  <div class="nav__in">
+    <a class='nav__brand' href='/dawati/'>دعوتي</a>
+    <div class="nav__links">
+      <a href="/dawati/">الرئيسية</a>
+      <a href='/dawati/category?cat=weddings'>أفراح</a>
+      <a href='/dawati/category?cat=engagement'>خطوبة</a>
+      <a href='/dawati/category?cat=birthday'>أعياد ميلاد</a>
+      <a aria-current='page' href='/dawati/category?cat=love'>صفحات حب</a>
+      <a href='/dawati/custom'>على مزاجك</a>
+      <a href='/dawati/faq'>أسئلة شائعة</a>
+    </div>
+    <a class='nav__cta' href='/dawati/order'>اطلب دعوتك</a>
+  </div>
+</nav>
+
+<!-- ===== شريط عرض رأس السنة (موسمي) =====
+     بيتشال من تعديل واحد: امسح من السطر ده لحد «نهاية شريط رأس السنة» وهو يختفي من الصفحة.
+     موجود في كل الصفحات ما عدا الرئيسية. ===== -->
+<a class="seasonstrip" href="/dawati/gift/">
+  <span class="seasonstrip__tag">هدية رأس السنة</span>
+  <span class="seasonstrip__sep">·</span>
+  <span>٢٩٩ جنيه</span>
+  <span class="seasonstrip__sep">·</span>
+  <span>التسليم في خلال ساعات</span>
+</a>
+<!-- ===== نهاية شريط رأس السنة ===== -->
+
+<div class="wrap wrap--narrow">
+  <header class="top">
+    <div data-orn="corner" class="orn--tl"></div>
+    <div data-orn="corner" class="orn--tr"></div>
+    <h1 class="brand"><a href='/dawati/'>دعوتي</a></h1>
+    <p class="tag">املأ بيانات صفحة الحب، وابعت الطلب على واتساب. بنجهّزلك الصفحة بلينك خاص.</p>
+    <div class="rule"></div>
+  </header>
+
+  <form class="card" id="loveForm" novalidate>
+    <h2>اطلب صفحة حب</h2>
+    <p class="sub">كل اللي تكتبه هنا بيدخل الصفحة زي ما هو.</p>
+
+    <div class="field" id="f-tier">
+      <label for="tier">الباقة</label>
+      <select id="tier" name="tier">
+        <option value="1">العادية — ٢٤٩ جنيه (٧ أقسام)</option>
+        <option value="2">بلس — ٣٤٩ جنيه (+ خريطة نجوم وفانوس أمنية)</option>
+      </select>
+    </div>
+
+    <div class="two">
+      <div class="field" id="f-a">
+        <label for="a">اسمك</label>
+        <input id="a" name="a" type="text" autocomplete="off" placeholder="يوسف">
+        <p class="err">اكتب اسمك</p>
+      </div>
+      <div class="field" id="f-b">
+        <label for="b">اسمها</label>
+        <input id="b" name="b" type="text" autocomplete="off" placeholder="ليلى">
+        <p class="err">اكتب اسمها</p>
+      </div>
+    </div>
+
+    <div class="field" id="f-start">
+      <label for="start">يوم ما بدأت حكايتكم</label>
+      <input id="start" name="start" type="date">
+      <span class="hint">التاريخ اللي العدّاد بيعدّ منه</span>
+      <p class="err">اختار التاريخ</p>
+    </div>
+
+    <div class="field" id="f-moments">
+      <label>لحظاتكم <span class="hint">كل لحظة بتاريخها وعنوانها — أقل حاجة اتنين</span></label>
+      <div class="moments" id="moments"></div>
+      <button type="button" class="addrow" id="addMoment">+ زوّد لحظة</button>
+      <p class="err">اكتب تاريخ وعنوان لحظتين على الأقل</p>
+    </div>
+
+    <div class="field" id="f-letter">
+      <label for="letter">رسالتك ليها</label>
+      <textarea id="letter" name="letter" placeholder="اكتب اللي نفسك تقوله… سطرين أو صفحة، زي ما تحب."></textarea>
+      <span class="hint">بتتكتب زي ما هي، باسمها في أول الصفحة</span>
+      <p class="err">اكتب رسالة (٤٠ حرف على الأقل)</p>
+    </div>
+
+    <div class="field" id="f-song">
+      <label for="song">أغنيتكم</label>
+      <select id="song" name="song">
+        <option value="audio/gymnopedie.mp3">جيمنوبيدي — بيانو هادي</option>
+        <option value="audio/clair-de-lune.mp3">ضوء القمر — بيانو حالم</option>
+        <option value="audio/nocturne.mp3">نوكتيرن — بيانو رومانسي</option>
+        <option value="custom">عندي أغنية — هبعتها على واتساب</option>
+      </select>
+      <button type="button" class="btn btn--ghost" id="previewBtn" style="margin-top:10px;padding:9px 16px;font-size:13px">اسمع اللي اخترته</button>
+    </div>
+
+    <div class="field">
+      <label>الصور</label>
+      <span class="hint" style="margin:0">الصور (٣ لـ ٦) بتبعت على واتساب بعد الطلب — بنحطها في الألبوم ببراويز جاهزة.</span>
+    </div>
+
+    <div class="field" id="f-phone">
+      <label for="phone">تليفونك</label>
+      <input id="phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="01xxxxxxxxx">
+      <p class="err">رقم مصري صحيح (٠١…) أو اكتبه على واتساب</p>
+    </div>
+
+    <div class="total">
+      <span>السعر</span>
+      <b id="totalNum">٢٤٩ جنيه</b>
+    </div>
+
+    <button class="btn btn--gold btn--wide" type="submit">كمّل الطلب على واتساب</button>
+    <p class="sent" id="sent"></p>
+
+    <details class="fallback" id="fallback">
+      <summary>واتساب مفتحش؟</summary>
+      <div class="box" id="fallbackText"></div>
+      <p style="margin:10px 0 0;font-size:13px;color:var(--soft)">ابعت الرسالة دي على واتساب: <span class="num">01148551234</span></p>
+    </details>
+
+    <a class='back' href='/dawati/love-product'>أو ارجع لصفحة المنتج</a>
+  </form>
+
+  <div class="card">
+    <h2>الدفع والتسليم</h2>
+    <div class="note">
+      <h3>الدفع</h3>
+      <p>مفيش دفع أونلاين على الموقع. بتحوّل المبلغ بالطريقة اللي تريحك، على أي رقم من الاتنين:</p>
+      <div class="pay">
+        <div class="pay__row"><span class="pay__lbl">إنستاباي</span><span class="pay__num">01148551234</span></div>
+        <div class="pay__row"><span class="pay__lbl">فودافون كاش</span><span class="pay__num">01507112927</span></div>
+      </div>
+      <ol>
+        <li>تبعت الطلب على واتساب ببياناتك.</li>
+        <li>تبعت الصور والأغنية (لو عندك أغنية خاصة) على نفس المحادثة.</li>
+        <li>تحوّل المبلغ، وأول ما يوصل بنجهّز الصفحة ونبعتهالك لينك.</li>
+      </ol>
+    </div>
+  </div>
+
+</div>
+
+<footer class="sitefoot">
+  <div class="sitefoot__in">
+    <div>
+      <p class="sitefoot__brand">دعوتي</p>
+      <p class="sitefoot__tag">دعوات إلكترونية على لينك: أفراح، خطوبة، أعياد ميلاد، صفحات حب، ودعوة على مزاجك. مفيش طباعة ولا مشاوير.</p>
+    </div>
+    <div>
+      <h4>تواصل معانا</h4>
+      <a href="https://wa.me/201148551234" target="_blank" rel="noopener">واتساب · <span class="ltr">01148551234</span></a>
+      <p>أي سؤال أو تعديل، ابعتلنا على واتساب.</p>
+    </div>
+    <div>
+      <h4>الدفع</h4>
+      <p>إنستاباي · <span class="ltr">01148551234</span></p>
+      <p>فودافون كاش · <span class="ltr">01507112927</span></p>
+    </div>
+    <div>
+      <h4>الموقع</h4>
+      <a href='/dawati/faq'>الأسئلة الشائعة</a>
+      <a href='/dawati/terms'>الشروط والأحكام</a>
+      <a href='/dawati/refund'>الاستبدال والاسترجاع</a>
+      <a href='/dawati/order'>اطلب دعوتك</a>
+    </div>
+  </div>
+  <p class="sitefoot__social">تابعنا على انستجرام <span class="ltr">@wasalak.eg</span> · تيك توك <span class="ltr">@wasalak.eg</span></p>
+  <!-- الحسابات لسه مش متعملة، فمفيش لينكات هنا عن قصد. أول ما تتعمل، شيل السطر اللي فوق وحط مكانه السطر ده:
+  <p class="sitefoot__social"><a href="https://www.instagram.com/wasalak.eg" target="_blank" rel="noopener">انستجرام · <span class="ltr">@wasalak.eg</span></a> · <a href="https://www.tiktok.com/@wasalak.eg" target="_blank" rel="noopener">تيك توك · <span class="ltr">@wasalak.eg</span></a></p>
+  -->
+  <p class="sitefoot__copy">© ٢٠٢٦ دعوتي</p>
+</footer>
+
+<div class="band" data-orn="band"></div>
+<script src="orn.js?v=1"></script>
+<script>
+(function () {
+  'use strict';
+  var WA_NUMBER = '201148551234';
+  var TIERS = {
+    '1': { name: 'العادية', price: '٢٤٩ جنيه', amount: '249' },
+    '2': { name: 'بلس', price: '٣٤٩ جنيه', amount: '349' }
+  };
+
+  var form = document.getElementById('loveForm');
+  var momentsBox = document.getElementById('moments');
+  var tierSel = document.getElementById('tier');
+
+  function arNum(n) { return new Intl.NumberFormat('ar-EG', { useGrouping: false }).format(n); }
+  function arDate(v) {
+    if (!v) return '';
+    var d = new Date(v + 'T00:00:00+02:00');
+    if (isNaN(d.getTime())) return v;
+    return new Intl.DateTimeFormat('ar-EG', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'Africa/Cairo' }).format(d);
+  }
+  function val(id) { return (document.getElementById(id).value || '').trim(); }
+  function mark(id, bad) { document.getElementById(id).classList.toggle('bad', bad); }
+  function phoneOk(v) {
+    var d = v.replace(/[^\d]/g, '');
+    if (d.indexOf('0020') === 0) d = d.slice(4);
+    if (d.indexOf('20') === 0 && d.length === 12) d = '0' + d.slice(2);
+    return /^01[0125]\d{8}$/.test(d);
+  }
+
+  /* ---------- لحظات ---------- */
+  function addMoment(d, t) {
+    var row = document.createElement('div');
+    row.className = 'moment';
+    row.innerHTML = '<input type="date" class="m-date" aria-label="تاريخ اللحظة">' +
+      '<input type="text" class="m-title" maxlength="70" placeholder="يوم ما عرفتك" aria-label="عنوان اللحظة">' +
+      '<button type="button" class="del" aria-label="امسح اللحظة">×</button>';
+    if (d) row.querySelector('.m-date').value = d;
+    if (t) row.querySelector('.m-title').value = t;
+    row.querySelector('.del').addEventListener('click', function () {
+      if (momentsBox.children.length > 1) row.remove();
+      else { row.querySelectorAll('input').forEach(function (i) { i.value = ''; }); }
+    });
+    momentsBox.appendChild(row);
+  }
+  addMoment(); addMoment(); addMoment();
+
+  document.getElementById('addMoment').addEventListener('click', function () {
+    if (momentsBox.children.length >= 8) return;
+    addMoment();
+  });
+
+  function moments() {
+    return Array.prototype.map.call(momentsBox.children, function (row) {
+      return {
+        date: row.querySelector('.m-date').value,
+        title: row.querySelector('.m-title').value.trim()
+      };
+    }).filter(function (m) { return m.date || m.title; });
+  }
+  function validMoments() {
+    return moments().filter(function (m) { return m.date && m.title; });
+  }
+
+  /* ---------- الباقة ---------- */
+  function syncTotal() {
+    var t = TIERS[tierSel.value] || TIERS['1'];
+    document.getElementById('totalNum').textContent = t.price;
+  }
+  tierSel.addEventListener('change', syncTotal);
+  var preset = new URLSearchParams(location.search).get('t');
+  if (preset && TIERS[preset]) tierSel.value = preset;
+  syncTotal();
+
+  /* ---------- معاينة الأغنية ---------- */
+  var previewAudio = null;
+  var previewBtn = document.getElementById('previewBtn');
+  previewBtn.addEventListener('click', function () {
+    var src = val('song');
+    if (src === 'custom') { previewBtn.textContent = 'هتسمعها بعد ما تبعتها على واتساب'; return; }
+    if (previewAudio && !previewAudio.paused) {
+      previewAudio.pause(); previewAudio = null;
+      previewBtn.textContent = 'اسمع اللي اخترته';
+      return;
+    }
+    previewAudio = new Audio(src);
+    previewAudio.play().catch(function () {});
+    previewBtn.textContent = 'وقّف';
+    previewAudio.addEventListener('ended', function () { previewBtn.textContent = 'اسمع اللي اخترته'; });
+  });
+
+  /* ---------- الرسالة ---------- */
+  function songLabel() {
+    var s = document.getElementById('song');
+    return s.value === 'custom' ? 'أغنية خاصة — هتتبعت على واتساب' : s.options[s.selectedIndex].textContent;
+  }
+  function orderCode() {
+    var d = new Date();
+    function p(n) { return (n < 10 ? '0' : '') + n; }
+    return 'LV-' + String(d.getFullYear()).slice(2) + p(d.getMonth() + 1) + p(d.getDate()) + '-' +
+      Math.random().toString(36).slice(2, 6).toUpperCase();
+  }
+  function buildMessage(code) {
+    var t = TIERS[tierSel.value] || TIERS['1'];
+    var ms = validMoments().sort(function (x, y) { return x.date < y.date ? -1 : 1; });
+    var lines = [
+      'طلب صفحة حب — دعوتي',
+      'كود الطلب: ' + code,
+      'الباقة: ' + t.name + ' — ' + t.price,
+      'الأسماء: ' + val('a') + ' و' + val('b'),
+      'بداية الحكاية: ' + arDate(val('start')),
+      'اللحظات:'
+    ];
+    ms.forEach(function (m, i) {
+      lines.push((i + 1) + ') ' + arDate(m.date) + ' — ' + m.title);
+    });
+    lines.push('الرسالة:');
+    lines.push(val('letter'));
+    lines.push('الأغنية: ' + songLabel());
+    lines.push('الصور: هتتبعت على واتساب');
+    lines.push('تليفوني: ' + val('phone'));
+    lines.push('السعر: ' + t.price);
+    return lines.join('\n');
+  }
+
+  /* ---------- إرسال ---------- */
+  var fallback = document.getElementById('fallback');
+  var fallbackText = document.getElementById('fallbackText');
+
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var checks = [
+      ['f-a', val('a').length > 0],
+      ['f-b', val('b').length > 0],
+      ['f-start', !!val('start')],
+      ['f-moments', validMoments().length >= 2],
+      ['f-letter', val('letter').length >= 40],
+      ['f-phone', phoneOk(val('phone'))]
+    ];
+    var firstBad = null;
+    checks.forEach(function (c) {
+      mark(c[0], !c[1]);
+      if (!c[1] && !firstBad) firstBad = c[0];
+    });
+    if (firstBad) {
+      var el = document.getElementById(firstBad);
+      el.scrollIntoView({ block: 'center', behavior: 'smooth' });
+      var input = el.querySelector('input,textarea,select');
+      if (input) input.focus({ preventScroll: true });
+      return;
+    }
+
+    var code = orderCode();
+    var text = buildMessage(code);
+    fallbackText.textContent = text;
+    fallback.open = true;
+
+    var sent = document.getElementById('sent');
+    sent.textContent = 'كود طلبك: ' + code + ' — واتساب هيفتح بالرسالة. لو مفتحش، الرسالة موجودة تحت.';
+    sent.classList.add('is-on');
+
+    window.open('https://wa.me/' + WA_NUMBER + '?text=' + encodeURIComponent(text), '_blank', 'noopener');
+  });
+
+  /* شيل علامة الخطأ أول ما يتصلّح */
+  ['a', 'b', 'start', 'letter', 'phone'].forEach(function (id) {
+    var el = document.getElementById(id);
+    var wrap = el.closest('.field');
+    var ev = (el.type === 'date' || el.tagName === 'SELECT') ? 'change' : 'input';
+    el.addEventListener(ev, function () { wrap.classList.remove('bad'); });
+  });
+  momentsBox.addEventListener('input', function () {
+    document.getElementById('f-moments').classList.remove('bad');
+  });
+
+  /* للمتابعة والاختبار */
+  window.loveOrderPreview = function (code) { return buildMessage(code || 'TEST-CODE'); };
+})();
+</script>
+</body>
+</html>

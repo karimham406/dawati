@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>دعوة عيد ميلاد</title>
+<meta name="description" content="دعوة عيد ميلاد على لينك">
+<meta property="og:type" content="website">
+<meta property="og:title" content="دعوة عيد ميلاد">
+<meta property="og:description" content="دعوة عيد ميلاد على لينك — التفاصيل جوه الدعوة.">
+<meta property="og:image" content="og-cover.jpg">
+<meta property="og:locale" content="ar_EG">
+<meta name="theme-color" content="#fdf4ea">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=Almarai:wght@300;400;700&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<script>if(location.search.indexOf('thumb=1')>-1)document.documentElement.classList.add('thumb');</script>
+<style>
+:root{
+  --cream:#fdf4ea; --cream2:#f8e6d6; --ink:#3b2230; --soft:#7b6273;
+  --plum:#5b2c4e; --rose:#b8506a; --rose2:#e0a7b4;
+  --gold:#a97f45; --gold2:#d9be8b; --line:rgba(169,127,69,.24);
+  --maxw:620px;
+  --display:'Aref Ruqaa',serif; --body:'Almarai',system-ui,-apple-system,sans-serif;
+  --serif:'Cormorant Garamond',serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  background:radial-gradient(130% 70% at 50% 0%,#fffaf3 0%,#fdf4ea 45%,#f6e7d7 100%);
+  color:var(--ink);font-family:var(--body);overflow-x:hidden;
+  -webkit-font-smoothing:antialiased;
+}
+body.locked{overflow:hidden;height:100vh}
+img{max-width:100%;display:block}
+button{font-family:inherit}
+
+/* ---------- ستارة الافتتاح ---------- */
+.curtain{
+  position:fixed;inset:0;z-index:60;display:flex;overflow-y:auto;
+  background:radial-gradient(120% 90% at 50% 8%,#fffaf4 0%,#fdf3e6 55%,#f7e3d0 100%);
+  transition:opacity .85s ease,transform .85s ease;
+}
+.curtain.is-gone{opacity:0;transform:scale(1.02);pointer-events:none}
+.curtain__inner{
+  position:relative;z-index:2;margin:auto;width:100%;
+  display:flex;flex-direction:column;align-items:center;
+  gap:clamp(10px,1.8vh,16px);padding:clamp(16px,3vh,28px) 20px clamp(24px,6vh,60px);
+}
+.kicker{font-size:11px;letter-spacing:.34em;color:var(--gold);margin:0}
+.ticket{
+  position:relative;width:min(84vw,320px);border-radius:18px;
+  background:linear-gradient(180deg,#fffdf9,#fdf5ea);
+  border:1px solid rgba(169,127,69,.45);
+  box-shadow:0 26px 50px -34px rgba(91,44,78,.55);
+  padding:28px 22px 26px;text-align:center;
+}
+.ticket::before{
+  content:'';position:absolute;inset:6px;border:1px solid rgba(169,127,69,.22);border-radius:12px;pointer-events:none;
+}
+.ticket__name{font-family:var(--display);font-size:clamp(26px,7.4vw,34px);color:var(--plum);margin:0 0 4px;line-height:1.4}
+.ticket__age{
+  display:inline-block;font-size:13px;color:var(--rose);background:rgba(184,80,106,.09);
+  border:1px solid rgba(184,80,106,.22);border-radius:100px;padding:3px 14px;margin:6px 0 10px;
+}
+.ticket__date{font-size:11.5px;color:var(--soft);margin:0;letter-spacing:.04em}
+.open-btn{
+  appearance:none;border:1px solid #b98d4c;background:linear-gradient(180deg,#d6b276,#b0863f);
+  color:#fffdf6;padding:14px 38px;border-radius:100px;font-size:14px;letter-spacing:.12em;cursor:pointer;
+  box-shadow:0 12px 24px -16px rgba(91,44,78,.7),inset 0 1px 0 rgba(255,255,255,.4);
+  transition:transform .25s ease,background .3s ease;
+}
+.open-btn:hover{background:linear-gradient(180deg,#e0c493,#bb9350)}
+.open-btn:active{transform:translateY(1px)}
+.hint{font-size:11px;color:var(--soft);letter-spacing:.05em;margin:0;opacity:.85;text-align:center}
+
+/* ---------- البالونات ---------- */
+.balloons{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:1}
+.bal{
+  position:absolute;width:56px;height:64px;
+  border-radius:50% 50% 49% 49%/55% 55% 45% 45%;
+  box-shadow:inset -9px -11px 18px rgba(60,20,40,.12),inset 9px 7px 16px rgba(255,255,255,.55);
+  animation:float 9s ease-in-out infinite;
+}
+.bal::before{
+  content:'';position:absolute;bottom:-6px;left:50%;transform:translateX(-50%);
+  border-left:5px solid transparent;border-right:5px solid transparent;border-top:7px solid rgba(150,110,80,.55);
+}
+.bal::after{
+  content:'';position:absolute;left:50%;top:calc(100% + 8px);width:1px;height:70px;
+  background:linear-gradient(rgba(169,127,69,.45),rgba(169,127,69,0));
+}
+.bal--rose{background:radial-gradient(120% 120% at 32% 26%,#e9b3bf,#b8506a 62%,#8f3550)}
+.bal--gold{background:radial-gradient(120% 120% at 32% 26%,#f0dcb4,#c9a063 62%,#a97f45)}
+.bal--cream{background:radial-gradient(120% 120% at 32% 26%,#fffdf8,#f2ddc6 62%,#e2c6a8)}
+.bal--plum{background:radial-gradient(120% 120% at 32% 26%,#9c7090,#5b2c4e 62%,#42203a)}
+.bal--pink{background:radial-gradient(120% 120% at 32% 26%,#f6cfd8,#e0a7b4 62%,#c98a9c)}
+@keyframes float{
+  0%,100%{transform:translateY(0) rotate(-2deg)}
+  50%{transform:translateY(-16px) rotate(2.5deg)}
+}
+.b1{left:6%;top:12%;animation-delay:-1s}
+.b2{right:8%;top:7%;animation-delay:-3.4s;width:44px;height:54px}
+.b3{left:16%;bottom:14%;animation-delay:-5.6s;width:38px;height:48px}
+.b4{right:14%;bottom:9%;animation-delay:-2.2s;width:48px;height:60px}
+.b5{left:46%;top:2%;animation-delay:-7s;width:30px;height:38px}
+
+/* ---------- الصفحة ---------- */
+.page{position:relative;z-index:2;opacity:0;transition:opacity 1s ease .1s}
+.page.is-in{opacity:1}
+
+.hero{
+  position:relative;max-width:var(--maxw);margin:0 auto;
+  padding:clamp(44px,9vw,72px) 26px clamp(20px,4vw,34px);
+  text-align:center;overflow:hidden;
+}
+.hero__balloons{position:absolute;inset:0;pointer-events:none;z-index:0;opacity:.75}
+.hero__balloons .bal{opacity:.42}
+.hero__inner{position:relative;z-index:1;max-width:430px;margin:0 auto}
+.name{
+  font-family:var(--display);font-size:clamp(40px,12vw,60px);color:var(--plum);
+  line-height:1.35;margin:10px 0 2px;
+}
+.age{font-family:var(--display);font-size:clamp(19px,5vw,24px);color:var(--rose);margin:0}
+.latin{font-family:var(--serif);letter-spacing:.3em;text-transform:uppercase;font-size:11px;color:var(--gold);margin:10px 0 0}
+.orn{width:150px;margin:14px auto 12px;color:var(--gold);opacity:.9}
+.dateline{font-size:13.5px;color:var(--soft);letter-spacing:.03em;margin:0}
+.invite-line{font-size:13.5px;color:var(--soft);margin:16px 0 0;line-height:1.95}
+
+.sheet{max-width:var(--maxw);margin:0 auto;padding:0 22px 70px}
+.section{margin:clamp(38px,7vh,62px) 0;text-align:center}
+.sec-title{font-family:var(--display);font-size:clamp(22px,5.6vw,27px);color:var(--plum);margin:0;font-weight:400}
+.rule{width:80px;height:1px;background:linear-gradient(90deg,transparent,var(--gold2),transparent);margin:14px auto 26px;position:relative}
+.rule::after{content:'◆';position:absolute;top:-8px;left:50%;transform:translateX(-50%);font-size:8px;color:var(--gold)}
+
+.count{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;max-width:400px;margin:0 auto}
+.count__cell{border:1px solid var(--line);border-radius:14px;padding:12px 4px;background:rgba(255,255,255,.6)}
+.count__num{font-family:var(--display);font-size:clamp(20px,5.4vw,26px);color:var(--plum);display:block;line-height:1.3}
+.count__lbl{font-size:10.5px;color:var(--soft);letter-spacing:.1em}
+.count-done{font-family:var(--display);color:var(--rose);font-size:22px}
+
+.photo{margin:0 auto;max-width:340px}
+.photo__frame{
+  border-radius:20px;overflow:hidden;border:1px solid rgba(169,127,69,.45);
+  padding:8px;background:rgba(255,255,255,.65);
+  box-shadow:0 24px 50px -34px rgba(91,44,78,.5);
+}
+.photo__frame img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:14px}
+.no-photo{display:none}
+
+.line{font-size:15px;line-height:2.05;color:var(--ink);margin:0}
+.line--gold{color:var(--gold);font-weight:700;margin-top:6px}
+
+.details{display:grid;max-width:420px;margin:0 auto;background:rgba(255,255,255,.6);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.detail{padding:16px 18px;border-bottom:1px solid rgba(169,127,69,.15)}
+.detail:last-child{border-bottom:0}
+.detail__lbl{font-size:10.5px;letter-spacing:.22em;color:var(--gold);margin:0 0 5px}
+.detail__val{margin:0;font-size:15px;color:var(--ink);line-height:1.7}
+.detail__val b{font-weight:700;color:var(--plum)}
+
+.btn-row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:18px}
+.btn{
+  display:inline-flex;align-items:center;gap:8px;text-decoration:none;border-radius:100px;
+  padding:12px 22px;font-size:13.5px;border:1px solid #b98d4c;cursor:pointer;
+}
+.btn--gold{background:linear-gradient(180deg,#d6b276,#b0863f);color:#fffdf6;box-shadow:0 10px 22px -16px rgba(91,44,78,.7)}
+.btn--ghost{background:rgba(255,255,255,.55);color:var(--plum);border-color:rgba(169,127,69,.45)}
+
+.wishes{max-width:440px;margin:0 auto;background:rgba(255,255,255,.65);border:1px solid var(--line);border-radius:18px;padding:20px}
+.wishes .sub{font-size:12.5px;color:var(--soft);margin:0 0 14px;line-height:1.85}
+.field{margin-bottom:10px;text-align:right}
+.field input,.field textarea{
+  width:100%;font-family:inherit;font-size:14px;padding:12px 14px;border:1px solid rgba(169,127,69,.3);
+  border-radius:12px;background:#fffdf8;color:var(--ink);outline:none;
+}
+.field input:focus,.field textarea:focus{border-color:var(--gold)}
+.field textarea{min-height:92px;resize:vertical}
+.wish-status{font-size:12.5px;color:var(--plum);min-height:18px;margin:8px 0 0}
+.wish-status.is-err{color:#a33}
+.btn--wish{width:100%;justify-content:center}
+
+.closing{text-align:center}
+.closing__mark{font-size:22px;color:var(--gold2);margin:0 0 8px}
+.dua{font-family:var(--display);font-size:20px;color:var(--plum);margin:0}
+.closing__hosts{font-size:13px;color:var(--soft);margin:12px 0 0}
+.foot{font-size:11px;color:var(--soft);opacity:.75;text-align:center;margin-top:34px;line-height:1.9}
+
+.confetti{position:fixed;inset:0;pointer-events:none;z-index:5;overflow:hidden}
+.confetti__bit{
+  position:absolute;top:-8vh;width:calc(7px * var(--s,1));height:calc(11px * var(--s,1));
+  border-radius:2px;animation:fall linear infinite;
+}
+@keyframes fall{
+  0%{transform:translateY(-10vh) rotate(0deg)}
+  100%{transform:translateY(112vh) rotate(540deg)}
+}
+.reveal{opacity:0;transform:translateY(14px);transition:opacity .8s ease,transform .8s ease}
+.reveal.in{opacity:1;transform:none}
+
+.music{
+  position:fixed;left:14px;bottom:14px;z-index:40;width:42px;height:42px;border-radius:50%;
+  border:1px solid rgba(169,127,69,.45);background:rgba(255,253,248,.88);color:var(--gold);
+  display:grid;place-items:center;cursor:pointer;box-shadow:0 8px 20px -14px rgba(91,44,78,.6);
+}
+.music svg{width:18px;height:18px;fill:currentColor}
+.music .off{display:none}
+.music.is-on .on{display:none}
+.music.is-on .off{display:block}
+
+/* معاينة مصغّرة */
+.thumb body.locked{overflow:auto;height:auto}
+.thumb .curtain{display:none!important}
+.thumb .page{opacity:1!important}
+.thumb .confetti{opacity:.7}
+</style>
+</head>
+<body class="locked">
+
+<div class="curtain" id="curtain">
+  <div class="balloons" aria-hidden="true">
+    <span class="bal bal--rose b1"></span>
+    <span class="bal bal--gold b2"></span>
+    <span class="bal bal--pink b3"></span>
+    <span class="bal bal--plum b4"></span>
+    <span class="bal bal--cream b5"></span>
+  </div>
+  <div class="curtain__inner">
+    <p class="kicker" data-bind="type">عيد ميلاد</p>
+    <div class="ticket">
+      <p class="ticket__name" data-bind="name"></p>
+      <span class="ticket__age" data-bind="ageLabel"></span>
+      <p class="ticket__date" data-bind="dateLine"></p>
+    </div>
+    <button class="open-btn" id="openBtn">افتح الدعوة</button>
+    <p class="hint">دوس على الزرار تفتح الدعوة</p>
+  </div>
+</div>
+
+<div class="confetti" id="confetti" aria-hidden="true"></div>
+
+<main class="page" id="page">
+  <header class="hero">
+      <div class="hero__balloons" aria-hidden="true">
+      <span class="bal bal--rose" style="left:-4%;top:-30px;width:44px;height:50px"></span>
+      <span class="bal bal--gold" style="right:-2%;top:-44px;width:38px;height:44px"></span>
+      <span class="bal bal--pink" style="right:16%;top:-16px;width:28px;height:32px"></span>
+    </div>
+    <div class="hero__inner">
+      <p class="kicker" data-bind="type">عيد ميلاد</p>
+      <h1 class="name" data-bind="name"></h1>
+      <p class="age" data-bind="ageLabel"></p>
+      <p class="latin" data-bind="latin"></p>
+      <svg class="orn" viewBox="0 0 160 24" fill="none" stroke="currentColor" stroke-width="1" aria-hidden="true">
+        <path d="M2 12h44M114 12h44"/><path d="M80 4l6 8-6 8-6-8z"/><circle cx="62" cy="12" r="3"/><circle cx="98" cy="12" r="3"/>
+      </svg>
+      <p class="dateline" data-bind="dateLine"></p>
+      <p class="invite-line" data-bind="inviteLine"></p>
+    </div>
+  </header>
+
+  <div class="sheet">
+    <section class="section reveal">
+      <h2 class="sec-title">باقي على الحفلة</h2>
+      <div class="rule"></div>
+      <div class="count" data-countdown>
+        <div class="count__cell"><span class="count__num" data-cd="d">٠</span><span class="count__lbl">يوم</span></div>
+        <div class="count__cell"><span class="count__num" data-cd="h">٠</span><span class="count__lbl">ساعة</span></div>
+        <div class="count__cell"><span class="count__num" data-cd="m">٠</span><span class="count__lbl">دقيقة</span></div>
+        <div class="count__cell"><span class="count__num" data-cd="s">٠</span><span class="count__lbl">ثانية</span></div>
+      </div>
+    </section>
+
+    <section class="section reveal" data-photo-wrap>
+      <figure class="photo">
+        <div class="photo__frame"><img data-img="photo" alt="صورة صاحب العيد"></div>
+      </figure>
+    </section>
+
+    <section class="section reveal">
+      <h2 class="sec-title">كلمة صغيرة</h2>
+      <div class="rule"></div>
+      <div data-lines></div>
+    </section>
+
+    <section class="section reveal">
+      <h2 class="sec-title">التفاصيل</h2>
+      <div class="rule"></div>
+      <div class="details">
+        <div class="detail">
+          <p class="detail__lbl">اليوم</p>
+          <p class="detail__val"><b data-bind="dayLine"></b></p>
+        </div>
+        <div class="detail">
+          <p class="detail__lbl">الموعد</p>
+          <p class="detail__val" data-bind="timeLine"></p>
+        </div>
+        <div class="detail">
+          <p class="detail__lbl">المكان</p>
+          <p class="detail__val"><b data-bind="venue"></b><br><span data-bind="area"></span></p>
+        </div>
+      </div>
+      <div class="btn-row">
+        <a class="btn btn--gold" data-href="maps" target="_blank" rel="noopener">خريطة المكان</a>
+        <a class="btn btn--ghost" data-href="calendar" target="_blank" rel="noopener">ضيفه للتقويم</a>
+      </div>
+    </section>
+
+    <section class="section reveal">
+      <h2 class="sec-title">ابعتله تهنئة</h2>
+      <div class="rule"></div>
+      <form class="wishes" data-wish-form>
+        <p class="sub">كلمة منك بتفرق معاه.</p>
+        <div class="field"><input type="text" name="name" placeholder="اسمك" autocomplete="name"></div>
+        <div class="field"><textarea name="message" placeholder="كل سنة وانت طيب…"></textarea></div>
+        <button class="btn btn--gold btn--wish" type="submit">ابعت التهنئة</button>
+        <p class="wish-status" data-wish-status></p>
+      </form>
+    </section>
+
+    <section class="section closing reveal">
+      <p class="closing__mark">✦</p>
+      <p class="dua" data-bind="closingNote"></p>
+      <p class="closing__hosts">من <span data-bind="hosts"></span></p>
+    </section>
+
+    <p class="foot">الدعوة إلكترونية · بتتفتح على الموبايل والكمبيوتر</p>
+  </div>
+</main>
+
+<button class="music" data-music aria-label="الموسيقى">
+  <svg class="on" viewBox="0 0 24 24"><path d="M12 3v10.55A4 4 0 1014 17V7h4V3z"/></svg>
+  <svg class="off" viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9H4zm12.5 3l2.5 2.5 2.5-2.5 1 1L20 15.5 22.5 18l-1 1L19 16.5 16.5 19l-1-1 2.5-2.5L15.5 13z"/></svg>
+</button>
+
+<script>document.write('<script src="birthday-data.js?v=' + Date.now() + '"><\/script>');</script>
+<script>document.write('<script src="birthday.js?v=' + Date.now() + '"><\/script>');</script>
+<script>
+(function () {
+  var curtain = document.getElementById('curtain');
+  var openBtn = document.getElementById('openBtn');
+  var page = document.getElementById('page');
+  var opened = false;
+
+  function revealAll() {
+    var els = [].slice.call(document.querySelectorAll('.reveal'));
+    if (!('IntersectionObserver' in window)) {
+      els.forEach(function (el) { el.classList.add('in'); });
+      return;
+    }
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+      });
+    }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
+    els.forEach(function (el) { io.observe(el); });
+  }
+
+  function openInvitation() {
+    if (opened) return;
+    opened = true;
+    var balls = document.querySelectorAll('.curtain .bal');
+    for (var i = 0; i < balls.length; i++) {
+      balls[i].style.transition = 'transform 1.2s ease, opacity 1.2s ease';
+      balls[i].style.transform = 'translateY(-90vh) rotate(' + (i % 2 ? 8 : -8) + 'deg)';
+      balls[i].style.opacity = '0';
+    }
+    openBtn.style.opacity = '0';
+    openBtn.style.pointerEvents = 'none';
+    setTimeout(function () {
+      curtain.classList.add('is-gone');
+      page.classList.add('is-in');
+      document.body.classList.remove('locked');
+      revealAll();
+    }, 900);
+    setTimeout(function () { curtain.style.display = 'none'; }, 1900);
+  }
+
+  openBtn.addEventListener('click', openInvitation);
+  if (window.BIRTHDAY_CONFETTI) BIRTHDAY_CONFETTI(document.getElementById('confetti'), 24);
+
+  if (location.search.indexOf('thumb=1') > -1) {
+    page.classList.add('is-in');
+    document.body.classList.remove('locked');
+    revealAll();
+  }
+})();
+</script>
+</body>
+</html>
