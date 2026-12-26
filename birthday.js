@@ -97,7 +97,7 @@
     var loc = (data.venue || '') + (data.area ? ' — ' + data.area : '');
     return 'https://calendar.google.com/calendar/render?action=TEMPLATE'
       + '&text=' + encodeURIComponent(text)
-      + '&dates=' + z(d) + '/dawati/' + z(end)
+      + '&dates=' + z(d) + '/' + z(end)
       + '&location=' + encodeURIComponent(loc)
       + '&details=' + encodeURIComponent('دعوة ' + (data.type || 'عيد ميلاد'));
   }
