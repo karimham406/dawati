@@ -266,3 +266,6 @@ footer a{color:var(--plum);text-decoration:none;border-bottom:1px solid var(--li
 .cat--custom .cat__frame--flat{background:linear-gradient(160deg,#7d2439,#4a1526)}
 .palette{display:flex; gap:6px; margin:0 0 14px}
 .palette i{width:26px; height:26px; border-radius:50%; border:1px solid rgba(255,255,255,.55); display:block}
+
+/* سطر المقارنة مع الكارت المطبوع */
+.pricebox__cmp{margin:18px auto 0;max-width:50ch;font-size:12.5px;line-height:1.95;color:var(--soft);opacity:.92;padding-top:14px;border-top:1px dashed var(--line-2)}
