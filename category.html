@@ -28,6 +28,9 @@
   .soon h4{font-family:'Aref Ruqaa',serif;font-size:19px;color:var(--plum);margin:0 0 6px}
   .soon p{margin:0;font-size:13px;color:var(--soft);line-height:1.95}
   .soon b{display:inline-block;font-size:11px;color:var(--gold);letter-spacing:.2em;margin-bottom:6px}
+  .pick__tags{display:flex;gap:6px;margin:0 0 8px}
+  .tag{font-size:11px;color:var(--wine);background:#f8eee1;border:1px solid var(--line);border-radius:999px;padding:2px 10px;line-height:1.7}
+  .tag--both{color:#7a4a12;background:#fdf3e0;border-color:#e6cf9f;font-weight:700}
 </style>
 <link rel="stylesheet" href="chrome.css?v=6">
 </head>
@@ -191,12 +194,15 @@
   if (C.designs) {
     html += '<p class="catcount">' + arNum(C.designs.length) + ' تصاميم في القسم ده · ٢٩٩ جنيه للدعوة</p>';
     html += '<div class="picks">';
-    C.designs.forEach(function (n) {
+    C.designs.forEach(function (n, i) {
       var d = DESIGNS[n] || { name: 'تصميم ' + n, desc: '' };
+      var tagTxt = d.tag === 'ينفع للاتنين' ? 'ينفع للفرح والخطوبة' : (d.tag || '');
+      var tagHtml = tagTxt ? '<div class="pick__tags"><span class="tag' + (d.tag === 'ينفع للاتنين' ? ' tag--both' : '') + '">' + tagTxt + '</span></div>' : '';
       html += '<article class="pick">' +
         '<div class="pick__frame"><iframe src="design-' + n + '.html?c=' + (d.slug || 'sample') + '&amp;thumb=1" scrolling="no" tabindex="-1" title="تصميم ' + d.name + '"></iframe></div>' +
         '<div class="pick__body">' +
-          '<h2>التصميم ' + arNum(n) + ' — ' + d.name + '</h2>' +
+          '<h2>التصميم ' + arNum(i + 1) + ' — ' + d.name + '</h2>' +
+          tagHtml +
           '<p>' + d.desc + '</p>' +
           '<div class="pick__row">' +
             '<a class="btn btn--gold" href="order.html?o=' + key + '&amp;d=' + n + '">اطلب دعوتك</a>' +

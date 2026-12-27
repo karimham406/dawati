@@ -263,3 +263,19 @@
     document.documentElement.classList.add('thumb');
   }
 })();
+
+/* تاج «ينفع للفرح والخطوبة» على التصاميم اللي بتشتغل للحالتين */
+(function () {
+  var m = (location.pathname.match(/design-(\d+)\.html/) || [])[1];
+  if (!m || ['1', '2', '10'].indexOf(m) === -1) return;
+  function add() {
+    var k = document.querySelector('.kicker');
+    if (!k || document.querySelector('.dual-tag')) return;
+    var p = document.createElement('p');
+    p.className = 'dual-tag';
+    p.textContent = 'ينفع للفرح والخطوبة';
+    p.style.cssText = 'margin:6px 0 0;font-size:11px;color:#7a4a12;background:#fdf3e0;border:1px solid #e6cf9f;border-radius:999px;padding:3px 12px;display:inline-block;font-family:Almarai,system-ui,sans-serif;letter-spacing:.02em';
+    k.insertAdjacentElement('afterend', p);
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', add); else add();
+})();
