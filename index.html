@@ -64,13 +64,8 @@
     <div class="feature-event__inner">
       <div>
         <p class="feature-event__label"><b></b> حدث الموسم في دعوتي</p>
-        <h2>هدية رأس السنة</h2>
-        <p>هدية على لينك بتفتح زي حكاية: عدّاد تنازلي للسنة الجديدة، رسالة مكتوبة باسمها، لحظاتكم بالتواريخ، موسيقى وصور، وفي الآخر سؤال بسيط. جاهزة تتبعت في دقيقة.</p>
-        <div class="countdown" id="countdown" aria-label="الوقت الباقي للسنة الجديدة">
-          <div class="cell"><span class="n" id="cdD">—</span><span class="k">يوم</span></div>
-          <div class="cell"><span class="n" id="cdH">—</span><span class="k">ساعة</span></div>
-          <div class="cell"><span class="n" id="cdM">—</span><span class="k">دقيقة</span></div>
-        </div>
+        <h2>هدية على لينك</h2>
+        <p>هدية على لينك بتفتح زي حكاية: عدّاد تنازلي للعيد، رسالة مكتوبة باسمها، لحظاتكم بالتواريخ، موسيقى وصور، وفي الآخر سؤال بسيط. جاهزة تتبعت في دقيقة.</p>
         <div class="feature-event__cta">
           <a class="btn btn--gold2 hero-cta" href="gift/" target="_blank" rel="noopener">افتح الهدية</a>
           <a class='btn btn--outline hero-cta' href='/dawati/gift/gift-order'>اطلب هدية</a>
@@ -304,22 +299,6 @@ document.write('<script src="customers.js?v=' + Date.now() + '"><\/script>');</s
     stars.innerHTML = out;
   }
 
-  /* ---------- عدّاد السنة الجديدة ---------- */
-  var target = new Date('2027-01-01T00:00:00+02:00').getTime();
-  var dEl = document.getElementById('cdD'), hEl = document.getElementById('cdH'), mEl = document.getElementById('cdM');
-  var nf = new Intl.NumberFormat('ar-EG', { useGrouping: false });
-  function tick() {
-    var left = target - Date.now();
-    if (left < 0) left = 0;
-    var days = Math.floor(left / 86400000);
-    var hrs = Math.floor(left / 3600000) % 24;
-    var mins = Math.floor(left / 60000) % 60;
-    if (dEl) dEl.textContent = nf.format(days);
-    if (hEl) hEl.textContent = nf.format(hrs);
-    if (mEl) mEl.textContent = nf.format(mins);
-  }
-  tick();
-  setInterval(tick, 30000);
 
 })();
 </script>
