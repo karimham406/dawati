@@ -6,8 +6,8 @@
      like this one for free: https://netlify.new/?utm_campaign=loops&utm_source=ai-legible&utm_medium=owned&utm_content=comment&utm_id=d89917bf-ffa3-4676-a212-d8d5f472d3a8
      Netlify hosting facts for this site: static/SSR served via Netlify Edge. -->
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>اطلب هدية رأس السنة — دعوتي</title>
-<meta name="description" content="هدية رأس السنة على لينك: عدّاد تنازلي، جواب باسمك، وذكريات السنة شهر بشهر. تبعت التفاصيل على واتساب، والدفع إنستاباي أو فودافون كاش.">
+<title>اطلب هدية على لينك — دعوتي</title>
+<meta name="description" content="هدية على لينك: عدّاد تنازلي، جواب باسمك، ولحظاتكم شهر بشهر. تبعت التفاصيل على واتساب، والدفع إنستاباي أو فودافون كاش.">
 <meta name="theme-color" content="#43191f">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -129,17 +129,17 @@ footer .brand{font-size:20px;margin-bottom:4px}
 
   <header class="top">
     <p class="brand"><a href='/dawati/gift/gift?c=demo'>دعوتي</a></p>
-    <p class="tag">هدية رأس السنة على لينك: عدّاد تنازلي، جواب باسمك، وذكريات السنة شهر بشهر. تبعتلنا التفاصيل، وإحنا نجهّزلك اللينك.</p>
+    <p class="tag">هدية على لينك: عدّاد تنازلي، جواب باسمك، ولحظاتكم شهر بشهر. تبعتلنا التفاصيل، وإحنا نجهّزلك اللينك.</p>
     <div class="rule"></div>
   </header>
 
   <div class="preview">
     <p class="preview__lbl">هديتك هتبدأ كده</p>
     <div class="preview__card">
-      <p class="preview__kick">هدية رأس السنة</p>
+      <p class="preview__kick">هدية على لينك</p>
       <p class="preview__name">لـ <span id="pvName">سارة</span></p>
       <p class="preview__from">من <b id="pvFrom">أحمد</b></p>
-      <p class="preview__q" id="pvQ">تخيل ٢٠٢٧ سوا؟</p>
+      <p class="preview__q" id="pvQ">هتفضل معايا؟</p>
     </div>
   </div>
 
@@ -167,7 +167,7 @@ footer .brand{font-size:20px;margin-bottom:4px}
       <p class="sub">اكتبه بالعامية اللي بتحبها. كل سطر بيطلع فقرة لوحده في الصفحة.</p>
       <div class="field" id="f-letter">
         <label for="letter">كلامك ليه/لها <span class="hint">من ٣ لـ ٦ سطور أحلى حاجة</span></label>
-        <textarea id="letter" name="letter" placeholder="كل سنة وإنت طيبة…&#10;السنة دي كانت أحلى بسببك…&#10;ومستني ٢٠٢٧ وأنا مطمن."></textarea>
+        <textarea id="letter" name="letter" placeholder="كل سنة وإنت طيبة…&#10;السنة دي كانت أحلى بسببك…&#10;ومستني السنة الجاية وأنا مطمن."></textarea>
         <p class="err">اكتب سطرين على الأقل</p>
       </div>
     </div>
@@ -185,7 +185,7 @@ footer .brand{font-size:20px;margin-bottom:4px}
       <p class="sub">السؤال اللي بيقفل الهدية، والزرار، والرد اللي بيطلع لما يدوس عليه.</p>
       <div class="field">
         <label for="endQuestion">السؤال</label>
-        <input id="endQuestion" type="text" value="تخيل ٢٠٢٧ سوا؟">
+        <input id="endQuestion" type="text" value="هتفضل معايا؟">
       </div>
       <div class="two">
         <div class="field">
@@ -199,7 +199,7 @@ footer .brand{font-size:20px;margin-bottom:4px}
       </div>
       <div class="field">
         <label for="endNote">سطر صغير تحت الرد <span class="hint">اختياري</span></label>
-        <input id="endNote" type="text" value="كل سنة وإنت معايا، و٢٠٢٧ هتبقى أحلى.">
+        <input id="endNote" type="text" value="وكل سنة وإنت أحلى.">
       </div>
     </div>
 
@@ -310,7 +310,7 @@ footer .brand{font-size:20px;margin-bottom:4px}
   function syncPreview() {
     pvName.textContent = val('recipient') || 'سارة';
     pvFrom.textContent = val('sender') || 'أحمد';
-    pvQ.textContent = val('endQuestion') || 'تخيل ٢٠٢٧ سوا؟';
+    pvQ.textContent = val('endQuestion') || 'هتفضل معايا؟';
   }
   ['recipient', 'sender', 'endQuestion'].forEach(function (id) {
     document.getElementById(id).addEventListener('input', syncPreview);
@@ -349,7 +349,7 @@ footer .brand{font-size:20px;margin-bottom:4px}
   function buildMessage(code) {
     var mems = memories();
     var lines = [
-      'طلب هدية رأس السنة — دعوتي',
+      'طلب هدية على لينك — دعوتي',
       'كود الطلب: ' + code,
       'الهدية لـ: ' + val('recipient'),
       'من: ' + val('sender'),

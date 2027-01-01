@@ -1,5 +1,5 @@
 /* ============================================================
-   دعوتي — هدية رأس السنة · المحرّك
+   دعوتي — هدايا على لينك · المحرّك (نسخة معمّمة)
    بيقرا بيانات العميل من gift-data.js وبيعرضها: العدّاد، الجواب،
    الذكريات، وآخر صفحة. الصور والموسيقى اختيارية.
    ============================================================ */
@@ -17,7 +17,9 @@
   function ar(n) { return AR.format(n); }
 
   /* ---------- النصوص ---------- */
-  document.title = 'هدية رأس السنة · لـ' + (data.recipient || '');
+  document.title = (data.occasion || 'هدية على لينك') + ' · لـ' + (data.recipient || '');
+  var kick = document.querySelector('[data-bind-occ]');
+  if (kick && data.occasion) kick.textContent = data.occasion;
   document.querySelectorAll('[data-bind]').forEach(function (el) {
     var v = data[el.getAttribute('data-bind')];
     if (v !== undefined && v !== null && String(v).length) el.textContent = v;
@@ -101,7 +103,7 @@
     var left = unlock.getTime() - Date.now();
     if (left <= 0) {
       cd.classList.add('is-done');
-      note.textContent = 'كل سنة وإنت طيبة · ' + new Intl.DateTimeFormat('ar-EG', { year: 'numeric', timeZone: TZ }).format(unlock) + ' بدأت خلاص';
+      note.textContent = data.openedNote || ('بدأ خلاص · ' + new Intl.DateTimeFormat('ar-EG', { year: 'numeric', timeZone: TZ }).format(unlock));
       note.classList.add('is-now');
       clearInterval(timer);
       /* الساعة ١٢ عدّت: الهدية بتفتح لوحدها (من غير موسيقى، لأن المتصفح محتاج ضغطة) */
@@ -117,7 +119,7 @@
     cells.m.textContent = ar(mi);
     cells.s.textContent = ar(s);
   }
-  if (note) note.textContent = 'الهدية بتتفتح لوحدها ليلة ' + unlockText + ' الساعة ١٢ بالليل.';
+  if (note) note.textContent = data.unlockLabel || ('الهدية بتتفتح لوحدها ليلة ' + unlockText + ' الساعة ١٢ بالليل.');
   var timer = setInterval(tick, 1000);
   tick();
 
